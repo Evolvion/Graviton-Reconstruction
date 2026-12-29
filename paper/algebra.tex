@@ -1,0 +1,203 @@
+\sect{The curvature algebra of the centered diamond}\label{app:local}
+
+We prove Lemma~\ref{lem:local}. The issue is equality of local
+real one-particle subspaces. We first exhibit both maps on
+annuli. The vacuum norm then controls the angular sum and removal
+of the puncture at the center.
+
+\subsect{Angular decomposition}
+
+The trace-free Hessian $\mathcal H_{AB}=D_AD_BY_\ell+
+(L/n)\gamma_{AB}Y_\ell$ and the symmetric gradient
+$\mathcal J_{AB}=D_{(A}V_{B)}$ have angular norms
+\begin{equation}\label{eq:angular-norms}
+ \|\mathcal H\|^2=M,\qquad \|\mathcal J\|^2=P/2 .
+\end{equation}
+Indeed, their divergences are $-(n-1)P\,DY_\ell/n$ and
+$-PV/2$. These tensors and $T$ are mutually orthogonal and span
+the trace-free symmetric angular tensors. To see completeness,
+decompose the divergence into a gradient and a transverse vector,
+subtract the corresponding $\mathcal H,\mathcal J$ terms and retain
+the TT remainder. The exceptional $\ell=1$ gradients and Killing
+vectors pair to zero with any such divergence. The TT multiplicity
+contains a factor $n-2$ \cite[Eq.~(3.40)]{IK}.
+
+Unless specified, angular components below use a unit frame at
+radius $r$. For any spatial TT tensor $X$ write
+$X_{rr}=s$, $X_{rA}=j_A$, $X_{AB}=w_{AB}-s\gamma_{AB}/n$. Its
+divergence equations are
+\begin{equation}\label{eq:divergence}
+ \Div j=-(\dr+n+1)s,\qquad
+ \Div w=-(\dr+n+1)j+\tfrac1n Ds .
+\end{equation}
+The monopole obeys $(\dr+n+1)s=0$. At degree one the scalar
+equation is $(\dr+n+1)^2s=s$ and the transverse part of $j$
+obeys $(\dr+n+1)j^{\rm V}=0$. Regularity removes all these modes.
+At $\ell\ge2$ the independent coefficients are $s_\ell$,
+$j^{\rm V}_\ell$ and $w^{\rm T}_\ell$. The other components follow
+by angular inversion in \eqref{eq:divergence}.
+
+Write $e^A_i=D^A\hat x_i$, $\hat x_i=x_i/r$,
+$\cV_i=e^A_i V_A$ and $\cT_{ij}=e^A_i e^B_jT_{AB}$.
+Each Cartesian component of $\cV,\cT$ has scalar degree $\ell$.
+Differentiating $D_AD_B\hat x_i=-\gamma_{AB}\hat x_i$ gives the
+extra $1$ and $2$ in their eigenvalues, with the remaining terms
+zero by the divergence and trace conditions.
+Consequently $A,B,f$ of \eqref{eq:potentials} all obey
+\eqref{eq:wave}.
+For $A,B$ this uses the fact that $\Delta$ commutes with the
+contractions by $x$ on TT data, since the extra terms are
+divergences and traces.
+
+\subsect{Recovery from curvature}
+
+Equation~\eqref{eq:amplitudes} already gives $c$ locally.
+Set $X_j=x^i\dot h_{ij}/2$. Codazzi gives
+\[
+ x^i C_{0ijk}=\partial_k X_j-\partial_j X_k,\qquad
+ (x^i E_{ij})^{\rm V}_\ell=\dot v .
+\]
+The two tangential legs of the first expression in a unit frame
+give $(v/r)(D_A V_B-D_B V_A)$ in the chosen vector harmonic.
+The gradient drops out and the angular curl has squared norm
+$2(L+n-2)$. This recovers $v$ at the same $t,r$.
+
+For a tensor mode the spatial curvature is the intrinsic
+linearized Riemann tensor of the slice. The outward sphere
+shape operator $k_A{}^B$ has variation $f'T_A{}^B/2$, where a prime denotes
+$\partial_r$. Put $J_{ABC}=D_C T_{AB}-D_B T_{AC}$. In angular
+coordinates the Codazzi and Gauss equations give
+\begin{align}
+ C_{rABC}&=\tfrac12 r^2 f'J_{ABC},\nonumber\\
+ \gamma^{AC}C_{ABCD}
+   &=\tfrac12 r^2\big[Lf-(n-2)rf'\big]T_{BD}.
+ \label{eq:tensor-geometry}
+\end{align}
+For the second identity, commuting the angular derivatives gives
+the variation of the mixed sphere Ricci tensor as
+$f(-D^2+2)T_A{}^B/(2r^2)$. The variation of
+$(\tr k)k_A{}^B-(k^2)_A{}^B$ is $(n-2)f'T_A{}^B/(2r)$.
+Subtracting the two gives the stated contraction.
+
+Since $D^C J_{ABC}=-(L+n-2)T_{AB}$, integration by parts gives
+$\int |J|^2\,\dd\Omega=2(L+n-2)$. Form the projections
+\[
+ \begin{aligned}
+ U_T&=\frac{\int J^{ABC}C_{rABC}\,\dd\Omega}{r(L+n-2)},\\
+ V_T&=\frac2{r^2}\int T^{BD}\gamma^{AC}C_{ABCD}\,\dd\Omega .
+ \end{aligned}
+\]
+They recover the field without radial integration,
+\begin{equation}\label{eq:tensor-recovery}
+ U_T=rf',\qquad Lf=V_T+(n-2)U_T .
+\end{equation}
+For a general wave the radial lapse and shift add only a trace
+and a symmetrized gradient to the shape variation, both orthogonal
+to $T$. In the Codazzi projection transfer the derivative to $J$.
+In the Gauss projection the sphere Ricci variation pairs with $T$
+through the self-adjoint operator $(-D^2+2)/2$, as trace and
+divergence terms integrate to zero. Thus \eqref{eq:tensor-recovery}
+isolates the selected mode even in the presence of scalar and
+vector components.
+
+\subsect{The inverse map on curvature tests}
+
+The inverse direction matters because adding observables can
+increase relative entropy. Work first on $r>0$. By
+\eqref{eq:divergence}, every metric component of scalar type is
+$r^{-2}$ times a polynomial in $\dr$ acting on $A$, with fixed
+angular coefficients. For vector type the corresponding expression
+is $r^{-1}$ times a polynomial acting on $B$. Each spatial derivative
+adds a power of $r^{-1}$ and preserves this polynomial form.
+
+For scalar type, both functions
+$r^\ell$ and $r^{-\ell-n+1}$ in $A$ yield pure spatial Hessians.
+Indeed for $F=r^pY_\ell$ with either exponent,
+$\partial_i\partial_j F$ is TT and
+$x^ix^j\partial_i\partial_j F=p(p-1)F$. Uniqueness follows
+from \eqref{eq:divergence}. Both the spatial Riemann operator and
+the mixed curvature operator (a curl of the velocity) annihilate
+these Hessians. Their radial polynomials therefore contain
+$(\dr-\ell)(\dr+\ell+n-1)$, acting on $A$ and $\dot A$ respectively.
+By \eqref{eq:wave} the products are $-2r^2 c$ and $-2r^2\dot c$.
+
+For vector type take the harmonic, divergence-free Cartesian
+field $\xi_j=r^p\cV_j$ with the same two exponents.
+The pure gauge tensor $\partial_i\xi_j+\partial_j\xi_i$ is TT
+and its contraction with $x^i$ is $(p-1)\xi_j$. Hence the spatial
+curvature polynomials acting on $B$ have the same two roots.
+They factor through $-2r^2\dot v$. The mixed curvature already
+depends on $\dot B=-2v$. In both sectors $E_{ij}$ is the spatial
+Ricci contraction by the vacuum equation. Tensor curvature is
+differential in $f$ from the outset.
+
+Thus on any annulus the inverse on curvature uses only angular
+operations and derivatives in $t,r$. The singular power was used
+only to test a polynomial there. No singular solution or independent
+boundary value is needed.
+
+\subsect{Vacuum and closure}
+
+In spatial transverse traceless gauge the quadratic Einstein action is
+\begin{equation}\label{eq:action}
+ I_2=\frac{1}{64\pi G_D}\int
+   \big(\dot h_{ij}\dot h_{ij}-\partial_kh_{ij}\partial_kh_{ij}\big)
+       \,\dd^Dx .
+\end{equation}
+The vacuum spectral measure for the metric perturbation is
+\[
+ 32\pi G_D\hbar\,\Pi(\mathbf k)\,\frac{\dd^d k}{(2\pi)^d\,2k},
+\]
+where $k=|\mathbf k|$ and $\Pi$ is the orthogonal projector onto
+transverse trace-free polarizations. In the action and area
+integrals, $|\partial h|^2$ is the squared spatial gradient norm.
+For a test with radial part $F(t,r)$, multiply by $Y_\ell$,
+$\cV_j$ or $\cT_{ij}$ according to the sector. Their spatial
+Fourier transforms have the same radial transform and phase
+because the Cartesian components all have degree $\ell$.
+The images of the three tests under the momentum TT projection
+are, after removing the common radial transform and choosing
+the phase $\exp[\ii(k^0t-\mathbf k\cdot\mathbf x)]$,
+\begin{equation}\label{eq:spectral-images}
+ -\tfrac12\mathcal H_{AB},\qquad
+ \tfrac12\mathcal J_{AB},\qquad T_{AB}.
+\end{equation}
+For $c$, the two factors $x^i x^j$ differentiate the Fourier test
+at fixed $k^0$. The radial part of the projected Hessian is pure
+trace and the angular part carries $k^{-2}$, canceled by $k^2$
+from $-\ddot h$. For $v$ the tangential derivative carries $k^{-1}$
+and the time derivative supplies $k$. Differentiation of the vector
+frame contributes a normal component removed by $\Pi$. The tensor
+test is already transverse and trace free.
+
+Multiplying the squared norms in \eqref{eq:spectral-images} by
+$32\pi G_D\hbar$ gives \eqref{eq:canonical} with the scalar
+measure $\hbar\,\dd^d k/[(2\pi)^d\,2k]$. Orthogonality
+and completeness on the momentum sphere identify the full complex
+two-point forms, including the commutators.
+More explicitly, on each momentum sphere the normalized images
+$-\mathcal H/\sqrt M$, $\sqrt{2/P}\,\mathcal J$ and $T$ are an
+orthonormal basis of square-integrable trace-free symmetric
+tangent tensors as the labels vary. Expanding in this basis at
+each $k>0$ defines a unitary onto the sum of scalar radial
+one-particle spaces. Its inverse is the convergent angular
+synthesis in the same basis. The common Fourier phases fix the
+map on real tests.
+
+Every sphere at fixed interior $t,r$ lies wholly in $\cO_R$.
+The recovery formulas put every real annular mode test in the
+local curvature space. Conversely, for a real annular curvature
+test the inverse formulas give a real local test in each mode by
+integration by parts. Finite angular truncations converge in the
+one-particle norm by orthogonality. Finally, removing $r<\epsilon$
+from any fixed smooth spacetime test costs a Fourier transform
+bounded on shell by $C_j\epsilon^d(1+k)^{-j}$ for every $j$,
+by integration in time. This controls even the two curvature
+derivatives and tends to zero in the vacuum norm.
+
+Thus the one-particle unitary maps the closed real curvature space
+\emph{onto} the orthogonal sum of closed local scalar spaces. Its
+second quantization identifies the vacuum product and carries the
+coherent means by \eqref{eq:canonical}. This proves
+Lemma~\ref{lem:local} for the centered diamond. No conformal action
+on the full higher-dimensional graviton field has been assumed.

@@ -1,0 +1,66 @@
+\subsect{Radial identities}
+
+Write $\langle\, ,\,\rangle$ and $\|\ \|$ for angular integrals
+of Cartesian contractions on $S^n$. For a radial function $F$ set
+\[
+ \begin{gathered}
+ I[F]=\int_0^R Nr^n F\,\dd r,\qquad
+ J[F]=\frac1R\int_0^R r^n F\,\dd r,\\
+ W[g]=g'^2+Lg^2/r^2 .
+ \end{gathered}
+\]
+Thus $\cB[g]=J[g^2]$. The integrations below use
+\begin{equation}\label{eq:radial-rules}
+ I[r^{-2}(\dr+n-1)F]=J[F],\qquad
+ J[(\dr+n+1)F]=R^n F(R).
+\end{equation}
+In particular $I[\Delta_0 F]=J[\dr F]$, where $\Delta_0$ is the
+radial Laplacian at degree zero. For any spatial TT tensor $h$,
+\begin{equation}\label{eq:product}
+ \|\partial h\|^2=\tfrac12\Delta_0\|h\|^2-\langle h,\Delta h\rangle .
+\end{equation}
+This follows by integrating the Laplacian of $|h|^2$ over angles.
+The analogous identity for one scalar mode gives
+$W[g]=\Delta_0(g^2)/2-g\Delta_\ell g$.
+The TT decomposition is orthogonal for the angular norm.
+Since $\Delta$ preserves each type by \eqref{eq:wave}, the same
+holds in \eqref{eq:product}. The boundary terms in
+\eqref{eq:rim} and \eqref{eq:fixed-volume} also separate by type.
+
+\subsect{Vector modes}
+
+For a TT tensor $X$ in this sector let $X_{rA}=b V_A/r$ and
+$H_b=(\dr+n)b$. Its angular block is
+$2H_b\mathcal J_{AB}/(Pr)$ by \eqref{eq:divergence}. Thus
+\begin{equation}\label{eq:vector-norm}
+ \frac P2\|X\|^2=\frac{H_b^2+P b^2}{r^2}
+       =W[b]+n r^{-2}(\dr+n-1)b^2 .
+\end{equation}
+For $X=K_1$ use $b=-v$, since the time graph is of scalar type.
+It follows that
+\[
+ \frac P2 I[\|K_1\|^2]= I[W[v]]+n\cB[v] .
+\]
+
+For $X=h$ take $b=B$, $w=\Delta_\ell B=-2\dot v$.
+Then $r^2 w=(\dr-1)H_B-P B$. Polarizing
+\eqref{eq:vector-norm} between $h$ and $\Delta h$ gives
+\[
+ \frac P2\langle h,\Delta h\rangle
+   =r^{-2}(\dr+n-1)(H_B w)-w^2 .
+\]
+Use \eqref{eq:product} and
+$\dr[(H_B^2+P B^2)/r^2]/2-H_B w
+=P r^{-2}(\dr+n-1)B^2$. Two applications of
+\eqref{eq:radial-rules} give
+\begin{equation}\label{eq:vector-boundary}
+ \frac P2 I[\|\partial h\|^2]=
+ I[w^2]+P R^{n-2}B(R)^2 .
+\end{equation}
+The second term cancels the $2|j|^2$ surface subtraction in
+\eqref{eq:fixed-volume}. There is no spatial rim shift since
+$s=0$. Hence
+\begin{equation}\label{eq:area-v}
+ G_D\hbar D_R^{\rm V}=\frac1{4P}
+      \left(I[\dot v^2+W[v]]+n\cB[v]\right).
+\end{equation}

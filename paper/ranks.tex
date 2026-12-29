@@ -1,0 +1,60 @@
+\subsect{Rank and its limitations}\label{sub:rank}
+
+\begin{table}[tb]
+\caption{Rank of the derivative of $\mathcal X$ at the specified tensors.}\label{tab:rank}
+\centering
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Spacetime dimension $D$ &5&6&7&8&9\\
+\midrule
+Quartic coefficients $\binom{D+3}{4}$ &70&126&210&330&495\\
+Weyl components &35&84&168&300&495\\
+Rank modulo 101 &35&84&168&300&495\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here is the finite rank test used in the proof. Write
+$(A\mathbin{\diamond} B)_{abcd}=A_{ac}B_{bd}+A_{bd}B_{ac}
+-A_{ad}B_{bc}-A_{bc}B_{ad}$.
+For each test vector form
+\begin{equation}\label{eq:rankrows}
+ P(q)=E(q)\mathbin{\diamond}\big[(D-2)q^\flat\otimes q^\flat-q^2\eta\big] .
+\end{equation}
+Since $E(q)$ is trace-free and kills $q$, $P(q)$ is a Weyl
+tensor. Its contraction with a variation $\delta C$ equals
+$2(D-2)\,\mathrm d\mathcal X_C[\delta C](q)$.
+Use $q=(5,x)$ with $x$ a nonnegative integer tuple of sum at
+most four. These points interpolate the quartic by ordinary
+multivariate differences. It suffices to row-reduce the
+components $P_{abcd}$ with $a<b$, $c<d$ and $(a,b)\le(c,d)$.
+
+At $C_0$ and $C_1$ the same $35\times35$ minor has determinants
+$74$ and $27$ modulo 101, giving full rank at each.
+Appendix~\ref{app:certificates} specifies the minor and the separate
+integer examples in Table~\ref{tab:rank}.
+A nonzero minor remains nonzero on an open dense set. Thus the
+map is locally injective at generic tensors in these dimensions.
+There is an important limitation already at $D=9$.
+
+\lead{Local and global recovery}
+Normalize the leading rest area to one and identify opposite
+tensors. In $D=9$ the domain is then the compact manifold
+$\mathbb{RP}^{494}$ and the quartics satisfy one affine constraint,
+so the target is $\mathbb R^{494}$. The normalized map has full
+rank somewhere by the rank test and homogeneity. Its image has
+interior. Every regular value in the image has an even number
+of preimages, since the degree modulo two equals that at a
+point outside the compact image \cite[Sec.~4]{Milnor}.
+Regular values exist there by Sard's theorem. Hence distinct
+curvatures modulo sign can give exactly the same data even
+where the derivative has full rank.
+
+For $D\ge10$ the Weyl dimension $D(D+1)(D+2)(D-3)/12$
+\cite{OPP} exceeds the entire quartic dimension. At $D=10$
+there are 770 components for 715 coefficients. Invariance of
+domain excludes even local injectivity up to sign away from zero.
+These obstructions concern curvature at one event. They leave
+open the recovery of entropy using relations between different
+events.

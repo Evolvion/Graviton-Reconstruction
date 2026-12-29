@@ -1,0 +1,95 @@
+\sect{What the leading area misses in null radiation}\label{sec:null}
+
+The kernel in \eqref{eq:phase} has a physical effect. A wave can
+change its polarization along the direction of propagation while
+keeping the tidal strength in every frame fixed. We first give a
+local criterion and then compute the loss of information at a
+finite radius.
+
+\subsect{Wavefronts and the next coefficient}\label{sub:wavefronts}
+
+Fix a rest frame in four dimensions. Put
+$\mathcal U=\|Z\|^2=E^2+B^2$. Define $\sA_2$ and $\sS_2$ by
+\[
+  (D_R,S_R)/\kappa_R=(\sA,\sS)+R^2(\sA_2,\sS_2)+O(R^4).
+\]
+Thus $\sA_2$ is read from the term of order $R^8$ in $D_R$.
+For type N on a neighborhood, Appendix~\ref{app:jets} gives
+\begin{equation}\label{eq:null-jet}
+\begin{aligned}
+ \sA_2&=\tfrac3{10}\Delta\mathcal U+\tfrac4{45}\ddot{\mathcal U}
+                   -\tfrac{107}{315}\|\dot Z\|^2,\\
+ \sS_2&=\tfrac4{15}\Delta\mathcal U+\tfrac1{15}\ddot{\mathcal U}
+                   -\tfrac4{15}\|\dot Z\|^2 .
+\end{aligned}
+\end{equation}
+Here $\Delta$ is the spatial Laplacian. Leading data over a region
+give $\mathcal U$ and its derivatives. One extra area coefficient
+in just this frame therefore determines $\sS_2$.
+
+\begin{proposition}[The local null ambiguity]\label{prop:twist}
+On a sufficiently small patch of nonzero type N curvature with
+$k\wedge\dd k=0$, the leading data in every frame leave different
+entropies on arbitrarily small diamonds. For analytic fields,
+adding $\sA_2$ throughout the patch in one frame leaves at most
+two local curvature fields modulo constant duality rotations.
+For analytic plane waves it determines the finite entropy uniquely.
+\end{proposition}
+
+\begin{proof}
+By Frobenius, $k$ is locally proportional to $\dd s$ for a real
+wavefront coordinate $s$. All $e^{\ii\phi(s)}\Psi$ solve the
+Bianchi equation, since $\partial^{AA'}s\,\Psi_{ABCD}=0$.
+They have the same $\cT$ and $I=0$. Conversely \eqref{eq:phase}
+forces every local competitor to have this form. These local
+vacuum fields can be realized on smaller diamonds by the
+construction in Appendices~\ref{app:extension} and~\ref{app:jets}.
+
+Take $\phi=\omega s$. In \eqref{eq:null-jet} the change of
+$\sS_2$ is quadratic in $\omega$ with leading coefficient
+$-4\dot s^2\mathcal U/15<0$. A timelike observer cannot be
+orthogonal to a nonzero null covector. For a choice of $\omega$
+with nonzero change, the entropies differ at all sufficiently
+small radii about the chosen event.
+
+If $\sA_2$ is fixed, \eqref{eq:null-jet} fixes $\|\dot Z\|^2$.
+For a competing phase $\chi$, equality requires
+\begin{equation}\label{eq:two-roots}
+ \dot\chi\left(\mathcal U\dot\chi+
+                  2\Im(\bar Z^{ij}\dot Z_{ij})\right)=0 .
+\end{equation}
+On a connected analytic patch one factor vanishes identically.
+Since $\dd\chi$ is parallel to $k$, its time component fixes the
+whole gradient. The two branches need not both be integrable.
+
+\textit{Plane waves.}
+In adapted coordinates write
+$Z=\psi(s)m\otimes m/2$, $s=t-x_3$, $m=e_1-\ii e_2$.
+Then $\mathcal U=|\psi|^2$ and
+\begin{equation}\label{eq:plane-jet}
+ \begin{pmatrix}\sA_2\\\sS_2\end{pmatrix}
+  =\frac1{315}
+    \begin{pmatrix}138&245\\126&210\end{pmatrix}
+    \begin{pmatrix}|\psi'|^2\\ \Re(\bar\psi\psi'')\end{pmatrix}.
+\end{equation}
+Eliminating the second derivative of $\psi$ gives
+\[
+ 214|\psi'|^2=245\mathcal U''-630\sA_2 .
+\]
+Thus we know the sum and product of $J_\psi=\bar\psi\psi'$
+and its conjugate, namely $\mathcal U'$ and $\mathcal U|\psi'|^2$.
+For any competing profile the corresponding current $\widetilde J$
+satisfies
+\[
+ (\widetilde J-J_\psi)(\widetilde J-\bar J_\psi)=0 .
+\]
+Analyticity forces one factor to vanish throughout the interval.
+Where $\mathcal U>0$, the ratio $J_\psi/\mathcal U$ is the logarithmic
+derivative of $\psi$. Hence the two profiles differ only by a
+constant phase and possibly complex conjugation. The identity
+theorem extends the relation across zeros. In the rest frame
+of any target ball the wave again has a fixed null direction.
+Up to phase, conjugation acts by reflection in a plane through
+the center containing that direction. This preserves the ball
+and its entropy.
+\end{proof}

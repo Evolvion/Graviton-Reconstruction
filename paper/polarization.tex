@@ -1,0 +1,88 @@
+\subsect{The entropy of rotating polarization}\label{sub:null}
+
+\begin{proposition}[Failure of recovery for null radiation]\label{prop:null}
+In every $D\ge4$ some packets with real-analytic curvature in
+a bounded region $U$ give identical $\sA_p(u)$ for all
+$p\in U$ and all $u$, yet have different entropies on a fixed
+finite diamond in $U$. For the same nonzero data the infimum of
+those entropies is zero.
+\end{proposition}
+
+\begin{proof}
+Put $s=t-x_3$, $k=\dd s$ and let
+\[
+ P(\varphi)=(\dd x_1^2-\dd x_2^2)\cos\varphi
+       +(\dd x_1\odot\dd x_2)\sin\varphi .
+\]
+For a constant $a\ne0$ take the local TT waves
+\begin{equation}\label{eq:null-metrics}
+ h_\omega=\frac{a}{\omega^2}P(\omega s)\quad(\omega>0),
+ \qquad h_0=-\tfrac12 a s^2 P(0) .
+\end{equation}
+At $\omega=0$ we take the curvature limit. The metrics need not
+converge. Appendix~\ref{app:extension} gives local packet realizations.
+Differentiation yields
+\[
+ C_{\mu\nu\rho\sigma}
+ =\tfrac a2(k_\mu k_\rho P_{\nu\sigma}-k_\mu k_\sigma P_{\nu\rho}
+            -k_\nu k_\rho P_{\mu\sigma}+k_\nu k_\sigma P_{\mu\rho}),
+\]
+with $P=P(\omega s)$. Since $k^2=0$, $P_{\mu\nu}k^\nu=0$
+and $P_{\mu\nu}P^{\mu\nu}=2$, we get $I=J=0$ and
+$X=a^2(k\cdot u)^4/2$. In four dimensions
+$\mathcal T=a^2 k^{\otimes4}$, so the spinor is a fourth power
+(type N). In all dimensions \eqref{eq:invariants} gives, with $c_D=4(3D+2)/D$,
+\begin{equation}\label{eq:null-data}
+ \sA_p(u)=\tfrac12 c_D a^2(k\cdot u)^4 .
+\end{equation}
+
+These data are independent of $\omega$. Fix a ball of radius
+$R$ in the displayed frame. For $\omega>0$,
+\begin{equation}\label{eq:null-bound}
+ \begin{aligned}
+ &0<a_D S_R[h_\omega]\le D_R[h_\omega]\\
+ &\quad\le
+ \frac{\Omega_{d-1}a^2R^{d+1}}{8G_D\hbar\,\omega^2}
+ \left[\frac1{d(d+2)}+\frac{(1+D/(\omega R))^2}{4D}\right].
+ \end{aligned}
+\end{equation}
+Appendix~\ref{app:null} proves this bound directly from the vacuum
+constraint. The right side tends to zero as $\omega\to\infty$ while
+$S_R[h_0]>0$. This proves both claims.
+\end{proof}
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=\linewidth]{null.pdf}
+\caption{Rotating polarization in four dimensions. The dashed line
+is the leading area coefficient $\sA_p(u)/a^2=7$. At finite
+radius both the area deficit $D_R/(\kappa_R a^2)$
+(dots) and the relative entropy $S_R/(\kappa_R a^2)$
+(solid curve) depend on the frequency.}\label{fig:null}
+\end{figure}
+
+\lead{The frequency dependence}
+In four dimensions the mode sum can be evaluated exactly
+(Appendix~\ref{app:null}). Write $x=\omega R$. Then
+\begin{equation}\label{eq:null-response}
+ \boxed{
+ \frac{S_R[h_\omega]}{\kappa_R a^2}
+ =\frac{630}{x^4}\left[
+ \frac{2x^2}{15}-1+\frac{3}{x^2}
+     \left(1-\frac{\sin^2 x}{x^2}\right)\right].}
+\end{equation}
+The value at zero is $6$ by continuity. The large-$x$ behavior
+is $84/x^2+O(x^{-4})$. For example, at $x=12$ the geometric
+estimate \eqref{eq:null-bound} gives an upper bound of $14/9$,
+while \eqref{eq:null-response} gives $0.553583\ldots$.
+The area itself first distinguishes the frequencies at order $R^8$,
+\begin{equation}\label{eq:null-next}
+ \frac{D_R[h_\omega]}{\kappa_R a^2}
+       =7-\frac{107}{315}x^2+O(x^4).
+\end{equation}
+Within this family the next coefficient determines $\omega^2$.
+Figure~\ref{fig:null} compares both finite observables at a fixed radius.
+Raising the frequency leaves the tidal amplitude unchanged, yet
+the normalized entropy tends to zero. The leading area alone
+therefore supplies no positive lower bound on that entropy for
+these data.

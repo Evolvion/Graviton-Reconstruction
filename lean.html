@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="author" content="Jan Vorel">
+<meta name="referrer" content="no-referrer">
+<title>Lean proof explorer · Jan Vorel</title>
+<link rel="stylesheet" href="guide/main.css"><link rel="stylesheet" href="guide/explorer.css">
+<script defer src="guide/explorer.js"></script>
+</head><body class="tg-home proofs"><a class="tg-skip" href="#content">Skip to content</a>
+<header class="tg-mast">
+  <div class="tg-bar">
+    <a class="tg-brand" href="index.html">
+      <svg viewBox="0 0 42 38" width="42" height="38" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M21 2 38 19 21 36 4 19Z"/>
+        <ellipse cx="21" cy="19" rx="17" ry="5.6" transform="rotate(-22 21 19)" stroke="#ad4926"/>
+        <circle cx="21" cy="19" r="2" fill="currentColor"/>
+      </svg>Graviton entropy
+    </a>
+    <nav aria-label="Paper guide">
+      <a href="index.html#tilt">One tilt</a><a href="index.html#recovery">Reconstruction</a>
+      <a href="index.html#null">Null waves</a><a href="index.html#orbit">Modular flow</a>
+      <a href="letter.html">Article</a><a href="lean.html" aria-current="page">Lean</a>
+    </nav>
+    <a class="tg-pdf" href="Graviton-Reconstruction.pdf">Paper PDF&nbsp; ↗</a>
+  </div>
+</header>
+<main class="tg-wrap" id="content" tabindex="-1">
+<section class="intro" id="scope">
+<div><p class="kicker">Lean 4 <span>53 theorems and lemmas</span></p><h1>Inside the <em>proofs</em></h1></div>
+<div class="lead"><p>Read the hypotheses next to the conclusions. Follow a result to its exact source line or return to its place in the paper.</p>
+<p>The count includes helper lemmas. The paper derives the gravitational reduction, the sharp observer count and the curved-wave counterexample. <a href="checks/reconstruction.py">Exact calculations</a> check the 16-observer minor and the spherical example.</p>
+<p class="links"><a href="lean/README.md">Proof guide ↗</a><a href="#replay">Run the audit ↓</a></p></div></section>
+<div class="proof-layout"><nav class="index" aria-label="Proof index" id="proof-index">
+<div class="filter"><label for="find">Find a theorem or module</label>
+<input type="search" id="find" placeholder="e.g. minimax" autocomplete="off">
+<p role="status" id="total"></p></div><div class="group"><a class="groupname" href="#Phase">The duality phase</a><a href="#Phase-L21" data-module="Phase">diagonal</a><a href="#Phase-L27" data-module="Phase">rankOne_iff</a><a href="#Phase-L56" data-module="Phase">uniqueMultiplier</a><a href="#Phase-L64" data-module="Phase">globalPhase</a><a href="#Phase-L90" data-module="Phase">phase_is_sign</a><a href="#Phase-L109" data-module="Phase">density_invariant</a></div><div class="group"><a class="groupname" href="#Spinor">The type N exception</a><a href="#Spinor-L32" data-module="Spinor">nextEntry</a><a href="#Spinor-L38" data-module="Spinor">kernel_iff</a><a href="#Spinor-L62" data-module="Spinor">column_zero</a><a href="#Spinor-L69" data-module="Spinor">kernel_line</a></div><div class="group"><a class="groupname" href="#PlaneWave">Analytic plane waves</a><a href="#PlaneWave-L37" data-module="PlaneWave">reflect_analytic</a><a href="#PlaneWave-L42" data-module="PlaneWave">current_analytic</a><a href="#PlaneWave-L46" data-module="PlaneWave">deriv_equal</a><a href="#PlaneWave-L52" data-module="PlaneWave">intensity_deriv</a><a href="#PlaneWave-L63" data-module="PlaneWave">jet_identity</a><a href="#PlaneWave-L77" data-module="PlaneWave">speed_equal</a><a href="#PlaneWave-L85" data-module="PlaneWave">current_norm</a><a href="#PlaneWave-L91" data-module="PlaneWave">current_branches</a><a href="#PlaneWave-L112" data-module="PlaneWave">ratio_numerator</a><a href="#PlaneWave-L122" data-module="PlaneWave">equal_current</a><a href="#PlaneWave-L166" data-module="PlaneWave">rigidity</a></div><div class="group"><a class="groupname" href="#Sampling">Finite noisy readings</a><a href="#Sampling-L19" data-module="Sampling">weak_phase</a><a href="#Sampling-L37" data-module="Sampling">noisy_pair</a><a href="#Sampling-L58" data-module="Sampling">interval_cubes</a><a href="#Sampling-L81" data-module="Sampling">noisy_family</a><a href="#Sampling-L104" data-module="Sampling">difference_error</a><a href="#Sampling-L115" data-module="Sampling">two_radii</a><a href="#Sampling-L129" data-module="Sampling">corrected_profile</a><a href="#Sampling-L155" data-module="Sampling">twice_corrected_profile</a><a href="#Sampling-L179" data-module="Sampling">finite_separation</a><a href="#Sampling-L215" data-module="Sampling">matched_modes</a><a href="#Sampling-L233" data-module="Sampling">radius_floor</a><a href="#Sampling-L245" data-module="Sampling">constant_gain</a></div><div class="group"><a class="groupname" href="#Modes">Sharp bounds</a><a href="#Modes-L52" data-module="Modes">energy_nonneg</a><a href="#Modes-L61" data-module="Modes">scalar_gap</a><a href="#Modes-L77" data-module="Modes">degree_bound</a><a href="#Modes-L109" data-module="Modes">four_nonneg</a><a href="#Modes-L120" data-module="Modes">interval</a><a href="#Modes-L137" data-module="Modes">full_comparison</a><a href="#Modes-L156" data-module="Modes">attained</a></div><div class="group"><a class="groupname" href="#Minimax">One observer</a><a href="#Minimax-L17" data-module="Minimax">upper_bound</a><a href="#Minimax-L27" data-module="Minimax">two_point</a><a href="#Minimax-L40" data-module="Minimax">minimax</a><a href="#Minimax-L66" data-module="Minimax">four</a><a href="#Minimax-L72" data-module="Minimax">higher</a></div><div class="group"><a class="groupname" href="#Boosts">Changing the observer</a><a href="#Boosts-L41" data-module="Boosts">one_boost_four</a><a href="#Boosts-L49" data-module="Boosts">interpolate</a><a href="#Boosts-L60" data-module="Boosts">determinant</a><a href="#Boosts-L67" data-module="Boosts">determinant_ne</a><a href="#Boosts-L80" data-module="Boosts">moments_injective</a><a href="#Boosts-L99" data-module="Boosts">two_boosts</a><a href="#Boosts-L118" data-module="Boosts">response_order</a><a href="#Boosts-L142" data-module="Boosts">one_boost_ambiguous</a></div><div class="group"><a class="groupname" href="#GravitonReconstruction">Library imports</a></div></nav><div class="proof-text"><section class="source" id="Phase"><p class="kicker">Phase<span>6 results</span></p><h2>The duality phase</h2><p>Factor the Hermitian product, compare multipliers on overlapping patches and extend the common phase through zeros. Local constancy on each patch is a hypothesis.</p><p class="links"><a href="letter.html#th-finite">Theorem 3 ↗</a><a href="lean/GravitonReconstruction/Phase.lean">Phase.lean ↗</a></p><pre tabindex="0" aria-label="Phase Lean source"><code><span class="line normal" id="Phase-L1"><a tabindex="-1" aria-hidden="true" href="#Phase-L1" data-n="1"></a><b>import</b> Mathlib.Analysis.Complex.Basic</span>
+<span class="line normal" id="Phase-L2"><a tabindex="-1" aria-hidden="true" href="#Phase-L2" data-n="2"></a><b>import</b> Mathlib.Topology.LocallyConstant.Basic</span>
+<span class="line normal" id="Phase-L3"><a tabindex="-1" aria-hidden="true" href="#Phase-L3" data-n="3"></a><b>import</b> Mathlib.Tactic.LinearCombination</span>
+<span class="line normal" id="Phase-L4"><a tabindex="-1" aria-hidden="true" href="#Phase-L4" data-n="4"></a><b>import</b> Mathlib.Tactic.FieldSimp</span>
+<span class="line normal" id="Phase-L5"><a tabindex="-1" aria-hidden="true" href="#Phase-L5" data-n="5"></a></span>
+<span class="line comment" id="Phase-L6"><a tabindex="-1" aria-hidden="true" href="#Phase-L6" data-n="6"></a>/-!</span>
+<span class="line comment" id="Phase-L7"><a tabindex="-1" aria-hidden="true" href="#Phase-L7" data-n="7"></a>The four-dimensional comparison in Theorem 3, after extracting the</span>
+<span class="line comment" id="Phase-L8"><a tabindex="-1" aria-hidden="true" href="#Phase-L8" data-n="8"></a>Bel–Robinson tensor. A spin frame identifies the product with the matrix</span>
+<span class="line comment" id="Phase-L9"><a tabindex="-1" aria-hidden="true" href="#Phase-L9" data-n="9"></a>below. No choice of a global argument for a complex function is needed.</span>
+<span class="line comment" id="Phase-L10"><a tabindex="-1" aria-hidden="true" href="#Phase-L10" data-n="10"></a>-/</span>
+<span class="line normal" id="Phase-L11"><a tabindex="-1" aria-hidden="true" href="#Phase-L11" data-n="11"></a></span>
+<span class="line normal" id="Phase-L12"><a tabindex="-1" aria-hidden="true" href="#Phase-L12" data-n="12"></a><b>open</b> scoped ComplexConjugate Topology</span>
+<span class="line normal" id="Phase-L13"><a tabindex="-1" aria-hidden="true" href="#Phase-L13" data-n="13"></a><b>namespace</b> GravitonReconstruction.Phase</span>
+<span class="line normal" id="Phase-L14"><a tabindex="-1" aria-hidden="true" href="#Phase-L14" data-n="14"></a></span>
+<span class="line normal" id="Phase-L15"><a tabindex="-1" aria-hidden="true" href="#Phase-L15" data-n="15"></a><b>variable</b> {ι X : Type*}</span>
+<span class="line normal" id="Phase-L16"><a tabindex="-1" aria-hidden="true" href="#Phase-L16" data-n="16"></a></span>
+<span class="line comment" id="Phase-L17"><a tabindex="-1" aria-hidden="true" href="#Phase-L17" data-n="17"></a>/-- Equality of rank-one Hermitian products, including the zero matrix. -/</span>
+<span class="line normal" id="Phase-L18"><a tabindex="-1" aria-hidden="true" href="#Phase-L18" data-n="18"></a><b>def</b> SameProduct (v w : ι → ℂ) : Prop :=</span>
+<span class="line normal" id="Phase-L19"><a tabindex="-1" aria-hidden="true" href="#Phase-L19" data-n="19"></a>  ∀ i j, v i * conj (v j) = w i * conj (w j)</span>
+<span class="line normal" id="Phase-L20"><a tabindex="-1" aria-hidden="true" href="#Phase-L20" data-n="20"></a></span>
+<span class="line declaration" id="Phase-L21"><a tabindex="-1" aria-hidden="true" href="#Phase-L21" data-n="21"></a><b>theorem</b> diagonal {v w : ι → ℂ} (h : SameProduct v w) (i : ι) :</span>
+<span class="line normal" id="Phase-L22"><a tabindex="-1" aria-hidden="true" href="#Phase-L22" data-n="22"></a>    Complex.normSq (v i) = Complex.normSq (w i) := <b>by</b></span>
+<span class="line normal" id="Phase-L23"><a tabindex="-1" aria-hidden="true" href="#Phase-L23" data-n="23"></a>  <b>apply</b> Complex.ofReal_injective</span>
+<span class="line normal" id="Phase-L24"><a tabindex="-1" aria-hidden="true" href="#Phase-L24" data-n="24"></a>  simpa only [Complex.mul_conj] using h i i</span>
+<span class="line normal" id="Phase-L25"><a tabindex="-1" aria-hidden="true" href="#Phase-L25" data-n="25"></a></span>
+<span class="line comment" id="Phase-L26"><a tabindex="-1" aria-hidden="true" href="#Phase-L26" data-n="26"></a>/-- A nonzero pivot gives a unit multiplier. Zero data also force zero. -/</span>
+<span class="line declaration" id="Phase-L27"><a tabindex="-1" aria-hidden="true" href="#Phase-L27" data-n="27"></a><b>theorem</b> rankOne_iff (v w : ι → ℂ) :</span>
+<span class="line normal" id="Phase-L28"><a tabindex="-1" aria-hidden="true" href="#Phase-L28" data-n="28"></a>    SameProduct v w ↔ ∃ z : ℂ, Complex.normSq z = 1 ∧ ∀ i, w i = z * v i := <b>by</b></span>
+<span class="line normal" id="Phase-L29"><a tabindex="-1" aria-hidden="true" href="#Phase-L29" data-n="29"></a>  constructor</span>
+<span class="line normal" id="Phase-L30"><a tabindex="-1" aria-hidden="true" href="#Phase-L30" data-n="30"></a>  · <b>intro</b> h</span>
+<span class="line normal" id="Phase-L31"><a tabindex="-1" aria-hidden="true" href="#Phase-L31" data-n="31"></a>    by_cases hz : ∀ i, v i = 0</span>
+<span class="line normal" id="Phase-L32"><a tabindex="-1" aria-hidden="true" href="#Phase-L32" data-n="32"></a>    · refine ⟨1, Complex.normSq_one, fun i =&gt; ?_⟩</span>
+<span class="line normal" id="Phase-L33"><a tabindex="-1" aria-hidden="true" href="#Phase-L33" data-n="33"></a>      <b>have</b> hw : w i = 0 := Complex.normSq_eq_zero.mp</span>
+<span class="line normal" id="Phase-L34"><a tabindex="-1" aria-hidden="true" href="#Phase-L34" data-n="34"></a>        ((diagonal h i).symm.trans (Complex.normSq_eq_zero.mpr (hz i)))</span>
+<span class="line normal" id="Phase-L35"><a tabindex="-1" aria-hidden="true" href="#Phase-L35" data-n="35"></a>      rw [hw, hz, mul_zero]</span>
+<span class="line normal" id="Phase-L36"><a tabindex="-1" aria-hidden="true" href="#Phase-L36" data-n="36"></a>    <b>obtain</b> ⟨k, hk⟩ := not_forall.mp hz</span>
+<span class="line normal" id="Phase-L37"><a tabindex="-1" aria-hidden="true" href="#Phase-L37" data-n="37"></a>    <b>have</b> hn : Complex.normSq (w k) ≠ 0 := <b>by</b></span>
+<span class="line normal" id="Phase-L38"><a tabindex="-1" aria-hidden="true" href="#Phase-L38" data-n="38"></a>      rw [← diagonal h k, Ne, Complex.normSq_eq_zero]</span>
+<span class="line normal" id="Phase-L39"><a tabindex="-1" aria-hidden="true" href="#Phase-L39" data-n="39"></a>      <b>exact</b> hk</span>
+<span class="line normal" id="Phase-L40"><a tabindex="-1" aria-hidden="true" href="#Phase-L40" data-n="40"></a>    <b>have</b> hc : conj (w k) ≠ 0 :=</span>
+<span class="line normal" id="Phase-L41"><a tabindex="-1" aria-hidden="true" href="#Phase-L41" data-n="41"></a>      (map_ne_zero _).mpr (fun e =&gt; hn (Complex.normSq_eq_zero.mpr e))</span>
+<span class="line normal" id="Phase-L42"><a tabindex="-1" aria-hidden="true" href="#Phase-L42" data-n="42"></a>    refine ⟨conj (v k) / conj (w k), ?_, fun i =&gt; ?_⟩</span>
+<span class="line normal" id="Phase-L43"><a tabindex="-1" aria-hidden="true" href="#Phase-L43" data-n="43"></a>    · rw [Complex.normSq_div, Complex.normSq_conj, Complex.normSq_conj,</span>
+<span class="line normal" id="Phase-L44"><a tabindex="-1" aria-hidden="true" href="#Phase-L44" data-n="44"></a>          diagonal h k, div_self hn]</span>
+<span class="line normal" id="Phase-L45"><a tabindex="-1" aria-hidden="true" href="#Phase-L45" data-n="45"></a>    · <b>apply</b> mul_right_cancel₀ hc</span>
+<span class="line normal" id="Phase-L46"><a tabindex="-1" aria-hidden="true" href="#Phase-L46" data-n="46"></a>      rw [← h i k]</span>
+<span class="line normal" id="Phase-L47"><a tabindex="-1" aria-hidden="true" href="#Phase-L47" data-n="47"></a>      field_simp</span>
+<span class="line normal" id="Phase-L48"><a tabindex="-1" aria-hidden="true" href="#Phase-L48" data-n="48"></a>  · rintro ⟨z, unit, hw⟩ i j</span>
+<span class="line normal" id="Phase-L49"><a tabindex="-1" aria-hidden="true" href="#Phase-L49" data-n="49"></a>    rw [hw, hw, map_mul]</span>
+<span class="line normal" id="Phase-L50"><a tabindex="-1" aria-hidden="true" href="#Phase-L50" data-n="50"></a>    calc</span>
+<span class="line normal" id="Phase-L51"><a tabindex="-1" aria-hidden="true" href="#Phase-L51" data-n="51"></a>      _ = (z * conj z) * (v i * conj (v j)) := <b>by</b></span>
+<span class="line normal" id="Phase-L52"><a tabindex="-1" aria-hidden="true" href="#Phase-L52" data-n="52"></a>        rw [Complex.mul_conj, unit, Complex.ofReal_one, one_mul]</span>
+<span class="line normal" id="Phase-L53"><a tabindex="-1" aria-hidden="true" href="#Phase-L53" data-n="53"></a>      _ = _ := <b>by</b> ring</span>
+<span class="line normal" id="Phase-L54"><a tabindex="-1" aria-hidden="true" href="#Phase-L54" data-n="54"></a></span>
+<span class="line comment" id="Phase-L55"><a tabindex="-1" aria-hidden="true" href="#Phase-L55" data-n="55"></a>/-- A change of local representative is unique wherever the field is nonzero. -/</span>
+<span class="line declaration" id="Phase-L56"><a tabindex="-1" aria-hidden="true" href="#Phase-L56" data-n="56"></a><b>theorem</b> uniqueMultiplier {v w : ι → ℂ} {a b : ℂ} (hv : ∃ i, v i ≠ 0)</span>
+<span class="line normal" id="Phase-L57"><a tabindex="-1" aria-hidden="true" href="#Phase-L57" data-n="57"></a>    (ha : ∀ i, w i = a * v i) (hb : ∀ i, w i = b * v i) : a = b := <b>by</b></span>
+<span class="line normal" id="Phase-L58"><a tabindex="-1" aria-hidden="true" href="#Phase-L58" data-n="58"></a>  <b>obtain</b> ⟨k, hk⟩ := hv</span>
+<span class="line normal" id="Phase-L59"><a tabindex="-1" aria-hidden="true" href="#Phase-L59" data-n="59"></a>  <b>exact</b> mul_right_cancel₀ hk ((ha k).symm.trans (hb k))</span>
+<span class="line normal" id="Phase-L60"><a tabindex="-1" aria-hidden="true" href="#Phase-L60" data-n="60"></a></span>
+<span class="line comment" id="Phase-L61"><a tabindex="-1" aria-hidden="true" href="#Phase-L61" data-n="61"></a>/-- The locally constant comparison on the connected nonzero locus</span>
+<span class="line comment" id="Phase-L62"><a tabindex="-1" aria-hidden="true" href="#Phase-L62" data-n="62"></a>extends across zeros by continuity. Local proportionality with a *fixed*</span>
+<span class="line comment" id="Phase-L63"><a tabindex="-1" aria-hidden="true" href="#Phase-L63" data-n="63"></a>multiplier on each neighborhood is the differential input to this lemma. -/</span>
+<span class="line declaration" id="Phase-L64"><a tabindex="-1" aria-hidden="true" href="#Phase-L64" data-n="64"></a><b>theorem</b> globalPhase [TopologicalSpace X] (v w : X → ι → ℂ)</span>
+<span class="line normal" id="Phase-L65"><a tabindex="-1" aria-hidden="true" href="#Phase-L65" data-n="65"></a>    (hv : ∀ i, Continuous fun x =&gt; v x i) (hw : ∀ i, Continuous fun x =&gt; w x i)</span>
+<span class="line normal" id="Phase-L66"><a tabindex="-1" aria-hidden="true" href="#Phase-L66" data-n="66"></a>    (s : Set X) [ConnectedSpace s] (dense : Dense s)</span>
+<span class="line normal" id="Phase-L67"><a tabindex="-1" aria-hidden="true" href="#Phase-L67" data-n="67"></a>    (nz : ∀ x : s, ∃ i, v x i ≠ 0)</span>
+<span class="line normal" id="Phase-L68"><a tabindex="-1" aria-hidden="true" href="#Phase-L68" data-n="68"></a>    (data : ∀ x : s, SameProduct (v x) (w x))</span>
+<span class="line normal" id="Phase-L69"><a tabindex="-1" aria-hidden="true" href="#Phase-L69" data-n="69"></a>    (patch : ∀ x : s, ∃ c : ℂ, ∀ᶠ y : s in 𝓝 x, ∀ i, w y i = c * v y i) :</span>
+<span class="line normal" id="Phase-L70"><a tabindex="-1" aria-hidden="true" href="#Phase-L70" data-n="70"></a>    ∃ c : ℂ, Complex.normSq c = 1 ∧ ∀ x i, w x i = c * v x i := <b>by</b></span>
+<span class="line normal" id="Phase-L71"><a tabindex="-1" aria-hidden="true" href="#Phase-L71" data-n="71"></a>  <b>have</b> point := fun x : s =&gt; (rankOne_iff _ _).mp (data x)</span>
+<span class="line normal" id="Phase-L72"><a tabindex="-1" aria-hidden="true" href="#Phase-L72" data-n="72"></a>  <b>let</b> z := fun x : s =&gt; (point x).choose</span>
+<span class="line normal" id="Phase-L73"><a tabindex="-1" aria-hidden="true" href="#Phase-L73" data-n="73"></a>  <b>have</b> hz : ∀ x : s, Complex.normSq (z x) = 1 ∧ ∀ i, w x i = z x * v x i :=</span>
+<span class="line normal" id="Phase-L74"><a tabindex="-1" aria-hidden="true" href="#Phase-L74" data-n="74"></a>    fun x =&gt; (point x).choose_spec</span>
+<span class="line normal" id="Phase-L75"><a tabindex="-1" aria-hidden="true" href="#Phase-L75" data-n="75"></a>  <b>have</b> flat : IsLocallyConstant z := <b>by</b></span>
+<span class="line normal" id="Phase-L76"><a tabindex="-1" aria-hidden="true" href="#Phase-L76" data-n="76"></a>    refine (IsLocallyConstant.iff_eventually_eq z).mpr fun x =&gt; ?_</span>
+<span class="line normal" id="Phase-L77"><a tabindex="-1" aria-hidden="true" href="#Phase-L77" data-n="77"></a>    <b>obtain</b> ⟨c, hc⟩ := patch x</span>
+<span class="line normal" id="Phase-L78"><a tabindex="-1" aria-hidden="true" href="#Phase-L78" data-n="78"></a>    <b>have</b> hx : z x = c := uniqueMultiplier (nz x) (hz x).2 hc.self_of_nhds</span>
+<span class="line normal" id="Phase-L79"><a tabindex="-1" aria-hidden="true" href="#Phase-L79" data-n="79"></a>    <b>exact</b> hc.mono fun y hy =&gt; (uniqueMultiplier (nz y) (hz y).2 hy).trans hx.symm</span>
+<span class="line normal" id="Phase-L80"><a tabindex="-1" aria-hidden="true" href="#Phase-L80" data-n="80"></a>  <b>obtain</b> ⟨p⟩ := ‹ConnectedSpace s›.toNonempty</span>
+<span class="line normal" id="Phase-L81"><a tabindex="-1" aria-hidden="true" href="#Phase-L81" data-n="81"></a>  refine ⟨z p, (hz p).1, fun x i =&gt; ?_⟩</span>
+<span class="line normal" id="Phase-L82"><a tabindex="-1" aria-hidden="true" href="#Phase-L82" data-n="82"></a>  <b>have</b> eq : Set.EqOn (fun y =&gt; w y i) (fun y =&gt; z p * v y i) s := <b>by</b></span>
+<span class="line normal" id="Phase-L83"><a tabindex="-1" aria-hidden="true" href="#Phase-L83" data-n="83"></a>    <b>intro</b> y hy</span>
+<span class="line normal" id="Phase-L84"><a tabindex="-1" aria-hidden="true" href="#Phase-L84" data-n="84"></a>    rw [← flat.apply_eq_of_preconnectedSpace ⟨y, hy⟩ p]</span>
+<span class="line normal" id="Phase-L85"><a tabindex="-1" aria-hidden="true" href="#Phase-L85" data-n="85"></a>    <b>exact</b> (hz ⟨y, hy⟩).2 i</span>
+<span class="line normal" id="Phase-L86"><a tabindex="-1" aria-hidden="true" href="#Phase-L86" data-n="86"></a>  <b>exact</b> eq.closure (hw i) (continuous_const.mul (hv i)) (dense x)</span>
+<span class="line normal" id="Phase-L87"><a tabindex="-1" aria-hidden="true" href="#Phase-L87" data-n="87"></a></span>
+<span class="line comment" id="Phase-L88"><a tabindex="-1" aria-hidden="true" href="#Phase-L88" data-n="88"></a>/-- Two real-linearly independent values of ζ force a global multiplier</span>
+<span class="line comment" id="Phase-L89"><a tabindex="-1" aria-hidden="true" href="#Phase-L89" data-n="89"></a>preserving the real part of ζ to be a sign. -/</span>
+<span class="line declaration" id="Phase-L90"><a tabindex="-1" aria-hidden="true" href="#Phase-L90" data-n="90"></a><b>theorem</b> phase_is_sign {z a b : ℂ}</span>
+<span class="line normal" id="Phase-L91"><a tabindex="-1" aria-hidden="true" href="#Phase-L91" data-n="91"></a>    (indep : a.re * b.im - a.im * b.re ≠ 0)</span>
+<span class="line normal" id="Phase-L92"><a tabindex="-1" aria-hidden="true" href="#Phase-L92" data-n="92"></a>    (ha : (z ^ 2 * a).re = a.re) (hb : (z ^ 2 * b).re = b.re) :</span>
+<span class="line normal" id="Phase-L93"><a tabindex="-1" aria-hidden="true" href="#Phase-L93" data-n="93"></a>    z = 1 ∨ z = -1 := <b>by</b></span>
+<span class="line normal" id="Phase-L94"><a tabindex="-1" aria-hidden="true" href="#Phase-L94" data-n="94"></a>  rw [Complex.mul_re] at ha hb</span>
+<span class="line normal" id="Phase-L95"><a tabindex="-1" aria-hidden="true" href="#Phase-L95" data-n="95"></a>  <b>apply</b> sq_eq_one_iff.mp</span>
+<span class="line normal" id="Phase-L96"><a tabindex="-1" aria-hidden="true" href="#Phase-L96" data-n="96"></a>  <b>apply</b> Complex.ext</span>
+<span class="line normal" id="Phase-L97"><a tabindex="-1" aria-hidden="true" href="#Phase-L97" data-n="97"></a>  · rw [Complex.one_re]</span>
+<span class="line normal" id="Phase-L98"><a tabindex="-1" aria-hidden="true" href="#Phase-L98" data-n="98"></a>    <b>apply</b> mul_right_cancel₀ indep</span>
+<span class="line normal" id="Phase-L99"><a tabindex="-1" aria-hidden="true" href="#Phase-L99" data-n="99"></a>    linear_combination b.im * ha - a.im * hb</span>
+<span class="line normal" id="Phase-L100"><a tabindex="-1" aria-hidden="true" href="#Phase-L100" data-n="100"></a>  · rw [Complex.one_im]</span>
+<span class="line normal" id="Phase-L101"><a tabindex="-1" aria-hidden="true" href="#Phase-L101" data-n="101"></a>    <b>apply</b> mul_right_cancel₀ indep</span>
+<span class="line normal" id="Phase-L102"><a tabindex="-1" aria-hidden="true" href="#Phase-L102" data-n="102"></a>    linear_combination b.re * ha - a.re * hb</span>
+<span class="line normal" id="Phase-L103"><a tabindex="-1" aria-hidden="true" href="#Phase-L103" data-n="103"></a></span>
+<span class="line comment" id="Phase-L104"><a tabindex="-1" aria-hidden="true" href="#Phase-L104" data-n="104"></a>/-- The three terms of the scalar/vector doublet density after including</span>
+<span class="line comment" id="Phase-L105"><a tabindex="-1" aria-hidden="true" href="#Phase-L105" data-n="105"></a>the radial weights. The last coefficient includes the field-square term. -/</span>
+<span class="line normal" id="Phase-L106"><a tabindex="-1" aria-hidden="true" href="#Phase-L106" data-n="106"></a>noncomputable <b>def</b> density (a b : ℝ) (dt dr u : ℂ) : ℝ :=</span>
+<span class="line normal" id="Phase-L107"><a tabindex="-1" aria-hidden="true" href="#Phase-L107" data-n="107"></a>  a * (Complex.normSq dt + Complex.normSq dr) + b * Complex.normSq u</span>
+<span class="line normal" id="Phase-L108"><a tabindex="-1" aria-hidden="true" href="#Phase-L108" data-n="108"></a></span>
+<span class="line declaration" id="Phase-L109"><a tabindex="-1" aria-hidden="true" href="#Phase-L109" data-n="109"></a><b>theorem</b> density_invariant {z : ℂ} (unit : Complex.normSq z = 1)</span>
+<span class="line normal" id="Phase-L110"><a tabindex="-1" aria-hidden="true" href="#Phase-L110" data-n="110"></a>    (a b : ℝ) (dt dr u : ℂ) :</span>
+<span class="line normal" id="Phase-L111"><a tabindex="-1" aria-hidden="true" href="#Phase-L111" data-n="111"></a>    density a b (z * dt) (z * dr) (z * u) = density a b dt dr u := <b>by</b></span>
+<span class="line normal" id="Phase-L112"><a tabindex="-1" aria-hidden="true" href="#Phase-L112" data-n="112"></a>  simp only [density, Complex.normSq_mul, unit, one_mul]</span>
+<span class="line normal" id="Phase-L113"><a tabindex="-1" aria-hidden="true" href="#Phase-L113" data-n="113"></a></span>
+<span class="line normal" id="Phase-L114"><a tabindex="-1" aria-hidden="true" href="#Phase-L114" data-n="114"></a><b>end</b> GravitonReconstruction.Phase</span>
+</code></pre><a class="return" href="#scope">Back to the index ↑</a></section><section class="source" id="Spinor"><p class="kicker">Spinor<span>4 results</span></p><h2>The type N exception</h2><p>A symmetric four-spinor has an annihilator precisely on the pure-power cone. A nonzero field then has only one possible line of annihilators.</p><p class="links"><a href="letter.html#eq-phase">Equation (17) ↗</a><a href="lean/GravitonReconstruction/Spinor.lean">Spinor.lean ↗</a></p><pre tabindex="0" aria-label="Spinor Lean source"><code><span class="line normal" id="Spinor-L1"><a tabindex="-1" aria-hidden="true" href="#Spinor-L1" data-n="1"></a><b>import</b> Mathlib.Basic.Complex.Basic</span>
+<span class="line normal" id="Spinor-L2"><a tabindex="-1" aria-hidden="true" href="#Spinor-L2" data-n="2"></a><b>import</b> Mathlib.Tactic.LinearCombination</span>
+<span class="line normal" id="Spinor-L3"><a tabindex="-1" aria-hidden="true" href="#Spinor-L3" data-n="3"></a><b>import</b> Mathlib.Tactic.FieldSimp</span>
+<span class="line normal" id="Spinor-L4"><a tabindex="-1" aria-hidden="true" href="#Spinor-L4" data-n="4"></a><b>import</b> Mathlib.Tactic.Ring</span>
+<span class="line normal" id="Spinor-L5"><a tabindex="-1" aria-hidden="true" href="#Spinor-L5" data-n="5"></a></span>
+<span class="line comment" id="Spinor-L6"><a tabindex="-1" aria-hidden="true" href="#Spinor-L6" data-n="6"></a>/-!</span>
+<span class="line comment" id="Spinor-L7"><a tabindex="-1" aria-hidden="true" href="#Spinor-L7" data-n="7"></a>The kernel in the phase equation of Theorem 3. In a spin frame, the</span>
+<span class="line comment" id="Spinor-L8"><a tabindex="-1" aria-hidden="true" href="#Spinor-L8" data-n="8"></a>symmetric four-spinor has five entries, without binomial multiplicities.</span>
+<span class="line comment" id="Spinor-L9"><a tabindex="-1" aria-hidden="true" href="#Spinor-L9" data-n="9"></a>Fixing the primed index leaves a pair (s,t) of complex numbers.</span>
+<span class="line comment" id="Spinor-L10"><a tabindex="-1" aria-hidden="true" href="#Spinor-L10" data-n="10"></a>-/</span>
+<span class="line normal" id="Spinor-L11"><a tabindex="-1" aria-hidden="true" href="#Spinor-L11" data-n="11"></a></span>
+<span class="line normal" id="Spinor-L12"><a tabindex="-1" aria-hidden="true" href="#Spinor-L12" data-n="12"></a><b>namespace</b> GravitonReconstruction.Spinor</span>
+<span class="line normal" id="Spinor-L13"><a tabindex="-1" aria-hidden="true" href="#Spinor-L13" data-n="13"></a></span>
+<span class="line normal" id="Spinor-L14"><a tabindex="-1" aria-hidden="true" href="#Spinor-L14" data-n="14"></a><b>structure</b> Quartic <b>where</b></span>
+<span class="line normal" id="Spinor-L15"><a tabindex="-1" aria-hidden="true" href="#Spinor-L15" data-n="15"></a>  a : ℂ</span>
+<span class="line normal" id="Spinor-L16"><a tabindex="-1" aria-hidden="true" href="#Spinor-L16" data-n="16"></a>  b : ℂ</span>
+<span class="line normal" id="Spinor-L17"><a tabindex="-1" aria-hidden="true" href="#Spinor-L17" data-n="17"></a>  c : ℂ</span>
+<span class="line normal" id="Spinor-L18"><a tabindex="-1" aria-hidden="true" href="#Spinor-L18" data-n="18"></a>  d : ℂ</span>
+<span class="line normal" id="Spinor-L19"><a tabindex="-1" aria-hidden="true" href="#Spinor-L19" data-n="19"></a>  e : ℂ</span>
+<span class="line normal" id="Spinor-L20"><a tabindex="-1" aria-hidden="true" href="#Spinor-L20" data-n="20"></a></span>
+<span class="line comment" id="Spinor-L21"><a tabindex="-1" aria-hidden="true" href="#Spinor-L21" data-n="21"></a>/-- Components of the contraction with a single spinor. -/</span>
+<span class="line normal" id="Spinor-L22"><a tabindex="-1" aria-hidden="true" href="#Spinor-L22" data-n="22"></a><b>def</b> Kills (q : Quartic) (s t : ℂ) : Prop :=</span>
+<span class="line normal" id="Spinor-L23"><a tabindex="-1" aria-hidden="true" href="#Spinor-L23" data-n="23"></a>  s * q.a + t * q.b = 0 ∧ s * q.b + t * q.c = 0 ∧</span>
+<span class="line normal" id="Spinor-L24"><a tabindex="-1" aria-hidden="true" href="#Spinor-L24" data-n="24"></a>  s * q.c + t * q.d = 0 ∧ s * q.d + t * q.e = 0</span>
+<span class="line normal" id="Spinor-L25"><a tabindex="-1" aria-hidden="true" href="#Spinor-L25" data-n="25"></a></span>
+<span class="line comment" id="Spinor-L26"><a tabindex="-1" aria-hidden="true" href="#Spinor-L26" data-n="26"></a>/-- A pure fourth power times a scalar. This cone includes the zero field.</span>
+<span class="line comment" id="Spinor-L27"><a tabindex="-1" aria-hidden="true" href="#Spinor-L27" data-n="27"></a>Its nonzero part is the Petrov type N locus. -/</span>
+<span class="line normal" id="Spinor-L28"><a tabindex="-1" aria-hidden="true" href="#Spinor-L28" data-n="28"></a><b>def</b> Pure (q : Quartic) : Prop :=</span>
+<span class="line normal" id="Spinor-L29"><a tabindex="-1" aria-hidden="true" href="#Spinor-L29" data-n="29"></a>  ∃ k x y : ℂ, (x ≠ 0 ∨ y ≠ 0) ∧</span>
+<span class="line normal" id="Spinor-L30"><a tabindex="-1" aria-hidden="true" href="#Spinor-L30" data-n="30"></a>    q = ⟨k * x^4, k * x^3 * y, k * x^2 * y^2, k * x * y^3, k * y^4⟩</span>
+<span class="line normal" id="Spinor-L31"><a tabindex="-1" aria-hidden="true" href="#Spinor-L31" data-n="31"></a></span>
+<span class="line declaration" id="Spinor-L32"><a tabindex="-1" aria-hidden="true" href="#Spinor-L32" data-n="32"></a>lemma nextEntry {s t a b : ℂ} (ht : t ≠ 0) (h : s * a + t * b = 0) :</span>
+<span class="line normal" id="Spinor-L33"><a tabindex="-1" aria-hidden="true" href="#Spinor-L33" data-n="33"></a>    b = a * (-s / t) := <b>by</b></span>
+<span class="line normal" id="Spinor-L34"><a tabindex="-1" aria-hidden="true" href="#Spinor-L34" data-n="34"></a>  field_simp</span>
+<span class="line normal" id="Spinor-L35"><a tabindex="-1" aria-hidden="true" href="#Spinor-L35" data-n="35"></a>  linear_combination h</span>
+<span class="line normal" id="Spinor-L36"><a tabindex="-1" aria-hidden="true" href="#Spinor-L36" data-n="36"></a></span>
+<span class="line comment" id="Spinor-L37"><a tabindex="-1" aria-hidden="true" href="#Spinor-L37" data-n="37"></a>/-- Both directions, including the spin-frame chart in which t vanishes. -/</span>
+<span class="line declaration" id="Spinor-L38"><a tabindex="-1" aria-hidden="true" href="#Spinor-L38" data-n="38"></a><b>theorem</b> kernel_iff (q : Quartic) :</span>
+<span class="line normal" id="Spinor-L39"><a tabindex="-1" aria-hidden="true" href="#Spinor-L39" data-n="39"></a>    (∃ s t, (s ≠ 0 ∨ t ≠ 0) ∧ Kills q s t) ↔ Pure q := <b>by</b></span>
+<span class="line normal" id="Spinor-L40"><a tabindex="-1" aria-hidden="true" href="#Spinor-L40" data-n="40"></a>  rcases q with ⟨a, b, c, d, e⟩</span>
+<span class="line normal" id="Spinor-L41"><a tabindex="-1" aria-hidden="true" href="#Spinor-L41" data-n="41"></a>  constructor</span>
+<span class="line normal" id="Spinor-L42"><a tabindex="-1" aria-hidden="true" href="#Spinor-L42" data-n="42"></a>  · rintro ⟨s, t, hst, h⟩</span>
+<span class="line normal" id="Spinor-L43"><a tabindex="-1" aria-hidden="true" href="#Spinor-L43" data-n="43"></a>    change s * a + t * b = 0 ∧ s * b + t * c = 0 ∧</span>
+<span class="line normal" id="Spinor-L44"><a tabindex="-1" aria-hidden="true" href="#Spinor-L44" data-n="44"></a>      s * c + t * d = 0 ∧ s * d + t * e = 0 at h</span>
+<span class="line normal" id="Spinor-L45"><a tabindex="-1" aria-hidden="true" href="#Spinor-L45" data-n="45"></a>    <b>obtain</b> ⟨h₁, h₂, h₃, h₄⟩ := h</span>
+<span class="line normal" id="Spinor-L46"><a tabindex="-1" aria-hidden="true" href="#Spinor-L46" data-n="46"></a>    by_cases ht : t = 0</span>
+<span class="line normal" id="Spinor-L47"><a tabindex="-1" aria-hidden="true" href="#Spinor-L47" data-n="47"></a>    · <b>have</b> hs : s ≠ 0 := hst.resolve_right (not_not.mpr ht)</span>
+<span class="line normal" id="Spinor-L48"><a tabindex="-1" aria-hidden="true" href="#Spinor-L48" data-n="48"></a>      simp only [ht, zero_mul, add_zero, mul_eq_zero, hs, false_or] at h₁ h₂ h₃ h₄</span>
+<span class="line normal" id="Spinor-L49"><a tabindex="-1" aria-hidden="true" href="#Spinor-L49" data-n="49"></a>      refine ⟨e, 0, 1, Or.inr one_ne_zero, ?_⟩</span>
+<span class="line normal" id="Spinor-L50"><a tabindex="-1" aria-hidden="true" href="#Spinor-L50" data-n="50"></a>      simp [h₁, h₂, h₃, h₄]</span>
+<span class="line normal" id="Spinor-L51"><a tabindex="-1" aria-hidden="true" href="#Spinor-L51" data-n="51"></a>    · refine ⟨a, 1, -s / t, Or.inl one_ne_zero, ?_⟩</span>
+<span class="line normal" id="Spinor-L52"><a tabindex="-1" aria-hidden="true" href="#Spinor-L52" data-n="52"></a>      rw [nextEntry ht h₄, nextEntry ht h₃, nextEntry ht h₂, nextEntry ht h₁]</span>
+<span class="line normal" id="Spinor-L53"><a tabindex="-1" aria-hidden="true" href="#Spinor-L53" data-n="53"></a>      congr 1 &lt;;&gt; ring</span>
+<span class="line normal" id="Spinor-L54"><a tabindex="-1" aria-hidden="true" href="#Spinor-L54" data-n="54"></a>  · rintro ⟨k, x, y, h, hq⟩</span>
+<span class="line normal" id="Spinor-L55"><a tabindex="-1" aria-hidden="true" href="#Spinor-L55" data-n="55"></a>    refine ⟨y, -x, h.symm.imp_right (fun hx =&gt; neg_ne_zero.mpr hx), ?_⟩</span>
+<span class="line normal" id="Spinor-L56"><a tabindex="-1" aria-hidden="true" href="#Spinor-L56" data-n="56"></a>    rw [hq]</span>
+<span class="line normal" id="Spinor-L57"><a tabindex="-1" aria-hidden="true" href="#Spinor-L57" data-n="57"></a>    unfold Kills</span>
+<span class="line normal" id="Spinor-L58"><a tabindex="-1" aria-hidden="true" href="#Spinor-L58" data-n="58"></a>    dsimp</span>
+<span class="line normal" id="Spinor-L59"><a tabindex="-1" aria-hidden="true" href="#Spinor-L59" data-n="59"></a>    <b>exact</b> ⟨<b>by</b> ring, <b>by</b> ring, <b>by</b> ring, <b>by</b> ring⟩</span>
+<span class="line normal" id="Spinor-L60"><a tabindex="-1" aria-hidden="true" href="#Spinor-L60" data-n="60"></a></span>
+<span class="line comment" id="Spinor-L61"><a tabindex="-1" aria-hidden="true" href="#Spinor-L61" data-n="61"></a>/-- Each column of the phase gradient vanishes off the pure-power cone. -/</span>
+<span class="line declaration" id="Spinor-L62"><a tabindex="-1" aria-hidden="true" href="#Spinor-L62" data-n="62"></a><b>theorem</b> column_zero {q : Quartic} (ordinary : ¬ Pure q) {s t : ℂ}</span>
+<span class="line normal" id="Spinor-L63"><a tabindex="-1" aria-hidden="true" href="#Spinor-L63" data-n="63"></a>    (h : Kills q s t) : s = 0 ∧ t = 0 := <b>by</b></span>
+<span class="line normal" id="Spinor-L64"><a tabindex="-1" aria-hidden="true" href="#Spinor-L64" data-n="64"></a>  <b>have</b> hn : ¬ (s ≠ 0 ∨ t ≠ 0) := fun hst =&gt;</span>
+<span class="line normal" id="Spinor-L65"><a tabindex="-1" aria-hidden="true" href="#Spinor-L65" data-n="65"></a>    ordinary ((kernel_iff q).mp ⟨s, t, hst, h⟩)</span>
+<span class="line normal" id="Spinor-L66"><a tabindex="-1" aria-hidden="true" href="#Spinor-L66" data-n="66"></a>  simpa only [not_or, not_ne_iff] using hn</span>
+<span class="line normal" id="Spinor-L67"><a tabindex="-1" aria-hidden="true" href="#Spinor-L67" data-n="67"></a></span>
+<span class="line comment" id="Spinor-L68"><a tabindex="-1" aria-hidden="true" href="#Spinor-L68" data-n="68"></a>/-- Any two annihilators of a nonzero spinor lie on the same line. -/</span>
+<span class="line declaration" id="Spinor-L69"><a tabindex="-1" aria-hidden="true" href="#Spinor-L69" data-n="69"></a><b>theorem</b> kernel_line {q : Quartic} (nz : q ≠ ⟨0, 0, 0, 0, 0⟩) {s t u v : ℂ}</span>
+<span class="line normal" id="Spinor-L70"><a tabindex="-1" aria-hidden="true" href="#Spinor-L70" data-n="70"></a>    (h : Kills q s t) (h&#x27; : Kills q u v) : s * v - t * u = 0 := <b>by</b></span>
+<span class="line normal" id="Spinor-L71"><a tabindex="-1" aria-hidden="true" href="#Spinor-L71" data-n="71"></a>  by_contra det</span>
+<span class="line normal" id="Spinor-L72"><a tabindex="-1" aria-hidden="true" href="#Spinor-L72" data-n="72"></a>  <b>have</b> pair : ∀ a b : ℂ, s * a + t * b = 0 → u * a + v * b = 0 → a = 0 ∧ b = 0 := <b>by</b></span>
+<span class="line normal" id="Spinor-L73"><a tabindex="-1" aria-hidden="true" href="#Spinor-L73" data-n="73"></a>    <b>intro</b> a b hab hab&#x27;</span>
+<span class="line normal" id="Spinor-L74"><a tabindex="-1" aria-hidden="true" href="#Spinor-L74" data-n="74"></a>    constructor</span>
+<span class="line normal" id="Spinor-L75"><a tabindex="-1" aria-hidden="true" href="#Spinor-L75" data-n="75"></a>    · <b>apply</b> mul_left_cancel₀ det</span>
+<span class="line normal" id="Spinor-L76"><a tabindex="-1" aria-hidden="true" href="#Spinor-L76" data-n="76"></a>      linear_combination v * hab - t * hab&#x27;</span>
+<span class="line normal" id="Spinor-L77"><a tabindex="-1" aria-hidden="true" href="#Spinor-L77" data-n="77"></a>    · <b>apply</b> mul_left_cancel₀ det</span>
+<span class="line normal" id="Spinor-L78"><a tabindex="-1" aria-hidden="true" href="#Spinor-L78" data-n="78"></a>      linear_combination s * hab&#x27; - u * hab</span>
+<span class="line normal" id="Spinor-L79"><a tabindex="-1" aria-hidden="true" href="#Spinor-L79" data-n="79"></a>  <b>obtain</b> ⟨ha, hb⟩ := pair _ _ h.1 h&#x27;.1</span>
+<span class="line normal" id="Spinor-L80"><a tabindex="-1" aria-hidden="true" href="#Spinor-L80" data-n="80"></a>  <b>obtain</b> ⟨hc, hd⟩ := pair _ _ h.2.2.1 h&#x27;.2.2.1</span>
+<span class="line normal" id="Spinor-L81"><a tabindex="-1" aria-hidden="true" href="#Spinor-L81" data-n="81"></a>  <b>have</b> he := (pair _ _ h.2.2.2 h&#x27;.2.2.2).2</span>
+<span class="line normal" id="Spinor-L82"><a tabindex="-1" aria-hidden="true" href="#Spinor-L82" data-n="82"></a>  <b>apply</b> nz</span>
+<span class="line normal" id="Spinor-L83"><a tabindex="-1" aria-hidden="true" href="#Spinor-L83" data-n="83"></a>  calc</span>
+<span class="line normal" id="Spinor-L84"><a tabindex="-1" aria-hidden="true" href="#Spinor-L84" data-n="84"></a>    q = ⟨q.a, q.b, q.c, q.d, q.e⟩ := rfl</span>
+<span class="line normal" id="Spinor-L85"><a tabindex="-1" aria-hidden="true" href="#Spinor-L85" data-n="85"></a>    _ = _ := <b>by</b> rw [ha, hb, hc, hd, he]</span>
+<span class="line normal" id="Spinor-L86"><a tabindex="-1" aria-hidden="true" href="#Spinor-L86" data-n="86"></a></span>
+<span class="line normal" id="Spinor-L87"><a tabindex="-1" aria-hidden="true" href="#Spinor-L87" data-n="87"></a><b>end</b> GravitonReconstruction.Spinor</span>
+</code></pre><a class="return" href="#scope">Back to the index ↑</a></section><section class="source" id="PlaneWave"><p class="kicker">PlaneWave<span>11 results</span></p><h2>Analytic plane waves</h2><p>The two data functions determine the current up to conjugation. One nonzero interval suffices to compare profiles. Real analyticity extends the result across zeros.</p><p class="links"><a href="letter.html#prop-twist">Proposition 4 ↗</a><a href="lean/GravitonReconstruction/PlaneWave.lean">PlaneWave.lean ↗</a></p><pre tabindex="0" aria-label="PlaneWave Lean source"><code><span class="line normal" id="PlaneWave-L1"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L1" data-n="1"></a><b>import</b> Mathlib.Analysis.Analytic.IsolatedZeros</span>
+<span class="line normal" id="PlaneWave-L2"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L2" data-n="2"></a><b>import</b> Mathlib.Analysis.Calculus.Deriv.Star</span>
+<span class="line normal" id="PlaneWave-L3"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L3" data-n="3"></a><b>import</b> Mathlib.Analysis.Calculus.Deriv.Mul</span>
+<span class="line normal" id="PlaneWave-L4"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L4" data-n="4"></a><b>import</b> Mathlib.Analysis.Calculus.Deriv.Inv</span>
+<span class="line normal" id="PlaneWave-L5"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L5" data-n="5"></a><b>import</b> Mathlib.Analysis.Calculus.MeanValue</span>
+<span class="line normal" id="PlaneWave-L6"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L6" data-n="6"></a><b>import</b> Mathlib.Analysis.Complex.Basic</span>
+<span class="line normal" id="PlaneWave-L7"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L7" data-n="7"></a><b>import</b> Mathlib.Tactic.LinearCombination</span>
+<span class="line normal" id="PlaneWave-L8"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L8" data-n="8"></a><b>import</b> Mathlib.Tactic.FieldSimp</span>
+<span class="line normal" id="PlaneWave-L9"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L9" data-n="9"></a><b>import</b> Mathlib.Tactic.Ring</span>
+<span class="line normal" id="PlaneWave-L10"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L10" data-n="10"></a></span>
+<span class="line comment" id="PlaneWave-L11"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L11" data-n="11"></a>/-!</span>
+<span class="line comment" id="PlaneWave-L12"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L12" data-n="12"></a>Analytic plane waves in Proposition 4. We take the leading intensity</span>
+<span class="line comment" id="PlaneWave-L13"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L13" data-n="13"></a>and the second area coefficient *as functions* on an open interval.</span>
+<span class="line comment" id="PlaneWave-L14"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L14" data-n="14"></a>Complex-valued expressions for real quantities simplify the product</span>
+<span class="line comment" id="PlaneWave-L15"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L15" data-n="15"></a>rules. The input coefficient comes from the gravity calculation.</span>
+<span class="line comment" id="PlaneWave-L16"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L16" data-n="16"></a>-/</span>
+<span class="line normal" id="PlaneWave-L17"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L17" data-n="17"></a></span>
+<span class="line normal" id="PlaneWave-L18"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L18" data-n="18"></a><b>open</b> Filter Set</span>
+<span class="line normal" id="PlaneWave-L19"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L19" data-n="19"></a><b>open</b> scoped Topology</span>
+<span class="line normal" id="PlaneWave-L20"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L20" data-n="20"></a><b>namespace</b> GravitonReconstruction.PlaneWave</span>
+<span class="line normal" id="PlaneWave-L21"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L21" data-n="21"></a>noncomputable section</span>
+<span class="line normal" id="PlaneWave-L22"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L22" data-n="22"></a></span>
+<span class="line normal" id="PlaneWave-L23"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L23" data-n="23"></a><b>variable</b> {U : Set ℝ} {f g : ℝ → ℂ} {x : ℝ}</span>
+<span class="line normal" id="PlaneWave-L24"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L24" data-n="24"></a></span>
+<span class="line normal" id="PlaneWave-L25"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L25" data-n="25"></a><b>def</b> intensity (f : ℝ → ℂ) (x : ℝ) : ℂ := star (f x) * f x</span>
+<span class="line normal" id="PlaneWave-L26"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L26" data-n="26"></a></span>
+<span class="line normal" id="PlaneWave-L27"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L27" data-n="27"></a><b>def</b> current (f : ℝ → ℂ) (x : ℝ) : ℂ := star (f x) * deriv f x</span>
+<span class="line normal" id="PlaneWave-L28"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L28" data-n="28"></a></span>
+<span class="line normal" id="PlaneWave-L29"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L29" data-n="29"></a><b>def</b> slope (f : ℝ → ℂ) (x : ℝ) : ℂ := current f x + star (current f x)</span>
+<span class="line normal" id="PlaneWave-L30"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L30" data-n="30"></a></span>
+<span class="line comment" id="PlaneWave-L31"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L31" data-n="31"></a>/-- In the notation of the paper, 630 times the next area coefficient.</span>
+<span class="line comment" id="PlaneWave-L32"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L32" data-n="32"></a>The symmetric pair in parentheses equals twice Re(conj f · f&#x27;&#x27;). -/</span>
+<span class="line normal" id="PlaneWave-L33"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L33" data-n="33"></a><b>def</b> areaJet (f : ℝ → ℂ) (x : ℝ) : ℂ :=</span>
+<span class="line normal" id="PlaneWave-L34"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L34" data-n="34"></a>  276 * intensity (deriv f) x +</span>
+<span class="line normal" id="PlaneWave-L35"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L35" data-n="35"></a>    245 * (star (f x) * deriv (deriv f) x + star (deriv (deriv f) x) * f x)</span>
+<span class="line normal" id="PlaneWave-L36"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L36" data-n="36"></a></span>
+<span class="line declaration" id="PlaneWave-L37"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L37" data-n="37"></a><b>theorem</b> reflect_analytic (hf : AnalyticOnNhd ℝ f U) :</span>
+<span class="line normal" id="PlaneWave-L38"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L38" data-n="38"></a>    AnalyticOnNhd ℝ (fun y =&gt; star (f y)) U := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L39"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L39" data-n="39"></a>  <b>intro</b> y hy</span>
+<span class="line normal" id="PlaneWave-L40"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L40" data-n="40"></a>  <b>exact</b> (Complex.conjCLE.toContinuousLinearMap.analyticAt (f y)).comp (hf y hy)</span>
+<span class="line normal" id="PlaneWave-L41"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L41" data-n="41"></a></span>
+<span class="line declaration" id="PlaneWave-L42"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L42" data-n="42"></a><b>theorem</b> current_analytic (hf : AnalyticOnNhd ℝ f U) :</span>
+<span class="line normal" id="PlaneWave-L43"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L43" data-n="43"></a>    AnalyticOnNhd ℝ (current f) U :=</span>
+<span class="line normal" id="PlaneWave-L44"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L44" data-n="44"></a>  (reflect_analytic hf).mul hf.deriv</span>
+<span class="line normal" id="PlaneWave-L45"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L45" data-n="45"></a></span>
+<span class="line declaration" id="PlaneWave-L46"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L46" data-n="46"></a><b>theorem</b> deriv_equal (ho : IsOpen U) (same : EqOn f g U) :</span>
+<span class="line normal" id="PlaneWave-L47"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L47" data-n="47"></a>    EqOn (deriv f) (deriv g) U := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L48"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L48" data-n="48"></a>  <b>intro</b> y hy</span>
+<span class="line normal" id="PlaneWave-L49"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L49" data-n="49"></a>  <b>have</b> he : f =ᶠ[𝓝 y] g := (ho.eventually_mem hy).mono fun _ hz =&gt; same hz</span>
+<span class="line normal" id="PlaneWave-L50"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L50" data-n="50"></a>  <b>exact</b> he.deriv_eq</span>
+<span class="line normal" id="PlaneWave-L51"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L51" data-n="51"></a></span>
+<span class="line declaration" id="PlaneWave-L52"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L52" data-n="52"></a><b>theorem</b> intensity_deriv (hf : AnalyticOnNhd ℝ f U) :</span>
+<span class="line normal" id="PlaneWave-L53"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L53" data-n="53"></a>    EqOn (deriv (intensity f)) (slope f) U := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L54"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L54" data-n="54"></a>  <b>intro</b> y hy</span>
+<span class="line normal" id="PlaneWave-L55"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L55" data-n="55"></a>  <b>have</b> h := (hf y hy).differentiableAt.hasDerivAt</span>
+<span class="line normal" id="PlaneWave-L56"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L56" data-n="56"></a>  unfold intensity slope current</span>
+<span class="line normal" id="PlaneWave-L57"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L57" data-n="57"></a>  change deriv ((fun t =&gt; star (f t)) * f) y = _</span>
+<span class="line normal" id="PlaneWave-L58"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L58" data-n="58"></a>  rw [(h.star.mul h).deriv, star_mul, star_star]</span>
+<span class="line normal" id="PlaneWave-L59"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L59" data-n="59"></a>  ring</span>
+<span class="line normal" id="PlaneWave-L60"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L60" data-n="60"></a></span>
+<span class="line comment" id="PlaneWave-L61"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L61" data-n="61"></a>/-- Two differentiations of the leading data remove the second derivative</span>
+<span class="line comment" id="PlaneWave-L62"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L62" data-n="62"></a>of the profile from the next coefficient. -/</span>
+<span class="line declaration" id="PlaneWave-L63"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L63" data-n="63"></a><b>theorem</b> jet_identity (ho : IsOpen U) (hf : AnalyticOnNhd ℝ f U) (hx : x ∈ U) :</span>
+<span class="line normal" id="PlaneWave-L64"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L64" data-n="64"></a>    areaJet f x = 245 * deriv (deriv (intensity f)) x - 214 * intensity (deriv f) x := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L65"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L65" data-n="65"></a>  <b>have</b> h := (hf x hx).differentiableAt.hasDerivAt</span>
+<span class="line normal" id="PlaneWave-L66"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L66" data-n="66"></a>  <b>have</b> h&#x27; := (hf.deriv x hx).differentiableAt.hasDerivAt</span>
+<span class="line normal" id="PlaneWave-L67"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L67" data-n="67"></a>  <b>have</b> hc : HasDerivAt (current f)</span>
+<span class="line normal" id="PlaneWave-L68"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L68" data-n="68"></a>      (star (deriv f x) * deriv f x + star (f x) * deriv (deriv f) x) x :=</span>
+<span class="line normal" id="PlaneWave-L69"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L69" data-n="69"></a>    h.star.mul h&#x27;</span>
+<span class="line normal" id="PlaneWave-L70"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L70" data-n="70"></a>  rw [deriv_equal ho (intensity_deriv hf) hx]</span>
+<span class="line normal" id="PlaneWave-L71"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L71" data-n="71"></a>  unfold slope</span>
+<span class="line normal" id="PlaneWave-L72"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L72" data-n="72"></a>  change _ = 245 * deriv (current f + fun t =&gt; star (current f t)) x - _</span>
+<span class="line normal" id="PlaneWave-L73"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L73" data-n="73"></a>  rw [(hc.add hc.star).deriv]</span>
+<span class="line normal" id="PlaneWave-L74"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L74" data-n="74"></a>  simp only [areaJet, intensity, star_add, star_mul, star_star]</span>
+<span class="line normal" id="PlaneWave-L75"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L75" data-n="75"></a>  ring</span>
+<span class="line normal" id="PlaneWave-L76"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L76" data-n="76"></a></span>
+<span class="line declaration" id="PlaneWave-L77"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L77" data-n="77"></a><b>theorem</b> speed_equal (ho : IsOpen U) (hf : AnalyticOnNhd ℝ f U) (hg : AnalyticOnNhd ℝ g U)</span>
+<span class="line normal" id="PlaneWave-L78"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L78" data-n="78"></a>    (hi : EqOn (intensity f) (intensity g) U) (ha : EqOn (areaJet f) (areaJet g) U) :</span>
+<span class="line normal" id="PlaneWave-L79"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L79" data-n="79"></a>    EqOn (intensity (deriv f)) (intensity (deriv g)) U := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L80"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L80" data-n="80"></a>  <b>intro</b> y hy</span>
+<span class="line normal" id="PlaneWave-L81"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L81" data-n="81"></a>  <b>have</b> h := ha hy</span>
+<span class="line normal" id="PlaneWave-L82"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L82" data-n="82"></a>  rw [jet_identity ho hf hy, jet_identity ho hg hy, deriv_equal ho (deriv_equal ho hi) hy] at h</span>
+<span class="line normal" id="PlaneWave-L83"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L83" data-n="83"></a>  linear_combination (-1 / 214 : ℂ) * h</span>
+<span class="line normal" id="PlaneWave-L84"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L84" data-n="84"></a></span>
+<span class="line declaration" id="PlaneWave-L85"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L85" data-n="85"></a><b>theorem</b> current_norm (f : ℝ → ℂ) (x : ℝ) :</span>
+<span class="line normal" id="PlaneWave-L86"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L86" data-n="86"></a>    current f x * star (current f x) = intensity f x * intensity (deriv f) x := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L87"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L87" data-n="87"></a>  simp only [current, intensity, star_mul, star_star]</span>
+<span class="line normal" id="PlaneWave-L88"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L88" data-n="88"></a>  ring</span>
+<span class="line normal" id="PlaneWave-L89"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L89" data-n="89"></a></span>
+<span class="line comment" id="PlaneWave-L90"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L90" data-n="90"></a>/-- The two current branches cannot be switched at an isolated zero. -/</span>
+<span class="line declaration" id="PlaneWave-L91"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L91" data-n="91"></a><b>theorem</b> current_branches (ho : IsOpen U) (hc : IsPreconnected U)</span>
+<span class="line normal" id="PlaneWave-L92"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L92" data-n="92"></a>    (hf : AnalyticOnNhd ℝ f U) (hg : AnalyticOnNhd ℝ g U)</span>
+<span class="line normal" id="PlaneWave-L93"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L93" data-n="93"></a>    (hi : EqOn (intensity f) (intensity g) U) (ha : EqOn (areaJet f) (areaJet g) U) :</span>
+<span class="line normal" id="PlaneWave-L94"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L94" data-n="94"></a>    EqOn (current f) (current g) U ∨ EqOn (fun y =&gt; star (current f y)) (current g) U := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L95"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L95" data-n="95"></a>  <b>have</b> hv := speed_equal ho hf hg hi ha</span>
+<span class="line normal" id="PlaneWave-L96"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L96" data-n="96"></a>  <b>have</b> pf := current_analytic hf</span>
+<span class="line normal" id="PlaneWave-L97"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L97" data-n="97"></a>  <b>have</b> pg := current_analytic hg</span>
+<span class="line normal" id="PlaneWave-L98"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L98" data-n="98"></a>  <b>have</b> fact : ∀ y ∈ U, (current g y - current f y) * (current g y - star (current f y)) = 0 := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L99"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L99" data-n="99"></a>    <b>intro</b> y hy</span>
+<span class="line normal" id="PlaneWave-L100"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L100" data-n="100"></a>    <b>have</b> hs : slope f y = slope g y :=</span>
+<span class="line normal" id="PlaneWave-L101"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L101" data-n="101"></a>      ((intensity_deriv hf hy).symm.trans (deriv_equal ho hi hy)).trans (intensity_deriv hg hy)</span>
+<span class="line normal" id="PlaneWave-L102"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L102" data-n="102"></a>    <b>have</b> hn : current f y * star (current f y) = current g y * star (current g y) := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L103"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L103" data-n="103"></a>      rw [current_norm, current_norm, hi hy, hv hy]</span>
+<span class="line normal" id="PlaneWave-L104"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L104" data-n="104"></a>    unfold slope at hs</span>
+<span class="line normal" id="PlaneWave-L105"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L105" data-n="105"></a>    linear_combination hn - current g y * hs</span>
+<span class="line normal" id="PlaneWave-L106"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L106" data-n="106"></a>  rcases (pg.sub pf).eq_zero_or_eq_zero_of_mul_eq_zero</span>
+<span class="line normal" id="PlaneWave-L107"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L107" data-n="107"></a>      (pg.sub (reflect_analytic pf)) fact hc with h | h</span>
+<span class="line normal" id="PlaneWave-L108"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L108" data-n="108"></a>  · <b>exact</b> Or.inl fun y hy =&gt; (sub_eq_zero.mp (h y hy)).symm</span>
+<span class="line normal" id="PlaneWave-L109"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L109" data-n="109"></a>  · <b>exact</b> Or.inr fun y hy =&gt; (sub_eq_zero.mp (h y hy)).symm</span>
+<span class="line normal" id="PlaneWave-L110"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L110" data-n="110"></a></span>
+<span class="line comment" id="PlaneWave-L111"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L111" data-n="111"></a>/-- Equality of intensity and current kills the numerator of (g/f)&#x27;. -/</span>
+<span class="line declaration" id="PlaneWave-L112"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L112" data-n="112"></a>lemma ratio_numerator (nz : f x ≠ 0) (hi : intensity f x = intensity g x)</span>
+<span class="line normal" id="PlaneWave-L113"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L113" data-n="113"></a>    (hj : current f x = current g x) :</span>
+<span class="line normal" id="PlaneWave-L114"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L114" data-n="114"></a>    deriv g x * f x - g x * deriv f x = 0 := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L115"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L115" data-n="115"></a>  <b>apply</b> mul_left_cancel₀ (star_ne_zero.mpr nz)</span>
+<span class="line normal" id="PlaneWave-L116"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L116" data-n="116"></a>  unfold intensity at hi</span>
+<span class="line normal" id="PlaneWave-L117"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L117" data-n="117"></a>  unfold current at hj</span>
+<span class="line normal" id="PlaneWave-L118"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L118" data-n="118"></a>  linear_combination deriv g x * hi - g x * hj</span>
+<span class="line normal" id="PlaneWave-L119"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L119" data-n="119"></a></span>
+<span class="line comment" id="PlaneWave-L120"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L120" data-n="120"></a>/-- It suffices to divide on one nonzero neighborhood. The real-analytic</span>
+<span class="line comment" id="PlaneWave-L121"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L121" data-n="121"></a>identity theorem then extends equality even through zeros of the profile. -/</span>
+<span class="line declaration" id="PlaneWave-L122"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L122" data-n="122"></a><b>theorem</b> equal_current (ho : IsOpen U) (hc : IsPreconnected U)</span>
+<span class="line normal" id="PlaneWave-L123"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L123" data-n="123"></a>    (hf : AnalyticOnNhd ℝ f U) (hg : AnalyticOnNhd ℝ g U)</span>
+<span class="line normal" id="PlaneWave-L124"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L124" data-n="124"></a>    (hi : EqOn (intensity f) (intensity g) U) (hj : EqOn (current f) (current g) U) :</span>
+<span class="line normal" id="PlaneWave-L125"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L125" data-n="125"></a>    ∃ c : ℂ, Complex.normSq c = 1 ∧ EqOn g (fun y =&gt; c * f y) U := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L126"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L126" data-n="126"></a>  by_cases zero : ∀ x ∈ U, f x = 0</span>
+<span class="line normal" id="PlaneWave-L127"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L127" data-n="127"></a>  · refine ⟨1, Complex.normSq_one, fun y hy =&gt; ?_⟩</span>
+<span class="line normal" id="PlaneWave-L128"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L128" data-n="128"></a>    <b>have</b> h := hi hy</span>
+<span class="line normal" id="PlaneWave-L129"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L129" data-n="129"></a>    simp only [intensity, zero y hy, star_zero, mul_zero] at h</span>
+<span class="line normal" id="PlaneWave-L130"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L130" data-n="130"></a>    <b>have</b> gz : g y = 0 := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L131"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L131" data-n="131"></a>      by_contra ng</span>
+<span class="line normal" id="PlaneWave-L132"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L132" data-n="132"></a>      <b>exact</b> mul_ne_zero (star_ne_zero.mpr ng) ng h.symm</span>
+<span class="line normal" id="PlaneWave-L133"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L133" data-n="133"></a>    simp [gz, zero y hy]</span>
+<span class="line normal" id="PlaneWave-L134"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L134" data-n="134"></a>  <b>obtain</b> ⟨p, hp, hn⟩ : ∃ p ∈ U, f p ≠ 0 := <b>by</b> simpa only [not_forall, exists_prop] using zero</span>
+<span class="line normal" id="PlaneWave-L135"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L135" data-n="135"></a>  <b>have</b> nb : ∀ᶠ y in 𝓝 p, y ∈ U ∧ f y ≠ 0 :=</span>
+<span class="line normal" id="PlaneWave-L136"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L136" data-n="136"></a>    (ho.eventually_mem hp).and ((hf p hp).continuousAt.eventually_ne hn)</span>
+<span class="line normal" id="PlaneWave-L137"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L137" data-n="137"></a>  <b>obtain</b> ⟨r, hr, hball⟩ := Metric.eventually_nhds_iff.mp nb</span>
+<span class="line normal" id="PlaneWave-L138"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L138" data-n="138"></a>  <b>have</b> loc : ∀ y ∈ Metric.ball p r, y ∈ U ∧ f y ≠ 0 := fun _ hy =&gt; hball hy</span>
+<span class="line normal" id="PlaneWave-L139"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L139" data-n="139"></a>  <b>have</b> diff : DifferentiableOn ℝ (g / f) (Metric.ball p r) := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L140"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L140" data-n="140"></a>    <b>intro</b> y hy</span>
+<span class="line normal" id="PlaneWave-L141"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L141" data-n="141"></a>    <b>obtain</b> ⟨hu, nz⟩ := loc y hy</span>
+<span class="line normal" id="PlaneWave-L142"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L142" data-n="142"></a>    <b>exact</b> ((hg y hu).differentiableAt.div (hf y hu).differentiableAt nz).differentiableWithinAt</span>
+<span class="line normal" id="PlaneWave-L143"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L143" data-n="143"></a>  <b>have</b> flat : EqOn (deriv (g / f)) 0 (Metric.ball p r) := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L144"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L144" data-n="144"></a>    <b>intro</b> y hy</span>
+<span class="line normal" id="PlaneWave-L145"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L145" data-n="145"></a>    <b>obtain</b> ⟨hu, nz⟩ := loc y hy</span>
+<span class="line normal" id="PlaneWave-L146"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L146" data-n="146"></a>    rw [deriv_div (hg y hu).differentiableAt (hf y hu).differentiableAt nz,</span>
+<span class="line normal" id="PlaneWave-L147"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L147" data-n="147"></a>        ratio_numerator nz (hi hu) (hj hu), zero_div]</span>
+<span class="line normal" id="PlaneWave-L148"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L148" data-n="148"></a>    rfl</span>
+<span class="line normal" id="PlaneWave-L149"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L149" data-n="149"></a>  refine ⟨g p / f p, ?_, ?_⟩</span>
+<span class="line normal" id="PlaneWave-L150"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L150" data-n="150"></a>  · <b>have</b> eq : Complex.normSq (f p) = Complex.normSq (g p) := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L151"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L151" data-n="151"></a>      <b>apply</b> Complex.ofReal_injective</span>
+<span class="line normal" id="PlaneWave-L152"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L152" data-n="152"></a>      rw [Complex.normSq_eq_conj_mul_self, Complex.normSq_eq_conj_mul_self]</span>
+<span class="line normal" id="PlaneWave-L153"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L153" data-n="153"></a>      <b>exact</b> hi hp</span>
+<span class="line normal" id="PlaneWave-L154"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L154" data-n="154"></a>    rw [Complex.normSq_div, ← eq, div_self (mt Complex.normSq_eq_zero.mp hn)]</span>
+<span class="line normal" id="PlaneWave-L155"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L155" data-n="155"></a>  · <b>have</b> analytic : AnalyticOnNhd ℝ (fun y =&gt; g p / f p * f y) U :=</span>
+<span class="line normal" id="PlaneWave-L156"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L156" data-n="156"></a>      fun _ hy =&gt; analyticAt_const.mul (hf _ hy)</span>
+<span class="line normal" id="PlaneWave-L157"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L157" data-n="157"></a>    refine hg.eqOn_of_preconnected_of_eventuallyEq analytic hc hp ?_</span>
+<span class="line normal" id="PlaneWave-L158"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L158" data-n="158"></a>    refine Filter.mem_of_superset (Metric.ball_mem_nhds p hr) ?_</span>
+<span class="line normal" id="PlaneWave-L159"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L159" data-n="159"></a>    <b>intro</b> y hy</span>
+<span class="line normal" id="PlaneWave-L160"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L160" data-n="160"></a>    <b>have</b> he := Metric.isOpen_ball.is_const_of_deriv_eq_zero</span>
+<span class="line normal" id="PlaneWave-L161"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L161" data-n="161"></a>      (convex_ball p r).isPreconnected diff flat hy (Metric.mem_ball_self hr)</span>
+<span class="line normal" id="PlaneWave-L162"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L162" data-n="162"></a>    <b>exact</b> (div_eq_iff (loc y hy).2).mp he</span>
+<span class="line normal" id="PlaneWave-L163"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L163" data-n="163"></a></span>
+<span class="line comment" id="PlaneWave-L164"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L164" data-n="164"></a>/-- Rigidity from the two measured functions. The alternatives correspond</span>
+<span class="line comment" id="PlaneWave-L165"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L165" data-n="165"></a>to a constant polarization rotation and an optional transverse reflection. -/</span>
+<span class="line declaration" id="PlaneWave-L166"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L166" data-n="166"></a><b>theorem</b> rigidity (ho : IsOpen U) (hc : IsPreconnected U)</span>
+<span class="line normal" id="PlaneWave-L167"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L167" data-n="167"></a>    (hf : AnalyticOnNhd ℝ f U) (hg : AnalyticOnNhd ℝ g U)</span>
+<span class="line normal" id="PlaneWave-L168"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L168" data-n="168"></a>    (hi : EqOn (intensity f) (intensity g) U) (ha : EqOn (areaJet f) (areaJet g) U) :</span>
+<span class="line normal" id="PlaneWave-L169"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L169" data-n="169"></a>    ∃ c : ℂ, Complex.normSq c = 1 ∧</span>
+<span class="line normal" id="PlaneWave-L170"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L170" data-n="170"></a>      (EqOn g (fun y =&gt; c * f y) U ∨ EqOn g (fun y =&gt; c * star (f y)) U) := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L171"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L171" data-n="171"></a>  rcases current_branches ho hc hf hg hi ha with same | flip</span>
+<span class="line normal" id="PlaneWave-L172"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L172" data-n="172"></a>  · <b>obtain</b> ⟨c, norm, he⟩ := equal_current ho hc hf hg hi same</span>
+<span class="line normal" id="PlaneWave-L173"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L173" data-n="173"></a>    <b>exact</b> ⟨c, norm, Or.inl he⟩</span>
+<span class="line normal" id="PlaneWave-L174"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L174" data-n="174"></a>  · <b>have</b> hi&#x27; : EqOn (intensity (fun y =&gt; star (f y))) (intensity g) U := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L175"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L175" data-n="175"></a>      <b>intro</b> y hy</span>
+<span class="line normal" id="PlaneWave-L176"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L176" data-n="176"></a>      rw [← hi hy]</span>
+<span class="line normal" id="PlaneWave-L177"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L177" data-n="177"></a>      simp only [intensity, star_star, mul_comm]</span>
+<span class="line normal" id="PlaneWave-L178"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L178" data-n="178"></a>    <b>have</b> hj&#x27; : EqOn (current (fun y =&gt; star (f y))) (current g) U := <b>by</b></span>
+<span class="line normal" id="PlaneWave-L179"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L179" data-n="179"></a>      <b>intro</b> y hy</span>
+<span class="line normal" id="PlaneWave-L180"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L180" data-n="180"></a>      rw [← flip hy]</span>
+<span class="line normal" id="PlaneWave-L181"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L181" data-n="181"></a>      simp only [current, deriv.star, star_star, star_mul, mul_comm]</span>
+<span class="line normal" id="PlaneWave-L182"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L182" data-n="182"></a>    <b>obtain</b> ⟨c, norm, he⟩ := equal_current ho hc (reflect_analytic hf) hg hi&#x27; hj&#x27;</span>
+<span class="line normal" id="PlaneWave-L183"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L183" data-n="183"></a>    <b>exact</b> ⟨c, norm, Or.inr he⟩</span>
+<span class="line normal" id="PlaneWave-L184"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L184" data-n="184"></a></span>
+<span class="line normal" id="PlaneWave-L185"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L185" data-n="185"></a><b>end</b></span>
+<span class="line normal" id="PlaneWave-L186"><a tabindex="-1" aria-hidden="true" href="#PlaneWave-L186" data-n="186"></a><b>end</b> GravitonReconstruction.PlaneWave</span>
+</code></pre><a class="return" href="#scope">Back to the index ↑</a></section><section class="source" id="Sampling"><p class="kicker">Sampling<span>12 results</span></p><h2>Finite noisy readings</h2><p>Given the analytic estimates, recover weak phase control, compare two states at a common noisy input, bound hidden pulses and check both corrections, uniform separation on a compact radius interval, the square-root noise bound, two-radius extrapolation and the constant-error gain.</p><p class="links"><a href="letter.html#sec-discrete">Section 5 ↗</a><a href="lean/GravitonReconstruction/Sampling.lean">Sampling.lean ↗</a></p><pre tabindex="0" aria-label="Sampling Lean source"><code><span class="line normal" id="Sampling-L1"><a tabindex="-1" aria-hidden="true" href="#Sampling-L1" data-n="1"></a><b>import</b> Mathlib.Analysis.InnerProductSpace.Basic</span>
+<span class="line normal" id="Sampling-L2"><a tabindex="-1" aria-hidden="true" href="#Sampling-L2" data-n="2"></a><b>import</b> Mathlib.Tactic.Linarith</span>
+<span class="line normal" id="Sampling-L3"><a tabindex="-1" aria-hidden="true" href="#Sampling-L3" data-n="3"></a><b>import</b> Mathlib.Tactic.Positivity</span>
+<span class="line normal" id="Sampling-L4"><a tabindex="-1" aria-hidden="true" href="#Sampling-L4" data-n="4"></a><b>import</b> Mathlib.Tactic.FieldSimp</span>
+<span class="line normal" id="Sampling-L5"><a tabindex="-1" aria-hidden="true" href="#Sampling-L5" data-n="5"></a><b>import</b> Mathlib.Tactic.Ring</span>
+<span class="line normal" id="Sampling-L6"><a tabindex="-1" aria-hidden="true" href="#Sampling-L6" data-n="6"></a></span>
+<span class="line comment" id="Sampling-L7"><a tabindex="-1" aria-hidden="true" href="#Sampling-L7" data-n="7"></a>/-!</span>
+<span class="line comment" id="Sampling-L8"><a tabindex="-1" aria-hidden="true" href="#Sampling-L8" data-n="8"></a>Selected estimates of Section 5. The PDE, interpolation, geometry and</span>
+<span class="line comment" id="Sampling-L9"><a tabindex="-1" aria-hidden="true" href="#Sampling-L9" data-n="9"></a>the existence of the divergence inverse are analytic inputs in the article.</span>
+<span class="line comment" id="Sampling-L10"><a tabindex="-1" aria-hidden="true" href="#Sampling-L10" data-n="10"></a>-/</span>
+<span class="line normal" id="Sampling-L11"><a tabindex="-1" aria-hidden="true" href="#Sampling-L11" data-n="11"></a></span>
+<span class="line normal" id="Sampling-L12"><a tabindex="-1" aria-hidden="true" href="#Sampling-L12" data-n="12"></a><b>namespace</b> GravitonReconstruction.Sampling</span>
+<span class="line normal" id="Sampling-L13"><a tabindex="-1" aria-hidden="true" href="#Sampling-L13" data-n="13"></a></span>
+<span class="line normal" id="Sampling-L14"><a tabindex="-1" aria-hidden="true" href="#Sampling-L14" data-n="14"></a><b>open</b> scoped RealInnerProductSpace</span>
+<span class="line normal" id="Sampling-L15"><a tabindex="-1" aria-hidden="true" href="#Sampling-L15" data-n="15"></a></span>
+<span class="line comment" id="Sampling-L16"><a tabindex="-1" aria-hidden="true" href="#Sampling-L16" data-n="16"></a>/-- Dual phase integration. X is the mean-zero L² space, V the test</span>
+<span class="line comment" id="Sampling-L17"><a tabindex="-1" aria-hidden="true" href="#Sampling-L17" data-n="17"></a>space, lift a bounded right inverse of divergence, and err the residual</span>
+<span class="line comment" id="Sampling-L18"><a tabindex="-1" aria-hidden="true" href="#Sampling-L18" data-n="18"></a>in the recovered gradient. The pairing encodes integration by parts. -/</span>
+<span class="line declaration" id="Sampling-L19"><a tabindex="-1" aria-hidden="true" href="#Sampling-L19" data-n="19"></a><b>theorem</b> weak_phase {X V : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]</span>
+<span class="line normal" id="Sampling-L20"><a tabindex="-1" aria-hidden="true" href="#Sampling-L20" data-n="20"></a>    [Norm V] (phaseError : X) (lift : X → V) (err : V → ℝ)</span>
+<span class="line normal" id="Sampling-L21"><a tabindex="-1" aria-hidden="true" href="#Sampling-L21" data-n="21"></a>    {C δ : ℝ} (hc : 0 ≤ C) (hd : 0 ≤ δ)</span>
+<span class="line normal" id="Sampling-L22"><a tabindex="-1" aria-hidden="true" href="#Sampling-L22" data-n="22"></a>    (bound : ∀ f, ‖lift f‖ ≤ C * ‖f‖)</span>
+<span class="line normal" id="Sampling-L23"><a tabindex="-1" aria-hidden="true" href="#Sampling-L23" data-n="23"></a>    (dual : ∀ v, |err v| ≤ δ * ‖v‖)</span>
+<span class="line normal" id="Sampling-L24"><a tabindex="-1" aria-hidden="true" href="#Sampling-L24" data-n="24"></a>    (pairing : ∀ f, ⟪phaseError, f⟫ = -err (lift f)) :</span>
+<span class="line normal" id="Sampling-L25"><a tabindex="-1" aria-hidden="true" href="#Sampling-L25" data-n="25"></a>    ‖phaseError‖ ≤ C * δ := <b>by</b></span>
+<span class="line normal" id="Sampling-L26"><a tabindex="-1" aria-hidden="true" href="#Sampling-L26" data-n="26"></a>  by_cases hz : phaseError = 0</span>
+<span class="line normal" id="Sampling-L27"><a tabindex="-1" aria-hidden="true" href="#Sampling-L27" data-n="27"></a>  · rw [hz, norm_zero]</span>
+<span class="line normal" id="Sampling-L28"><a tabindex="-1" aria-hidden="true" href="#Sampling-L28" data-n="28"></a>    <b>exact</b> mul_nonneg hc hd</span>
+<span class="line normal" id="Sampling-L29"><a tabindex="-1" aria-hidden="true" href="#Sampling-L29" data-n="29"></a>  <b>have</b> h := (dual (lift phaseError)).trans (mul_le_mul_of_nonneg_left (bound phaseError) hd)</span>
+<span class="line normal" id="Sampling-L30"><a tabindex="-1" aria-hidden="true" href="#Sampling-L30" data-n="30"></a>  <b>have</b> he := pairing phaseError</span>
+<span class="line normal" id="Sampling-L31"><a tabindex="-1" aria-hidden="true" href="#Sampling-L31" data-n="31"></a>  rw [real_inner_self_eq_norm_sq] at he</span>
+<span class="line normal" id="Sampling-L32"><a tabindex="-1" aria-hidden="true" href="#Sampling-L32" data-n="32"></a>  <b>apply</b> le_of_mul_le_mul_right _ (norm_pos_iff.mpr hz)</span>
+<span class="line normal" id="Sampling-L33"><a tabindex="-1" aria-hidden="true" href="#Sampling-L33" data-n="33"></a>  nlinarith only [h, he, neg_le_abs (err (lift phaseError))]</span>
+<span class="line normal" id="Sampling-L34"><a tabindex="-1" aria-hidden="true" href="#Sampling-L34" data-n="34"></a></span>
+<span class="line comment" id="Sampling-L35"><a tabindex="-1" aria-hidden="true" href="#Sampling-L35" data-n="35"></a>/-- Every algorithm sees one admissible midpoint array for both states.</span>
+<span class="line comment" id="Sampling-L36"><a tabindex="-1" aria-hidden="true" href="#Sampling-L36" data-n="36"></a>The index can range over an arbitrary set of events and velocities. -/</span>
+<span class="line declaration" id="Sampling-L37"><a tabindex="-1" aria-hidden="true" href="#Sampling-L37" data-n="37"></a><b>theorem</b> noisy_pair {ι : Type*} (a b : ι → ℝ) (s t ε : ℝ)</span>
+<span class="line normal" id="Sampling-L38"><a tabindex="-1" aria-hidden="true" href="#Sampling-L38" data-n="38"></a>    (close : ∀ i, |a i - b i| ≤ 2 * ε) (rule : (ι → ℝ) → ℝ) :</span>
+<span class="line normal" id="Sampling-L39"><a tabindex="-1" aria-hidden="true" href="#Sampling-L39" data-n="39"></a>    ∃ y : ι → ℝ, (∀ i, |y i - a i| ≤ ε) ∧ (∀ i, |y i - b i| ≤ ε) ∧</span>
+<span class="line normal" id="Sampling-L40"><a tabindex="-1" aria-hidden="true" href="#Sampling-L40" data-n="40"></a>      |s - t| / 2 ≤ max |rule y - s| |rule y - t| := <b>by</b></span>
+<span class="line normal" id="Sampling-L41"><a tabindex="-1" aria-hidden="true" href="#Sampling-L41" data-n="41"></a>  <b>let</b> y := fun i =&gt; (a i + b i) / 2</span>
+<span class="line normal" id="Sampling-L42"><a tabindex="-1" aria-hidden="true" href="#Sampling-L42" data-n="42"></a>  refine ⟨y, ?_, ?_, ?_⟩</span>
+<span class="line normal" id="Sampling-L43"><a tabindex="-1" aria-hidden="true" href="#Sampling-L43" data-n="43"></a>  · <b>intro</b> i</span>
+<span class="line normal" id="Sampling-L44"><a tabindex="-1" aria-hidden="true" href="#Sampling-L44" data-n="44"></a>    <b>have</b> h := abs_le.mp (close i)</span>
+<span class="line normal" id="Sampling-L45"><a tabindex="-1" aria-hidden="true" href="#Sampling-L45" data-n="45"></a>    dsimp [y]</span>
+<span class="line normal" id="Sampling-L46"><a tabindex="-1" aria-hidden="true" href="#Sampling-L46" data-n="46"></a>    <b>exact</b> abs_le.mpr ⟨<b>by</b> linarith, <b>by</b> linarith⟩</span>
+<span class="line normal" id="Sampling-L47"><a tabindex="-1" aria-hidden="true" href="#Sampling-L47" data-n="47"></a>  · <b>intro</b> i</span>
+<span class="line normal" id="Sampling-L48"><a tabindex="-1" aria-hidden="true" href="#Sampling-L48" data-n="48"></a>    <b>have</b> h := abs_le.mp (close i)</span>
+<span class="line normal" id="Sampling-L49"><a tabindex="-1" aria-hidden="true" href="#Sampling-L49" data-n="49"></a>    dsimp [y]</span>
+<span class="line normal" id="Sampling-L50"><a tabindex="-1" aria-hidden="true" href="#Sampling-L50" data-n="50"></a>    <b>exact</b> abs_le.mpr ⟨<b>by</b> linarith, <b>by</b> linarith⟩</span>
+<span class="line normal" id="Sampling-L51"><a tabindex="-1" aria-hidden="true" href="#Sampling-L51" data-n="51"></a>  · <b>have</b> hs := abs_le.mp (le_max_left |rule y - s| |rule y - t|)</span>
+<span class="line normal" id="Sampling-L52"><a tabindex="-1" aria-hidden="true" href="#Sampling-L52" data-n="52"></a>    <b>have</b> ht := abs_le.mp (le_max_right |rule y - s| |rule y - t|)</span>
+<span class="line normal" id="Sampling-L53"><a tabindex="-1" aria-hidden="true" href="#Sampling-L53" data-n="53"></a>    rw [div_le_iff₀ (<b>by</b> norm_num : (0 : ℝ) &lt; 2), abs_le]</span>
+<span class="line normal" id="Sampling-L54"><a tabindex="-1" aria-hidden="true" href="#Sampling-L54" data-n="54"></a>    constructor &lt;;&gt; linarith</span>
+<span class="line normal" id="Sampling-L55"><a tabindex="-1" aria-hidden="true" href="#Sampling-L55" data-n="55"></a></span>
+<span class="line comment" id="Sampling-L56"><a tabindex="-1" aria-hidden="true" href="#Sampling-L56" data-n="56"></a>/-- On J intervals a rescaled nonnegative pulse has total integral</span>
+<span class="line comment" id="Sampling-L57"><a tabindex="-1" aria-hidden="true" href="#Sampling-L57" data-n="57"></a>proportional to the sum of the cubed lengths. -/</span>
+<span class="line declaration" id="Sampling-L58"><a tabindex="-1" aria-hidden="true" href="#Sampling-L58" data-n="58"></a><b>theorem</b> interval_cubes {J : ℕ} (hJ : 0 &lt; J) (l : Fin J → ℝ)</span>
+<span class="line normal" id="Sampling-L59"><a tabindex="-1" aria-hidden="true" href="#Sampling-L59" data-n="59"></a>    (nonneg : ∀ i, 0 ≤ l i) :</span>
+<span class="line normal" id="Sampling-L60"><a tabindex="-1" aria-hidden="true" href="#Sampling-L60" data-n="60"></a>    (∑ i, l i) ^ 3 / (J : ℝ) ^ 2 ≤ ∑ i, (l i) ^ 3 := <b>by</b></span>
+<span class="line normal" id="Sampling-L61"><a tabindex="-1" aria-hidden="true" href="#Sampling-L61" data-n="61"></a>  <b>have</b> hp : (0 : ℝ) &lt; J := <b>by</b> exact_mod_cast hJ</span>
+<span class="line normal" id="Sampling-L62"><a tabindex="-1" aria-hidden="true" href="#Sampling-L62" data-n="62"></a>  <b>let</b> t := (∑ i, l i) / (J : ℝ)</span>
+<span class="line normal" id="Sampling-L63"><a tabindex="-1" aria-hidden="true" href="#Sampling-L63" data-n="63"></a>  <b>have</b> ht : 0 ≤ t := div_nonneg (Finset.sum_nonneg fun i _ =&gt; nonneg i) hp.le</span>
+<span class="line normal" id="Sampling-L64"><a tabindex="-1" aria-hidden="true" href="#Sampling-L64" data-n="64"></a>  <b>have</b> aux : ∀ i, 3 * t^2 * l i - 2 * t^3 ≤ (l i)^3 := <b>by</b></span>
+<span class="line normal" id="Sampling-L65"><a tabindex="-1" aria-hidden="true" href="#Sampling-L65" data-n="65"></a>    <b>intro</b> i</span>
+<span class="line normal" id="Sampling-L66"><a tabindex="-1" aria-hidden="true" href="#Sampling-L66" data-n="66"></a>    <b>have</b> h := mul_nonneg (sq_nonneg (l i - t))</span>
+<span class="line normal" id="Sampling-L67"><a tabindex="-1" aria-hidden="true" href="#Sampling-L67" data-n="67"></a>      (add_nonneg (nonneg i) (mul_nonneg (<b>by</b> norm_num : (0:ℝ) ≤ 2) ht))</span>
+<span class="line normal" id="Sampling-L68"><a tabindex="-1" aria-hidden="true" href="#Sampling-L68" data-n="68"></a>    linarith</span>
+<span class="line normal" id="Sampling-L69"><a tabindex="-1" aria-hidden="true" href="#Sampling-L69" data-n="69"></a>  <b>have</b> sum := Finset.sum_le_sum (s := Finset.univ) fun i _ =&gt; aux i</span>
+<span class="line normal" id="Sampling-L70"><a tabindex="-1" aria-hidden="true" href="#Sampling-L70" data-n="70"></a>  rw [Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const,</span>
+<span class="line normal" id="Sampling-L71"><a tabindex="-1" aria-hidden="true" href="#Sampling-L71" data-n="71"></a>      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at sum</span>
+<span class="line normal" id="Sampling-L72"><a tabindex="-1" aria-hidden="true" href="#Sampling-L72" data-n="72"></a>  refine le_trans (le_of_eq ?_) sum</span>
+<span class="line normal" id="Sampling-L73"><a tabindex="-1" aria-hidden="true" href="#Sampling-L73" data-n="73"></a>  dsimp [t]</span>
+<span class="line normal" id="Sampling-L74"><a tabindex="-1" aria-hidden="true" href="#Sampling-L74" data-n="74"></a>  field_simp</span>
+<span class="line normal" id="Sampling-L75"><a tabindex="-1" aria-hidden="true" href="#Sampling-L75" data-n="75"></a>  ring</span>
+<span class="line normal" id="Sampling-L76"><a tabindex="-1" aria-hidden="true" href="#Sampling-L76" data-n="76"></a></span>
+<span class="line comment" id="Sampling-L77"><a tabindex="-1" aria-hidden="true" href="#Sampling-L77" data-n="77"></a>/-- Two states separated by an adjustable parameter. The output changes</span>
+<span class="line comment" id="Sampling-L78"><a tabindex="-1" aria-hidden="true" href="#Sampling-L78" data-n="78"></a>at least at rate c, but every input changes at most at rate g. The</span>
+<span class="line comment" id="Sampling-L79"><a tabindex="-1" aria-hidden="true" href="#Sampling-L79" data-n="79"></a>frequency construction supplies these hypotheses with g proportional to</span>
+<span class="line comment" id="Sampling-L80"><a tabindex="-1" aria-hidden="true" href="#Sampling-L80" data-n="80"></a>the strength of the reference for leading coefficients. -/</span>
+<span class="line declaration" id="Sampling-L81"><a tabindex="-1" aria-hidden="true" href="#Sampling-L81" data-n="81"></a><b>theorem</b> noisy_family {ι : Type*} (obs : ℝ → ι → ℝ) (S : ℝ → ℝ)</span>
+<span class="line normal" id="Sampling-L82"><a tabindex="-1" aria-hidden="true" href="#Sampling-L82" data-n="82"></a>    {c g ε : ℝ} (hg : 0 &lt; g) (he : 0 ≤ ε)</span>
+<span class="line normal" id="Sampling-L83"><a tabindex="-1" aria-hidden="true" href="#Sampling-L83" data-n="83"></a>    (input : ∀ d ∈ Set.Icc (0:ℝ) 1, ∀ i, |obs 0 i - obs d i| ≤ g * d)</span>
+<span class="line normal" id="Sampling-L84"><a tabindex="-1" aria-hidden="true" href="#Sampling-L84" data-n="84"></a>    (output : ∀ d ∈ Set.Icc (0:ℝ) 1, c * d ≤ |S 0 - S d|)</span>
+<span class="line normal" id="Sampling-L85"><a tabindex="-1" aria-hidden="true" href="#Sampling-L85" data-n="85"></a>    (rule : (ι → ℝ) → ℝ) :</span>
+<span class="line normal" id="Sampling-L86"><a tabindex="-1" aria-hidden="true" href="#Sampling-L86" data-n="86"></a>    ∃ d ∈ Set.Icc (0:ℝ) 1, ∃ y : ι → ℝ, (∀ i, |y i - obs d i| ≤ ε) ∧</span>
+<span class="line normal" id="Sampling-L87"><a tabindex="-1" aria-hidden="true" href="#Sampling-L87" data-n="87"></a>      c * min 1 (2 * ε / g) / 2 ≤ |rule y - S d| := <b>by</b></span>
+<span class="line normal" id="Sampling-L88"><a tabindex="-1" aria-hidden="true" href="#Sampling-L88" data-n="88"></a>  <b>let</b> d := min 1 (2 * ε / g)</span>
+<span class="line normal" id="Sampling-L89"><a tabindex="-1" aria-hidden="true" href="#Sampling-L89" data-n="89"></a>  <b>have</b> hd : d ∈ Set.Icc (0:ℝ) 1 :=</span>
+<span class="line normal" id="Sampling-L90"><a tabindex="-1" aria-hidden="true" href="#Sampling-L90" data-n="90"></a>    ⟨le_min (<b>by</b> norm_num) (<b>by</b> positivity), min_le_left _ _⟩</span>
+<span class="line normal" id="Sampling-L91"><a tabindex="-1" aria-hidden="true" href="#Sampling-L91" data-n="91"></a>  <b>have</b> hu : g*d ≤ 2*ε := <b>by</b></span>
+<span class="line normal" id="Sampling-L92"><a tabindex="-1" aria-hidden="true" href="#Sampling-L92" data-n="92"></a>    rw [mul_comm]</span>
+<span class="line normal" id="Sampling-L93"><a tabindex="-1" aria-hidden="true" href="#Sampling-L93" data-n="93"></a>    <b>exact</b> (le_div_iff₀ hg).mp (min_le_right _ _)</span>
+<span class="line normal" id="Sampling-L94"><a tabindex="-1" aria-hidden="true" href="#Sampling-L94" data-n="94"></a>  <b>obtain</b> ⟨y,h₀,h₁,h⟩ := noisy_pair (obs 0) (obs d) (S 0) (S d) ε</span>
+<span class="line normal" id="Sampling-L95"><a tabindex="-1" aria-hidden="true" href="#Sampling-L95" data-n="95"></a>    (fun i =&gt; (input d hd i).trans hu) rule</span>
+<span class="line normal" id="Sampling-L96"><a tabindex="-1" aria-hidden="true" href="#Sampling-L96" data-n="96"></a>  <b>have</b> h&#x27; := (div_le_div_of_nonneg_right (output d hd) (<b>by</b> norm_num : (0:ℝ) ≤ 2)).trans h</span>
+<span class="line normal" id="Sampling-L97"><a tabindex="-1" aria-hidden="true" href="#Sampling-L97" data-n="97"></a>  rcases le_max_iff.mp h&#x27; with ha | hb</span>
+<span class="line normal" id="Sampling-L98"><a tabindex="-1" aria-hidden="true" href="#Sampling-L98" data-n="98"></a>  · <b>exact</b> ⟨0, ⟨le_rfl, zero_le_one⟩, y, h₀, ha⟩</span>
+<span class="line normal" id="Sampling-L99"><a tabindex="-1" aria-hidden="true" href="#Sampling-L99" data-n="99"></a>  · <b>exact</b> ⟨d, hd, y, h₁, hb⟩</span>
+<span class="line normal" id="Sampling-L100"><a tabindex="-1" aria-hidden="true" href="#Sampling-L100" data-n="100"></a></span>
+<span class="line comment" id="Sampling-L101"><a tabindex="-1" aria-hidden="true" href="#Sampling-L101" data-n="101"></a>/-- One of the two differences of readings. The absolute noise can have</span>
+<span class="line comment" id="Sampling-L102"><a tabindex="-1" aria-hidden="true" href="#Sampling-L102" data-n="102"></a>opposite signs at the two angles. The gain includes the factor ρ⁶</span>
+<span class="line comment" id="Sampling-L103"><a tabindex="-1" aria-hidden="true" href="#Sampling-L103" data-n="103"></a>when the input is a finite probe rather than a leading coefficient. -/</span>
+<span class="line declaration" id="Sampling-L104"><a tabindex="-1" aria-hidden="true" href="#Sampling-L104" data-n="104"></a><b>theorem</b> difference_error {A B x a b ε g : ℝ} (hg : 0 &lt; g)</span>
+<span class="line normal" id="Sampling-L105"><a tabindex="-1" aria-hidden="true" href="#Sampling-L105" data-n="105"></a>    (model : B - A = g * x) (na : |a - A| ≤ ε) (nb : |b - B| ≤ ε) :</span>
+<span class="line normal" id="Sampling-L106"><a tabindex="-1" aria-hidden="true" href="#Sampling-L106" data-n="106"></a>    |(b - a) / g - x| ≤ 2 * ε / g := <b>by</b></span>
+<span class="line normal" id="Sampling-L107"><a tabindex="-1" aria-hidden="true" href="#Sampling-L107" data-n="107"></a>  rw [div_sub&#x27; hg.ne&#x27;, abs_div, abs_of_pos hg, div_le_div_iff_of_pos_right hg, abs_le]</span>
+<span class="line normal" id="Sampling-L108"><a tabindex="-1" aria-hidden="true" href="#Sampling-L108" data-n="108"></a>  <b>have</b> h := abs_le.mp na</span>
+<span class="line normal" id="Sampling-L109"><a tabindex="-1" aria-hidden="true" href="#Sampling-L109" data-n="109"></a>  <b>have</b> k := abs_le.mp nb</span>
+<span class="line normal" id="Sampling-L110"><a tabindex="-1" aria-hidden="true" href="#Sampling-L110" data-n="110"></a>  constructor &lt;;&gt; linarith</span>
+<span class="line normal" id="Sampling-L111"><a tabindex="-1" aria-hidden="true" href="#Sampling-L111" data-n="111"></a></span>
+<span class="line comment" id="Sampling-L112"><a tabindex="-1" aria-hidden="true" href="#Sampling-L112" data-n="112"></a>/-- Two probe radii. The normalized reading has quadratic term t at ρ</span>
+<span class="line comment" id="Sampling-L113"><a tabindex="-1" aria-hidden="true" href="#Sampling-L113" data-n="113"></a>and 4t at 2ρ. The fourth-order remainder grows by 16 and the absolute</span>
+<span class="line comment" id="Sampling-L114"><a tabindex="-1" aria-hidden="true" href="#Sampling-L114" data-n="114"></a>deficit noise in a normalized reading falls by 64 at the larger radius. -/</span>
+<span class="line declaration" id="Sampling-L115"><a tabindex="-1" aria-hidden="true" href="#Sampling-L115" data-n="115"></a><b>theorem</b> two_radii {A t a b β ν : ℝ}</span>
+<span class="line normal" id="Sampling-L116"><a tabindex="-1" aria-hidden="true" href="#Sampling-L116" data-n="116"></a>    (inner : |a - (A + t)| ≤ β + ν)</span>
+<span class="line normal" id="Sampling-L117"><a tabindex="-1" aria-hidden="true" href="#Sampling-L117" data-n="117"></a>    (outer : |b - (A + 4*t)| ≤ 16*β + ν/64) :</span>
+<span class="line normal" id="Sampling-L118"><a tabindex="-1" aria-hidden="true" href="#Sampling-L118" data-n="118"></a>    |(4*a - b)/3 - A| ≤ 20/3*β + 257/192*ν := <b>by</b></span>
+<span class="line normal" id="Sampling-L119"><a tabindex="-1" aria-hidden="true" href="#Sampling-L119" data-n="119"></a>  rw [abs_le]</span>
+<span class="line normal" id="Sampling-L120"><a tabindex="-1" aria-hidden="true" href="#Sampling-L120" data-n="120"></a>  <b>have</b> h := abs_le.mp inner</span>
+<span class="line normal" id="Sampling-L121"><a tabindex="-1" aria-hidden="true" href="#Sampling-L121" data-n="121"></a>  <b>have</b> k := abs_le.mp outer</span>
+<span class="line normal" id="Sampling-L122"><a tabindex="-1" aria-hidden="true" href="#Sampling-L122" data-n="122"></a>  constructor &lt;;&gt; linarith</span>
+<span class="line normal" id="Sampling-L123"><a tabindex="-1" aria-hidden="true" href="#Sampling-L123" data-n="123"></a></span>
+<span class="line comment" id="Sampling-L124"><a tabindex="-1" aria-hidden="true" href="#Sampling-L124" data-n="124"></a>/-- Single-radius correction for a known axis. S, G and H are the</span>
+<span class="line comment" id="Sampling-L125"><a tabindex="-1" aria-hidden="true" href="#Sampling-L125" data-n="125"></a>energies at f, its average g and the interpolant, respectively.</span>
+<span class="line comment" id="Sampling-L126"><a tabindex="-1" aria-hidden="true" href="#Sampling-L126" data-n="126"></a>The real cross term x and the three derivative pairings u,v,w obey</span>
+<span class="line comment" id="Sampling-L127"><a tabindex="-1" aria-hidden="true" href="#Sampling-L127" data-n="127"></a>the analytic bounds of Section 5.4. This checks cancellation and</span>
+<span class="line comment" id="Sampling-L128"><a tabindex="-1" aria-hidden="true" href="#Sampling-L128" data-n="128"></a>propagation of the interpolation error, given those kernel estimates. -/</span>
+<span class="line declaration" id="Sampling-L129"><a tabindex="-1" aria-hidden="true" href="#Sampling-L129" data-n="129"></a><b>theorem</b> corrected_profile {S G H x u v w τ M D : ℝ}</span>
+<span class="line normal" id="Sampling-L130"><a tabindex="-1" aria-hidden="true" href="#Sampling-L130" data-n="130"></a>    (weak : |x - τ^2/18*u| ≤ τ^4/(24*33)*M*(168*M))</span>
+<span class="line normal" id="Sampling-L131"><a tabindex="-1" aria-hidden="true" href="#Sampling-L131" data-n="131"></a>    (remainder : |G - S - 2*x| ≤ 6*(M*τ^2/18)^2)</span>
+<span class="line normal" id="Sampling-L132"><a tabindex="-1" aria-hidden="true" href="#Sampling-L132" data-n="132"></a>    (drift : |v - u| ≤ 336*M*(M*τ^2/18))</span>
+<span class="line normal" id="Sampling-L133"><a tabindex="-1" aria-hidden="true" href="#Sampling-L133" data-n="133"></a>    (energy : |H - G| ≤ 6*D*(2*M+D))</span>
+<span class="line normal" id="Sampling-L134"><a tabindex="-1" aria-hidden="true" href="#Sampling-L134" data-n="134"></a>    (kernel : |w - v| ≤ 168*D*(2*M+D)) :</span>
+<span class="line normal" id="Sampling-L135"><a tabindex="-1" aria-hidden="true" href="#Sampling-L135" data-n="135"></a>    |H - τ^2/9*w - S| ≤ 3*M^2*τ^4 + (6+56/3*τ^2)*D*(2*M+D) := <b>by</b></span>
+<span class="line normal" id="Sampling-L136"><a tabindex="-1" aria-hidden="true" href="#Sampling-L136" data-n="136"></a>  <b>have</b> scale : ∀ a b : ℝ, |a| ≤ b → -(τ^2*b) ≤ τ^2*a ∧ τ^2*a ≤ τ^2*b := <b>by</b></span>
+<span class="line normal" id="Sampling-L137"><a tabindex="-1" aria-hidden="true" href="#Sampling-L137" data-n="137"></a>    <b>intro</b> a b h</span>
+<span class="line normal" id="Sampling-L138"><a tabindex="-1" aria-hidden="true" href="#Sampling-L138" data-n="138"></a>    <b>apply</b> abs_le.mp</span>
+<span class="line normal" id="Sampling-L139"><a tabindex="-1" aria-hidden="true" href="#Sampling-L139" data-n="139"></a>    rw [abs_mul, abs_of_nonneg (sq_nonneg τ)]</span>
+<span class="line normal" id="Sampling-L140"><a tabindex="-1" aria-hidden="true" href="#Sampling-L140" data-n="140"></a>    <b>exact</b> mul_le_mul_of_nonneg_left h (sq_nonneg τ)</span>
+<span class="line normal" id="Sampling-L141"><a tabindex="-1" aria-hidden="true" href="#Sampling-L141" data-n="141"></a>  <b>have</b> h₁ := abs_le.mp weak</span>
+<span class="line normal" id="Sampling-L142"><a tabindex="-1" aria-hidden="true" href="#Sampling-L142" data-n="142"></a>  <b>have</b> h₂ := abs_le.mp remainder</span>
+<span class="line normal" id="Sampling-L143"><a tabindex="-1" aria-hidden="true" href="#Sampling-L143" data-n="143"></a>  <b>have</b> h₃ := scale _ _ drift</span>
+<span class="line normal" id="Sampling-L144"><a tabindex="-1" aria-hidden="true" href="#Sampling-L144" data-n="144"></a>  <b>have</b> h₄ := abs_le.mp energy</span>
+<span class="line normal" id="Sampling-L145"><a tabindex="-1" aria-hidden="true" href="#Sampling-L145" data-n="145"></a>  <b>have</b> h₅ := scale _ _ kernel</span>
+<span class="line normal" id="Sampling-L146"><a tabindex="-1" aria-hidden="true" href="#Sampling-L146" data-n="146"></a>  <b>have</b> slack : 0 ≤ M^2*τ^4 := <b>by</b> positivity</span>
+<span class="line normal" id="Sampling-L147"><a tabindex="-1" aria-hidden="true" href="#Sampling-L147" data-n="147"></a>  rw [abs_le]</span>
+<span class="line normal" id="Sampling-L148"><a tabindex="-1" aria-hidden="true" href="#Sampling-L148" data-n="148"></a>  constructor &lt;;&gt; linarith only [h₁, h₂, h₃, h₄, h₅, slack]</span>
+<span class="line normal" id="Sampling-L149"><a tabindex="-1" aria-hidden="true" href="#Sampling-L149" data-n="149"></a></span>
+<span class="line comment" id="Sampling-L150"><a tabindex="-1" aria-hidden="true" href="#Sampling-L150" data-n="150"></a>/-- The second correction uses one radius and the same samples. G, H are</span>
+<span class="line comment" id="Sampling-L151"><a tabindex="-1" aria-hidden="true" href="#Sampling-L151" data-n="151"></a>the energies of the true average and the spline. Here E bounds the</span>
+<span class="line comment" id="Sampling-L152"><a tabindex="-1" aria-hidden="true" href="#Sampling-L152" data-n="152"></a>sixth-order energy remainder, K the fourth-order remainder in L, J the</span>
+<span class="line comment" id="Sampling-L153"><a tabindex="-1" aria-hidden="true" href="#Sampling-L153" data-n="153"></a>change of A and B from f to the average, and D the spline errors in all</span>
+<span class="line comment" id="Sampling-L154"><a tabindex="-1" aria-hidden="true" href="#Sampling-L154" data-n="154"></a>four forms. The analytic input gives E = O(τ⁶), K = O(τ⁴), J = O(τ²). -/</span>
+<span class="line declaration" id="Sampling-L155"><a tabindex="-1" aria-hidden="true" href="#Sampling-L155" data-n="155"></a><b>theorem</b> twice_corrected_profile {S G H l m n A B U V τ E K J D : ℝ}</span>
+<span class="line normal" id="Sampling-L156"><a tabindex="-1" aria-hidden="true" href="#Sampling-L156" data-n="156"></a>    (energy : |G - S - τ^2/9*l - τ^4*(A/396 + B/324)| ≤ E)</span>
+<span class="line normal" id="Sampling-L157"><a tabindex="-1" aria-hidden="true" href="#Sampling-L157" data-n="157"></a>    (drift : |m - l - τ^2/18*(A+B)| ≤ K)</span>
+<span class="line normal" id="Sampling-L158"><a tabindex="-1" aria-hidden="true" href="#Sampling-L158" data-n="158"></a>    (spline : |H - G| ≤ D) (linear : |n - m| ≤ D)</span>
+<span class="line normal" id="Sampling-L159"><a tabindex="-1" aria-hidden="true" href="#Sampling-L159" data-n="159"></a>    (mixed : |U - A| ≤ J+D) (square : |V - B| ≤ J+D) :</span>
+<span class="line normal" id="Sampling-L160"><a tabindex="-1" aria-hidden="true" href="#Sampling-L160" data-n="160"></a>    |H - τ^2/9*n - τ^4*((2/792 - 2/18^2)*U - V/18^2) - S| ≤</span>
+<span class="line normal" id="Sampling-L161"><a tabindex="-1" aria-hidden="true" href="#Sampling-L161" data-n="161"></a>      E + D + τ^2/9*(K+D) + τ^4*(3/18^2 - 2/792)*(J+D) := <b>by</b></span>
+<span class="line normal" id="Sampling-L162"><a tabindex="-1" aria-hidden="true" href="#Sampling-L162" data-n="162"></a>  <b>have</b> scale : ∀ a b t : ℝ, |a| ≤ b → 0 ≤ t → -(t*b) ≤ t*a ∧ t*a ≤ t*b := <b>by</b></span>
+<span class="line normal" id="Sampling-L163"><a tabindex="-1" aria-hidden="true" href="#Sampling-L163" data-n="163"></a>    <b>intro</b> a b t h ht</span>
+<span class="line normal" id="Sampling-L164"><a tabindex="-1" aria-hidden="true" href="#Sampling-L164" data-n="164"></a>    <b>apply</b> abs_le.mp</span>
+<span class="line normal" id="Sampling-L165"><a tabindex="-1" aria-hidden="true" href="#Sampling-L165" data-n="165"></a>    rw [abs_mul, abs_of_nonneg ht]</span>
+<span class="line normal" id="Sampling-L166"><a tabindex="-1" aria-hidden="true" href="#Sampling-L166" data-n="166"></a>    <b>exact</b> mul_le_mul_of_nonneg_left h ht</span>
+<span class="line normal" id="Sampling-L167"><a tabindex="-1" aria-hidden="true" href="#Sampling-L167" data-n="167"></a>  <b>have</b> h₁ := abs_le.mp energy</span>
+<span class="line normal" id="Sampling-L168"><a tabindex="-1" aria-hidden="true" href="#Sampling-L168" data-n="168"></a>  <b>have</b> h₂ := scale _ _ (τ^2) drift (<b>by</b> positivity)</span>
+<span class="line normal" id="Sampling-L169"><a tabindex="-1" aria-hidden="true" href="#Sampling-L169" data-n="169"></a>  <b>have</b> h₃ := abs_le.mp spline</span>
+<span class="line normal" id="Sampling-L170"><a tabindex="-1" aria-hidden="true" href="#Sampling-L170" data-n="170"></a>  <b>have</b> h₄ := scale _ _ (τ^2) linear (<b>by</b> positivity)</span>
+<span class="line normal" id="Sampling-L171"><a tabindex="-1" aria-hidden="true" href="#Sampling-L171" data-n="171"></a>  <b>have</b> h₅ := scale _ _ (τ^4) mixed (<b>by</b> positivity)</span>
+<span class="line normal" id="Sampling-L172"><a tabindex="-1" aria-hidden="true" href="#Sampling-L172" data-n="172"></a>  <b>have</b> h₆ := scale _ _ (τ^4) square (<b>by</b> positivity)</span>
+<span class="line normal" id="Sampling-L173"><a tabindex="-1" aria-hidden="true" href="#Sampling-L173" data-n="173"></a>  rw [abs_le]</span>
+<span class="line normal" id="Sampling-L174"><a tabindex="-1" aria-hidden="true" href="#Sampling-L174" data-n="174"></a>  constructor &lt;;&gt; linarith only [h₁, h₂, h₃, h₄, h₅, h₆]</span>
+<span class="line normal" id="Sampling-L175"><a tabindex="-1" aria-hidden="true" href="#Sampling-L175" data-n="175"></a></span>
+<span class="line comment" id="Sampling-L176"><a tabindex="-1" aria-hidden="true" href="#Sampling-L176" data-n="176"></a>/-- A compact range of probe radii needs only finitely many frequencies.</span>
+<span class="line comment" id="Sampling-L177"><a tabindex="-1" aria-hidden="true" href="#Sampling-L177" data-n="177"></a>The input is pointwise separation by continuous response ratios. The</span>
+<span class="line comment" id="Sampling-L178"><a tabindex="-1" aria-hidden="true" href="#Sampling-L178" data-n="178"></a>frequencies that separate a given radius may depend on that radius. -/</span>
+<span class="line declaration" id="Sampling-L179"><a tabindex="-1" aria-hidden="true" href="#Sampling-L179" data-n="179"></a><b>theorem</b> finite_separation {ι : Type*} (W : ι → ℝ → ℝ) (K : Set ℝ)</span>
+<span class="line normal" id="Sampling-L180"><a tabindex="-1" aria-hidden="true" href="#Sampling-L180" data-n="180"></a>    (compact : IsCompact K) (cont : ∀ i, ContinuousOn (W i) K)</span>
+<span class="line normal" id="Sampling-L181"><a tabindex="-1" aria-hidden="true" href="#Sampling-L181" data-n="181"></a>    (sep : ∀ x ∈ K, ∃ i j, W i x ≠ W j x) :</span>
+<span class="line normal" id="Sampling-L182"><a tabindex="-1" aria-hidden="true" href="#Sampling-L182" data-n="182"></a>    ∃ S : Finset ι, ∃ c : ℝ, 0 &lt; c ∧</span>
+<span class="line normal" id="Sampling-L183"><a tabindex="-1" aria-hidden="true" href="#Sampling-L183" data-n="183"></a>      ∀ x ∈ K, ∃ i ∈ S, ∃ j ∈ S, c ≤ |W i x - W j x| := <b>by</b></span>
+<span class="line normal" id="Sampling-L184"><a tabindex="-1" aria-hidden="true" href="#Sampling-L184" data-n="184"></a>  classical</span>
+<span class="line normal" id="Sampling-L185"><a tabindex="-1" aria-hidden="true" href="#Sampling-L185" data-n="185"></a>  <b>let</b> P := fun A : Set ℝ =&gt; ∃ S : Finset ι, ∃ c : ℝ, 0 &lt; c ∧</span>
+<span class="line normal" id="Sampling-L186"><a tabindex="-1" aria-hidden="true" href="#Sampling-L186" data-n="186"></a>      ∀ x ∈ A, ∃ i ∈ S, ∃ j ∈ S, c ≤ |W i x - W j x|</span>
+<span class="line normal" id="Sampling-L187"><a tabindex="-1" aria-hidden="true" href="#Sampling-L187" data-n="187"></a>  refine compact.induction_on (p := P) ?_ ?_ ?_ ?_</span>
+<span class="line normal" id="Sampling-L188"><a tabindex="-1" aria-hidden="true" href="#Sampling-L188" data-n="188"></a>  · <b>exact</b> ⟨∅, 1, zero_lt_one, fun _ h =&gt; False.elim h⟩</span>
+<span class="line normal" id="Sampling-L189"><a tabindex="-1" aria-hidden="true" href="#Sampling-L189" data-n="189"></a>  · <b>intro</b> A B sub h</span>
+<span class="line normal" id="Sampling-L190"><a tabindex="-1" aria-hidden="true" href="#Sampling-L190" data-n="190"></a>    <b>obtain</b> ⟨S, c, hc, hS⟩ := h</span>
+<span class="line normal" id="Sampling-L191"><a tabindex="-1" aria-hidden="true" href="#Sampling-L191" data-n="191"></a>    <b>exact</b> ⟨S, c, hc, fun x hx =&gt; hS x (sub hx)⟩</span>
+<span class="line normal" id="Sampling-L192"><a tabindex="-1" aria-hidden="true" href="#Sampling-L192" data-n="192"></a>  · <b>intro</b> A B h k</span>
+<span class="line normal" id="Sampling-L193"><a tabindex="-1" aria-hidden="true" href="#Sampling-L193" data-n="193"></a>    <b>obtain</b> ⟨S, c, hc, hS⟩ := h</span>
+<span class="line normal" id="Sampling-L194"><a tabindex="-1" aria-hidden="true" href="#Sampling-L194" data-n="194"></a>    <b>obtain</b> ⟨T, d, hd, hT⟩ := k</span>
+<span class="line normal" id="Sampling-L195"><a tabindex="-1" aria-hidden="true" href="#Sampling-L195" data-n="195"></a>    refine ⟨S ∪ T, min c d, lt_min hc hd, ?_⟩</span>
+<span class="line normal" id="Sampling-L196"><a tabindex="-1" aria-hidden="true" href="#Sampling-L196" data-n="196"></a>    <b>intro</b> x hx</span>
+<span class="line normal" id="Sampling-L197"><a tabindex="-1" aria-hidden="true" href="#Sampling-L197" data-n="197"></a>    rcases hx with hx | hx</span>
+<span class="line normal" id="Sampling-L198"><a tabindex="-1" aria-hidden="true" href="#Sampling-L198" data-n="198"></a>    · <b>obtain</b> ⟨i, hi, j, hj, hgap⟩ := hS x hx</span>
+<span class="line normal" id="Sampling-L199"><a tabindex="-1" aria-hidden="true" href="#Sampling-L199" data-n="199"></a>      <b>exact</b> ⟨i, Finset.mem_union_left _ hi, j, Finset.mem_union_left _ hj,</span>
+<span class="line normal" id="Sampling-L200"><a tabindex="-1" aria-hidden="true" href="#Sampling-L200" data-n="200"></a>        (min_le_left _ _).trans hgap⟩</span>
+<span class="line normal" id="Sampling-L201"><a tabindex="-1" aria-hidden="true" href="#Sampling-L201" data-n="201"></a>    · <b>obtain</b> ⟨i, hi, j, hj, hgap⟩ := hT x hx</span>
+<span class="line normal" id="Sampling-L202"><a tabindex="-1" aria-hidden="true" href="#Sampling-L202" data-n="202"></a>      <b>exact</b> ⟨i, Finset.mem_union_right _ hi, j, Finset.mem_union_right _ hj,</span>
+<span class="line normal" id="Sampling-L203"><a tabindex="-1" aria-hidden="true" href="#Sampling-L203" data-n="203"></a>        (min_le_right _ _).trans hgap⟩</span>
+<span class="line normal" id="Sampling-L204"><a tabindex="-1" aria-hidden="true" href="#Sampling-L204" data-n="204"></a>  · <b>intro</b> x hx</span>
+<span class="line normal" id="Sampling-L205"><a tabindex="-1" aria-hidden="true" href="#Sampling-L205" data-n="205"></a>    <b>obtain</b> ⟨i, j, h⟩ := sep x hx</span>
+<span class="line normal" id="Sampling-L206"><a tabindex="-1" aria-hidden="true" href="#Sampling-L206" data-n="206"></a>    <b>obtain</b> ⟨c, hc, hgap⟩ := exists_between (abs_pos.mpr (sub_ne_zero.mpr h))</span>
+<span class="line normal" id="Sampling-L207"><a tabindex="-1" aria-hidden="true" href="#Sampling-L207" data-n="207"></a>    <b>have</b> ev := ((cont i x hx).sub (cont j x hx)).abs.eventually (lt_mem_nhds hgap)</span>
+<span class="line normal" id="Sampling-L208"><a tabindex="-1" aria-hidden="true" href="#Sampling-L208" data-n="208"></a>    refine ⟨{y | c &lt; |W i y - W j y|}, ev, {i,j}, c, hc, ?_⟩</span>
+<span class="line normal" id="Sampling-L209"><a tabindex="-1" aria-hidden="true" href="#Sampling-L209" data-n="209"></a>    <b>intro</b> y hy</span>
+<span class="line normal" id="Sampling-L210"><a tabindex="-1" aria-hidden="true" href="#Sampling-L210" data-n="210"></a>    <b>exact</b> ⟨i, <b>by</b> simp, j, <b>by</b> simp, le_of_lt hy⟩</span>
+<span class="line normal" id="Sampling-L211"><a tabindex="-1" aria-hidden="true" href="#Sampling-L211" data-n="211"></a></span>
+<span class="line comment" id="Sampling-L212"><a tabindex="-1" aria-hidden="true" href="#Sampling-L212" data-n="212"></a>/-- At multiplier zeros the area contains only the reference and the</span>
+<span class="line comment" id="Sampling-L213"><a tabindex="-1" aria-hidden="true" href="#Sampling-L213" data-n="213"></a>pure wave. Matching the latter leaves a sixth-power entropy separation.</span>
+<span class="line comment" id="Sampling-L214"><a tabindex="-1" aria-hidden="true" href="#Sampling-L214" data-n="214"></a>D is the area response and F the target response for each frequency. -/</span>
+<span class="line declaration" id="Sampling-L215"><a tabindex="-1" aria-hidden="true" href="#Sampling-L215" data-n="215"></a><b>theorem</b> matched_modes {D₁ D₂ : ℝ} (h₁ : 0 &lt; D₁) (h₂ : 0 &lt; D₂)</span>
+<span class="line normal" id="Sampling-L216"><a tabindex="-1" aria-hidden="true" href="#Sampling-L216" data-n="216"></a>    {τ : ℝ} (ht : 0 &lt; τ) (a F₁ F₂ : ℝ) :</span>
+<span class="line normal" id="Sampling-L217"><a tabindex="-1" aria-hidden="true" href="#Sampling-L217" data-n="217"></a>    <b>let</b> b₁ := a * τ^2 / Real.sqrt D₁</span>
+<span class="line normal" id="Sampling-L218"><a tabindex="-1" aria-hidden="true" href="#Sampling-L218" data-n="218"></a>    <b>let</b> b₂ := a * τ^2 / Real.sqrt D₂</span>
+<span class="line normal" id="Sampling-L219"><a tabindex="-1" aria-hidden="true" href="#Sampling-L219" data-n="219"></a>    b₁^2 * D₁ = b₂^2 * D₂ ∧</span>
+<span class="line normal" id="Sampling-L220"><a tabindex="-1" aria-hidden="true" href="#Sampling-L220" data-n="220"></a>      |b₁^2 * F₁ - b₂^2 * F₂| =</span>
+<span class="line normal" id="Sampling-L221"><a tabindex="-1" aria-hidden="true" href="#Sampling-L221" data-n="221"></a>        a^2 * τ^6 * |F₁ / (τ^2 * D₁) - F₂ / (τ^2 * D₂)| := <b>by</b></span>
+<span class="line normal" id="Sampling-L222"><a tabindex="-1" aria-hidden="true" href="#Sampling-L222" data-n="222"></a>  dsimp only</span>
+<span class="line normal" id="Sampling-L223"><a tabindex="-1" aria-hidden="true" href="#Sampling-L223" data-n="223"></a>  rw [div_pow, div_pow, Real.sq_sqrt h₁.le, Real.sq_sqrt h₂.le]</span>
+<span class="line normal" id="Sampling-L224"><a tabindex="-1" aria-hidden="true" href="#Sampling-L224" data-n="224"></a>  constructor</span>
+<span class="line normal" id="Sampling-L225"><a tabindex="-1" aria-hidden="true" href="#Sampling-L225" data-n="225"></a>  · field_simp</span>
+<span class="line normal" id="Sampling-L226"><a tabindex="-1" aria-hidden="true" href="#Sampling-L226" data-n="226"></a>  · rw [← abs_of_nonneg (show 0 ≤ a^2 * τ^6 <b>by</b> positivity), ← abs_mul]</span>
+<span class="line normal" id="Sampling-L227"><a tabindex="-1" aria-hidden="true" href="#Sampling-L227" data-n="227"></a>    congr 1</span>
+<span class="line normal" id="Sampling-L228"><a tabindex="-1" aria-hidden="true" href="#Sampling-L228" data-n="228"></a>    field_simp</span>
+<span class="line normal" id="Sampling-L229"><a tabindex="-1" aria-hidden="true" href="#Sampling-L229" data-n="229"></a></span>
+<span class="line comment" id="Sampling-L230"><a tabindex="-1" aria-hidden="true" href="#Sampling-L230" data-n="230"></a>/-- For any common radius, the larger of the two lower bounds is at</span>
+<span class="line comment" id="Sampling-L231"><a tabindex="-1" aria-hidden="true" href="#Sampling-L231" data-n="231"></a>least the square root of the relative noise. Here t is the sixth power</span>
+<span class="line comment" id="Sampling-L232"><a tabindex="-1" aria-hidden="true" href="#Sampling-L232" data-n="232"></a>of the radius and the noise term saturates at one. -/</span>
+<span class="line declaration" id="Sampling-L233"><a tabindex="-1" aria-hidden="true" href="#Sampling-L233" data-n="233"></a><b>theorem</b> radius_floor {ν t : ℝ} (hν : 0 ≤ ν) (hs : ν ≤ 1) (ht : 0 &lt; t) :</span>
+<span class="line normal" id="Sampling-L234"><a tabindex="-1" aria-hidden="true" href="#Sampling-L234" data-n="234"></a>    Real.sqrt ν ≤ max t (min 1 (ν / t)) := <b>by</b></span>
+<span class="line normal" id="Sampling-L235"><a tabindex="-1" aria-hidden="true" href="#Sampling-L235" data-n="235"></a>  rcases le_total (Real.sqrt ν) t with h | h</span>
+<span class="line normal" id="Sampling-L236"><a tabindex="-1" aria-hidden="true" href="#Sampling-L236" data-n="236"></a>  · <b>exact</b> h.trans (le_max_left _ _)</span>
+<span class="line normal" id="Sampling-L237"><a tabindex="-1" aria-hidden="true" href="#Sampling-L237" data-n="237"></a>  · refine le_trans (le_min ?_ ?_) (le_max_right _ _)</span>
+<span class="line normal" id="Sampling-L238"><a tabindex="-1" aria-hidden="true" href="#Sampling-L238" data-n="238"></a>    · simpa using Real.sqrt_le_sqrt hs</span>
+<span class="line normal" id="Sampling-L239"><a tabindex="-1" aria-hidden="true" href="#Sampling-L239" data-n="239"></a>    · rw [le_div_iff₀ ht]</span>
+<span class="line normal" id="Sampling-L240"><a tabindex="-1" aria-hidden="true" href="#Sampling-L240" data-n="240"></a>      <b>exact</b> (mul_le_mul_of_nonneg_left h (Real.sqrt_nonneg _)).trans_eq</span>
+<span class="line normal" id="Sampling-L241"><a tabindex="-1" aria-hidden="true" href="#Sampling-L241" data-n="241"></a>        (Real.mul_self_sqrt hν)</span>
+<span class="line normal" id="Sampling-L242"><a tabindex="-1" aria-hidden="true" href="#Sampling-L242" data-n="242"></a></span>
+<span class="line comment" id="Sampling-L243"><a tabindex="-1" aria-hidden="true" href="#Sampling-L243" data-n="243"></a>/-- Sharp linear response to one bounded offset per observer. This is</span>
+<span class="line comment" id="Sampling-L244"><a tabindex="-1" aria-hidden="true" href="#Sampling-L244" data-n="244"></a>a fact about the derivative weights, independent of how they are computed. -/</span>
+<span class="line declaration" id="Sampling-L245"><a tabindex="-1" aria-hidden="true" href="#Sampling-L245" data-n="245"></a><b>theorem</b> constant_gain {n : ℕ} (w : Fin n → ℝ) :</span>
+<span class="line normal" id="Sampling-L246"><a tabindex="-1" aria-hidden="true" href="#Sampling-L246" data-n="246"></a>    (∀ v : Fin n → ℝ, (∀ i, |v i| ≤ 1) →</span>
+<span class="line normal" id="Sampling-L247"><a tabindex="-1" aria-hidden="true" href="#Sampling-L247" data-n="247"></a>      |∑ i, w i * v i| ≤ ∑ i, |w i|) ∧</span>
+<span class="line normal" id="Sampling-L248"><a tabindex="-1" aria-hidden="true" href="#Sampling-L248" data-n="248"></a>    ∃ v : Fin n → ℝ, (∀ i, |v i| ≤ 1) ∧ (∑ i, w i * v i) = ∑ i, |w i| := <b>by</b></span>
+<span class="line normal" id="Sampling-L249"><a tabindex="-1" aria-hidden="true" href="#Sampling-L249" data-n="249"></a>  constructor</span>
+<span class="line normal" id="Sampling-L250"><a tabindex="-1" aria-hidden="true" href="#Sampling-L250" data-n="250"></a>  · <b>intro</b> v h</span>
+<span class="line normal" id="Sampling-L251"><a tabindex="-1" aria-hidden="true" href="#Sampling-L251" data-n="251"></a>    refine le_trans (Finset.abs_sum_le_sum_abs _ _) (Finset.sum_le_sum fun i _ =&gt; ?_)</span>
+<span class="line normal" id="Sampling-L252"><a tabindex="-1" aria-hidden="true" href="#Sampling-L252" data-n="252"></a>    rw [abs_mul]</span>
+<span class="line normal" id="Sampling-L253"><a tabindex="-1" aria-hidden="true" href="#Sampling-L253" data-n="253"></a>    <b>exact</b> mul_le_of_le_one_right (abs_nonneg _) (h i)</span>
+<span class="line normal" id="Sampling-L254"><a tabindex="-1" aria-hidden="true" href="#Sampling-L254" data-n="254"></a>  · refine ⟨fun i =&gt; if w i &lt; 0 then -1 else 1, ?_, ?_⟩</span>
+<span class="line normal" id="Sampling-L255"><a tabindex="-1" aria-hidden="true" href="#Sampling-L255" data-n="255"></a>    · <b>intro</b> i</span>
+<span class="line normal" id="Sampling-L256"><a tabindex="-1" aria-hidden="true" href="#Sampling-L256" data-n="256"></a>      by_cases h : w i &lt; 0 &lt;;&gt; simp [h]</span>
+<span class="line normal" id="Sampling-L257"><a tabindex="-1" aria-hidden="true" href="#Sampling-L257" data-n="257"></a>    · <b>apply</b> Finset.sum_congr rfl</span>
+<span class="line normal" id="Sampling-L258"><a tabindex="-1" aria-hidden="true" href="#Sampling-L258" data-n="258"></a>      <b>intro</b> i _</span>
+<span class="line normal" id="Sampling-L259"><a tabindex="-1" aria-hidden="true" href="#Sampling-L259" data-n="259"></a>      by_cases h : w i &lt; 0</span>
+<span class="line normal" id="Sampling-L260"><a tabindex="-1" aria-hidden="true" href="#Sampling-L260" data-n="260"></a>      · simp [h, abs_of_neg h]</span>
+<span class="line normal" id="Sampling-L261"><a tabindex="-1" aria-hidden="true" href="#Sampling-L261" data-n="261"></a>      · simp [h, abs_of_nonneg (le_of_not_gt h)]</span>
+<span class="line normal" id="Sampling-L262"><a tabindex="-1" aria-hidden="true" href="#Sampling-L262" data-n="262"></a></span>
+<span class="line normal" id="Sampling-L263"><a tabindex="-1" aria-hidden="true" href="#Sampling-L263" data-n="263"></a><b>end</b> GravitonReconstruction.Sampling</span>
+</code></pre><a class="return" href="#scope">Back to the index ↑</a></section><section class="source" id="Modes"><p class="kicker">Modes<span>7 results</span></p><h2>Sharp bounds</h2><p>The signed mode formula and radial square completions supply the hypotheses. The comparison extends to arbitrary summable modes and is sharp in the reduced model.</p><p class="links"><a href="letter.html#th-dimension">Theorem 1 ↗</a><a href="lean/GravitonReconstruction/Modes.lean">Modes.lean ↗</a></p><pre tabindex="0" aria-label="Modes Lean source"><code><span class="line normal" id="Modes-L1"><a tabindex="-1" aria-hidden="true" href="#Modes-L1" data-n="1"></a><b>import</b> Mathlib.Topology.Algebra.InfiniteSum.ENNReal</span>
+<span class="line normal" id="Modes-L2"><a tabindex="-1" aria-hidden="true" href="#Modes-L2" data-n="2"></a><b>import</b> Mathlib.Tactic.Linarith</span>
+<span class="line normal" id="Modes-L3"><a tabindex="-1" aria-hidden="true" href="#Modes-L3" data-n="3"></a><b>import</b> Mathlib.Tactic.Positivity</span>
+<span class="line normal" id="Modes-L4"><a tabindex="-1" aria-hidden="true" href="#Modes-L4" data-n="4"></a><b>import</b> Mathlib.Tactic.FieldSimp</span>
+<span class="line normal" id="Modes-L5"><a tabindex="-1" aria-hidden="true" href="#Modes-L5" data-n="5"></a><b>import</b> Mathlib.Tactic.Ring</span>
+<span class="line normal" id="Modes-L6"><a tabindex="-1" aria-hidden="true" href="#Modes-L6" data-n="6"></a></span>
+<span class="line comment" id="Modes-L7"><a tabindex="-1" aria-hidden="true" href="#Modes-L7" data-n="7"></a>/-!</span>
+<span class="line comment" id="Modes-L8"><a tabindex="-1" aria-hidden="true" href="#Modes-L8" data-n="8"></a>Theorem 1 after the two radial square completions. Here n = D − 2.</span>
+<span class="line comment" id="Modes-L9"><a tabindex="-1" aria-hidden="true" href="#Modes-L9" data-n="9"></a>In the scalar sector Q denotes the time-graph square. For the other</span>
+<span class="line comment" id="Modes-L10"><a tabindex="-1" aria-hidden="true" href="#Modes-L10" data-n="10"></a>sectors take Q = 0 and put all kinetic energy into the remainder.</span>
+<span class="line comment" id="Modes-L11"><a tabindex="-1" aria-hidden="true" href="#Modes-L11" data-n="11"></a>Energies are in common units G_D ℏ.</span>
+<span class="line comment" id="Modes-L12"><a tabindex="-1" aria-hidden="true" href="#Modes-L12" data-n="12"></a>-/</span>
+<span class="line normal" id="Modes-L13"><a tabindex="-1" aria-hidden="true" href="#Modes-L13" data-n="13"></a></span>
+<span class="line normal" id="Modes-L14"><a tabindex="-1" aria-hidden="true" href="#Modes-L14" data-n="14"></a><b>namespace</b> GravitonReconstruction.Modes</span>
+<span class="line normal" id="Modes-L15"><a tabindex="-1" aria-hidden="true" href="#Modes-L15" data-n="15"></a>noncomputable section</span>
+<span class="line normal" id="Modes-L16"><a tabindex="-1" aria-hidden="true" href="#Modes-L16" data-n="16"></a></span>
+<span class="line normal" id="Modes-L17"><a tabindex="-1" aria-hidden="true" href="#Modes-L17" data-n="17"></a><b>inductive</b> Sector <b>where</b></span>
+<span class="line normal" id="Modes-L18"><a tabindex="-1" aria-hidden="true" href="#Modes-L18" data-n="18"></a>  | scalar</span>
+<span class="line normal" id="Modes-L19"><a tabindex="-1" aria-hidden="true" href="#Modes-L19" data-n="19"></a>  | vector</span>
+<span class="line normal" id="Modes-L20"><a tabindex="-1" aria-hidden="true" href="#Modes-L20" data-n="20"></a>  | tensor</span>
+<span class="line normal" id="Modes-L21"><a tabindex="-1" aria-hidden="true" href="#Modes-L21" data-n="21"></a></span>
+<span class="line normal" id="Modes-L22"><a tabindex="-1" aria-hidden="true" href="#Modes-L22" data-n="22"></a><b>structure</b> Mode (n : ℝ) <b>where</b></span>
+<span class="line normal" id="Modes-L23"><a tabindex="-1" aria-hidden="true" href="#Modes-L23" data-n="23"></a>  sector : Sector</span>
+<span class="line normal" id="Modes-L24"><a tabindex="-1" aria-hidden="true" href="#Modes-L24" data-n="24"></a>  ell : ℝ</span>
+<span class="line normal" id="Modes-L25"><a tabindex="-1" aria-hidden="true" href="#Modes-L25" data-n="25"></a>  B : ℝ</span>
+<span class="line normal" id="Modes-L26"><a tabindex="-1" aria-hidden="true" href="#Modes-L26" data-n="26"></a>  Q : ℝ</span>
+<span class="line normal" id="Modes-L27"><a tabindex="-1" aria-hidden="true" href="#Modes-L27" data-n="27"></a>  rest : ℝ</span>
+<span class="line normal" id="Modes-L28"><a tabindex="-1" aria-hidden="true" href="#Modes-L28" data-n="28"></a>  degree : 2 ≤ ell</span>
+<span class="line normal" id="Modes-L29"><a tabindex="-1" aria-hidden="true" href="#Modes-L29" data-n="29"></a>  bpos : 0 ≤ B</span>
+<span class="line normal" id="Modes-L30"><a tabindex="-1" aria-hidden="true" href="#Modes-L30" data-n="30"></a>  qpos : 0 ≤ Q</span>
+<span class="line normal" id="Modes-L31"><a tabindex="-1" aria-hidden="true" href="#Modes-L31" data-n="31"></a>  rpos : 0 ≤ rest</span>
+<span class="line normal" id="Modes-L32"><a tabindex="-1" aria-hidden="true" href="#Modes-L32" data-n="32"></a>  admissible : sector = .tensor → 2 &lt; n</span>
+<span class="line normal" id="Modes-L33"><a tabindex="-1" aria-hidden="true" href="#Modes-L33" data-n="33"></a>  primitive : sector ≠ .scalar → Q = 0</span>
+<span class="line normal" id="Modes-L34"><a tabindex="-1" aria-hidden="true" href="#Modes-L34" data-n="34"></a></span>
+<span class="line normal" id="Modes-L35"><a tabindex="-1" aria-hidden="true" href="#Modes-L35" data-n="35"></a><b>variable</b> {n : ℝ}</span>
+<span class="line normal" id="Modes-L36"><a tabindex="-1" aria-hidden="true" href="#Modes-L36" data-n="36"></a></span>
+<span class="line normal" id="Modes-L37"><a tabindex="-1" aria-hidden="true" href="#Modes-L37" data-n="37"></a><b>def</b> energy (m : Mode n) : ℝ :=</span>
+<span class="line normal" id="Modes-L38"><a tabindex="-1" aria-hidden="true" href="#Modes-L38" data-n="38"></a>  (m.ell + n / 2) * m.B + (2 * m.ell + n + 1) * m.Q + m.rest</span>
+<span class="line normal" id="Modes-L39"><a tabindex="-1" aria-hidden="true" href="#Modes-L39" data-n="39"></a></span>
+<span class="line normal" id="Modes-L40"><a tabindex="-1" aria-hidden="true" href="#Modes-L40" data-n="40"></a><b>def</b> gap (m : Mode n) : ℝ :=</span>
+<span class="line normal" id="Modes-L41"><a tabindex="-1" aria-hidden="true" href="#Modes-L41" data-n="41"></a>  match m.sector with</span>
+<span class="line normal" id="Modes-L42"><a tabindex="-1" aria-hidden="true" href="#Modes-L42" data-n="42"></a>  | .scalar =&gt; (n - 2) / 2 * m.B + (n - 1) * m.Q</span>
+<span class="line normal" id="Modes-L43"><a tabindex="-1" aria-hidden="true" href="#Modes-L43" data-n="43"></a>  | .vector =&gt; n / 2 * m.B</span>
+<span class="line normal" id="Modes-L44"><a tabindex="-1" aria-hidden="true" href="#Modes-L44" data-n="44"></a>  | .tensor =&gt; -(n / 2 * m.B)</span>
+<span class="line normal" id="Modes-L45"><a tabindex="-1" aria-hidden="true" href="#Modes-L45" data-n="45"></a></span>
+<span class="line normal" id="Modes-L46"><a tabindex="-1" aria-hidden="true" href="#Modes-L46" data-n="46"></a><b>def</b> area (m : Mode n) : ℝ := energy m + gap m</span>
+<span class="line normal" id="Modes-L47"><a tabindex="-1" aria-hidden="true" href="#Modes-L47" data-n="47"></a></span>
+<span class="line normal" id="Modes-L48"><a tabindex="-1" aria-hidden="true" href="#Modes-L48" data-n="48"></a><b>def</b> lower (n : ℝ) : ℝ := if n = 2 then 1 else 4 / (n + 4)</span>
+<span class="line normal" id="Modes-L49"><a tabindex="-1" aria-hidden="true" href="#Modes-L49" data-n="49"></a></span>
+<span class="line normal" id="Modes-L50"><a tabindex="-1" aria-hidden="true" href="#Modes-L50" data-n="50"></a><b>def</b> upper (n : ℝ) : ℝ := 2 * (n + 2) / (n + 4)</span>
+<span class="line normal" id="Modes-L51"><a tabindex="-1" aria-hidden="true" href="#Modes-L51" data-n="51"></a></span>
+<span class="line declaration" id="Modes-L52"><a tabindex="-1" aria-hidden="true" href="#Modes-L52" data-n="52"></a><b>theorem</b> energy_nonneg (hn : 2 ≤ n) (m : Mode n) : 0 ≤ energy m := <b>by</b></span>
+<span class="line normal" id="Modes-L53"><a tabindex="-1" aria-hidden="true" href="#Modes-L53" data-n="53"></a>  <b>have</b> he := m.degree</span>
+<span class="line normal" id="Modes-L54"><a tabindex="-1" aria-hidden="true" href="#Modes-L54" data-n="54"></a>  <b>have</b> hb := m.bpos</span>
+<span class="line normal" id="Modes-L55"><a tabindex="-1" aria-hidden="true" href="#Modes-L55" data-n="55"></a>  <b>have</b> hq := m.qpos</span>
+<span class="line normal" id="Modes-L56"><a tabindex="-1" aria-hidden="true" href="#Modes-L56" data-n="56"></a>  <b>have</b> hr := m.rpos</span>
+<span class="line normal" id="Modes-L57"><a tabindex="-1" aria-hidden="true" href="#Modes-L57" data-n="57"></a>  unfold energy</span>
+<span class="line normal" id="Modes-L58"><a tabindex="-1" aria-hidden="true" href="#Modes-L58" data-n="58"></a>  positivity</span>
+<span class="line normal" id="Modes-L59"><a tabindex="-1" aria-hidden="true" href="#Modes-L59" data-n="59"></a></span>
+<span class="line comment" id="Modes-L60"><a tabindex="-1" aria-hidden="true" href="#Modes-L60" data-n="60"></a>/-- The sharper scalar estimate, with the velocity extremum at fixed degree. -/</span>
+<span class="line declaration" id="Modes-L61"><a tabindex="-1" aria-hidden="true" href="#Modes-L61" data-n="61"></a><b>theorem</b> scalar_gap (hn : 2 ≤ n) (m : Mode n) (hs : m.sector = .scalar) :</span>
+<span class="line normal" id="Modes-L62"><a tabindex="-1" aria-hidden="true" href="#Modes-L62" data-n="62"></a>    0 ≤ gap m ∧ (2 * m.ell + n + 1) * gap m ≤ (n - 1) * energy m := <b>by</b></span>
+<span class="line normal" id="Modes-L63"><a tabindex="-1" aria-hidden="true" href="#Modes-L63" data-n="63"></a>  <b>have</b> h₁ : 0 ≤ n - 1 := <b>by</b> linarith</span>
+<span class="line normal" id="Modes-L64"><a tabindex="-1" aria-hidden="true" href="#Modes-L64" data-n="64"></a>  <b>have</b> h₂ : 0 ≤ n - 2 := <b>by</b> linarith</span>
+<span class="line normal" id="Modes-L65"><a tabindex="-1" aria-hidden="true" href="#Modes-L65" data-n="65"></a>  <b>have</b> hb := m.bpos</span>
+<span class="line normal" id="Modes-L66"><a tabindex="-1" aria-hidden="true" href="#Modes-L66" data-n="66"></a>  <b>have</b> hq := m.qpos</span>
+<span class="line normal" id="Modes-L67"><a tabindex="-1" aria-hidden="true" href="#Modes-L67" data-n="67"></a>  <b>have</b> he := m.degree</span>
+<span class="line normal" id="Modes-L68"><a tabindex="-1" aria-hidden="true" href="#Modes-L68" data-n="68"></a>  unfold gap energy</span>
+<span class="line normal" id="Modes-L69"><a tabindex="-1" aria-hidden="true" href="#Modes-L69" data-n="69"></a>  rw [hs]</span>
+<span class="line normal" id="Modes-L70"><a tabindex="-1" aria-hidden="true" href="#Modes-L70" data-n="70"></a>  constructor</span>
+<span class="line normal" id="Modes-L71"><a tabindex="-1" aria-hidden="true" href="#Modes-L71" data-n="71"></a>  · change 0 ≤ (n - 2) / 2 * m.B + (n - 1) * m.Q</span>
+<span class="line normal" id="Modes-L72"><a tabindex="-1" aria-hidden="true" href="#Modes-L72" data-n="72"></a>    positivity</span>
+<span class="line normal" id="Modes-L73"><a tabindex="-1" aria-hidden="true" href="#Modes-L73" data-n="73"></a>  · dsimp</span>
+<span class="line normal" id="Modes-L74"><a tabindex="-1" aria-hidden="true" href="#Modes-L74" data-n="74"></a>    nlinarith only [mul_nonneg (show 0 ≤ m.ell + 1 <b>by</b> linarith) hb, mul_nonneg h₁ m.rpos]</span>
+<span class="line normal" id="Modes-L75"><a tabindex="-1" aria-hidden="true" href="#Modes-L75" data-n="75"></a></span>
+<span class="line comment" id="Modes-L76"><a tabindex="-1" aria-hidden="true" href="#Modes-L76" data-n="76"></a>/-- At fixed degree, |D − S| ≤ n S/(2ℓ+n). -/</span>
+<span class="line declaration" id="Modes-L77"><a tabindex="-1" aria-hidden="true" href="#Modes-L77" data-n="77"></a><b>theorem</b> degree_bound (hn : 2 ≤ n) (m : Mode n) :</span>
+<span class="line normal" id="Modes-L78"><a tabindex="-1" aria-hidden="true" href="#Modes-L78" data-n="78"></a>    (2 * m.ell + n) * |gap m| ≤ n * energy m := <b>by</b></span>
+<span class="line normal" id="Modes-L79"><a tabindex="-1" aria-hidden="true" href="#Modes-L79" data-n="79"></a>  <b>have</b> hl := m.degree</span>
+<span class="line normal" id="Modes-L80"><a tabindex="-1" aria-hidden="true" href="#Modes-L80" data-n="80"></a>  <b>have</b> hb := m.bpos</span>
+<span class="line normal" id="Modes-L81"><a tabindex="-1" aria-hidden="true" href="#Modes-L81" data-n="81"></a>  <b>have</b> hq := m.qpos</span>
+<span class="line normal" id="Modes-L82"><a tabindex="-1" aria-hidden="true" href="#Modes-L82" data-n="82"></a>  <b>have</b> hn&#x27; : 0 ≤ n := <b>by</b> linarith</span>
+<span class="line normal" id="Modes-L83"><a tabindex="-1" aria-hidden="true" href="#Modes-L83" data-n="83"></a>  <b>have</b> est : |gap m| ≤ n / 2 * m.B + (n - 1) * m.Q := <b>by</b></span>
+<span class="line normal" id="Modes-L84"><a tabindex="-1" aria-hidden="true" href="#Modes-L84" data-n="84"></a>    <b>have</b> hB : 0 ≤ n / 2 * m.B := <b>by</b> positivity</span>
+<span class="line normal" id="Modes-L85"><a tabindex="-1" aria-hidden="true" href="#Modes-L85" data-n="85"></a>    <b>have</b> hQ := mul_nonneg (show 0 ≤ n - 1 <b>by</b> linarith) hq</span>
+<span class="line normal" id="Modes-L86"><a tabindex="-1" aria-hidden="true" href="#Modes-L86" data-n="86"></a>    cases hs : m.sector with</span>
+<span class="line normal" id="Modes-L87"><a tabindex="-1" aria-hidden="true" href="#Modes-L87" data-n="87"></a>    | scalar =&gt;</span>
+<span class="line normal" id="Modes-L88"><a tabindex="-1" aria-hidden="true" href="#Modes-L88" data-n="88"></a>      rw [abs_of_nonneg (scalar_gap hn m hs).1]</span>
+<span class="line normal" id="Modes-L89"><a tabindex="-1" aria-hidden="true" href="#Modes-L89" data-n="89"></a>      unfold gap</span>
+<span class="line normal" id="Modes-L90"><a tabindex="-1" aria-hidden="true" href="#Modes-L90" data-n="90"></a>      rw [hs]</span>
+<span class="line normal" id="Modes-L91"><a tabindex="-1" aria-hidden="true" href="#Modes-L91" data-n="91"></a>      dsimp</span>
+<span class="line normal" id="Modes-L92"><a tabindex="-1" aria-hidden="true" href="#Modes-L92" data-n="92"></a>      linarith</span>
+<span class="line normal" id="Modes-L93"><a tabindex="-1" aria-hidden="true" href="#Modes-L93" data-n="93"></a>    | vector =&gt;</span>
+<span class="line normal" id="Modes-L94"><a tabindex="-1" aria-hidden="true" href="#Modes-L94" data-n="94"></a>      unfold gap</span>
+<span class="line normal" id="Modes-L95"><a tabindex="-1" aria-hidden="true" href="#Modes-L95" data-n="95"></a>      rw [hs]</span>
+<span class="line normal" id="Modes-L96"><a tabindex="-1" aria-hidden="true" href="#Modes-L96" data-n="96"></a>      <b>exact</b> (abs_of_nonneg hB).le.trans (le_add_of_nonneg_right hQ)</span>
+<span class="line normal" id="Modes-L97"><a tabindex="-1" aria-hidden="true" href="#Modes-L97" data-n="97"></a>    | tensor =&gt;</span>
+<span class="line normal" id="Modes-L98"><a tabindex="-1" aria-hidden="true" href="#Modes-L98" data-n="98"></a>      unfold gap</span>
+<span class="line normal" id="Modes-L99"><a tabindex="-1" aria-hidden="true" href="#Modes-L99" data-n="99"></a>      rw [hs]</span>
+<span class="line normal" id="Modes-L100"><a tabindex="-1" aria-hidden="true" href="#Modes-L100" data-n="100"></a>      dsimp</span>
+<span class="line normal" id="Modes-L101"><a tabindex="-1" aria-hidden="true" href="#Modes-L101" data-n="101"></a>      rw [abs_neg, abs_of_nonneg hB]</span>
+<span class="line normal" id="Modes-L102"><a tabindex="-1" aria-hidden="true" href="#Modes-L102" data-n="102"></a>      <b>exact</b> le_add_of_nonneg_right hQ</span>
+<span class="line normal" id="Modes-L103"><a tabindex="-1" aria-hidden="true" href="#Modes-L103" data-n="103"></a>  refine (mul_le_mul_of_nonneg_left est (<b>by</b> linarith : 0 ≤ 2 * m.ell + n)).trans ?_</span>
+<span class="line normal" id="Modes-L104"><a tabindex="-1" aria-hidden="true" href="#Modes-L104" data-n="104"></a>  unfold energy</span>
+<span class="line normal" id="Modes-L105"><a tabindex="-1" aria-hidden="true" href="#Modes-L105" data-n="105"></a>  nlinarith only [mul_nonneg (show 0 ≤ 2 * m.ell + 2 * n <b>by</b> linarith) hq,</span>
+<span class="line normal" id="Modes-L106"><a tabindex="-1" aria-hidden="true" href="#Modes-L106" data-n="106"></a>    mul_nonneg hn&#x27; m.rpos]</span>
+<span class="line normal" id="Modes-L107"><a tabindex="-1" aria-hidden="true" href="#Modes-L107" data-n="107"></a></span>
+<span class="line comment" id="Modes-L108"><a tabindex="-1" aria-hidden="true" href="#Modes-L108" data-n="108"></a>/-- The exclusion of tensor harmonics is used precisely here. -/</span>
+<span class="line declaration" id="Modes-L109"><a tabindex="-1" aria-hidden="true" href="#Modes-L109" data-n="109"></a><b>theorem</b> four_nonneg (m : Mode 2) : 0 ≤ gap m := <b>by</b></span>
+<span class="line normal" id="Modes-L110"><a tabindex="-1" aria-hidden="true" href="#Modes-L110" data-n="110"></a>  cases hs : m.sector with</span>
+<span class="line normal" id="Modes-L111"><a tabindex="-1" aria-hidden="true" href="#Modes-L111" data-n="111"></a>  | scalar =&gt; <b>exact</b> (scalar_gap le_rfl m hs).1</span>
+<span class="line normal" id="Modes-L112"><a tabindex="-1" aria-hidden="true" href="#Modes-L112" data-n="112"></a>  | vector =&gt;</span>
+<span class="line normal" id="Modes-L113"><a tabindex="-1" aria-hidden="true" href="#Modes-L113" data-n="113"></a>    unfold gap</span>
+<span class="line normal" id="Modes-L114"><a tabindex="-1" aria-hidden="true" href="#Modes-L114" data-n="114"></a>    rw [hs]</span>
+<span class="line normal" id="Modes-L115"><a tabindex="-1" aria-hidden="true" href="#Modes-L115" data-n="115"></a>    <b>have</b> := m.bpos</span>
+<span class="line normal" id="Modes-L116"><a tabindex="-1" aria-hidden="true" href="#Modes-L116" data-n="116"></a>    dsimp</span>
+<span class="line normal" id="Modes-L117"><a tabindex="-1" aria-hidden="true" href="#Modes-L117" data-n="117"></a>    positivity</span>
+<span class="line normal" id="Modes-L118"><a tabindex="-1" aria-hidden="true" href="#Modes-L118" data-n="118"></a>  | tensor =&gt; <b>exact</b> (lt_irrefl _ (m.admissible hs)).elim</span>
+<span class="line normal" id="Modes-L119"><a tabindex="-1" aria-hidden="true" href="#Modes-L119" data-n="119"></a></span>
+<span class="line declaration" id="Modes-L120"><a tabindex="-1" aria-hidden="true" href="#Modes-L120" data-n="120"></a><b>theorem</b> interval (hn : 2 ≤ n) (m : Mode n) :</span>
+<span class="line normal" id="Modes-L121"><a tabindex="-1" aria-hidden="true" href="#Modes-L121" data-n="121"></a>    lower n * energy m ≤ area m ∧ area m ≤ upper n * energy m := <b>by</b></span>
+<span class="line normal" id="Modes-L122"><a tabindex="-1" aria-hidden="true" href="#Modes-L122" data-n="122"></a>  <b>have</b> h : (n + 4) * |gap m| ≤ n * energy m :=</span>
+<span class="line normal" id="Modes-L123"><a tabindex="-1" aria-hidden="true" href="#Modes-L123" data-n="123"></a>    (mul_le_mul_of_nonneg_right (<b>by</b> linarith [m.degree] : n + 4 ≤ 2 * m.ell + n)</span>
+<span class="line normal" id="Modes-L124"><a tabindex="-1" aria-hidden="true" href="#Modes-L124" data-n="124"></a>      (abs_nonneg _)).trans (degree_bound hn m)</span>
+<span class="line normal" id="Modes-L125"><a tabindex="-1" aria-hidden="true" href="#Modes-L125" data-n="125"></a>  <b>have</b> hp : 0 &lt; n + 4 := <b>by</b> linarith</span>
+<span class="line normal" id="Modes-L126"><a tabindex="-1" aria-hidden="true" href="#Modes-L126" data-n="126"></a>  constructor</span>
+<span class="line normal" id="Modes-L127"><a tabindex="-1" aria-hidden="true" href="#Modes-L127" data-n="127"></a>  · by_cases h4 : n = 2</span>
+<span class="line normal" id="Modes-L128"><a tabindex="-1" aria-hidden="true" href="#Modes-L128" data-n="128"></a>    · subst n</span>
+<span class="line normal" id="Modes-L129"><a tabindex="-1" aria-hidden="true" href="#Modes-L129" data-n="129"></a>      simp only [lower, ite_true, one_mul, area, le_add_iff_nonneg_right]</span>
+<span class="line normal" id="Modes-L130"><a tabindex="-1" aria-hidden="true" href="#Modes-L130" data-n="130"></a>      <b>exact</b> four_nonneg m</span>
+<span class="line normal" id="Modes-L131"><a tabindex="-1" aria-hidden="true" href="#Modes-L131" data-n="131"></a>    · rw [lower, ite_eq_right h4, div_mul_eq_mul_div, div_le_iff₀ hp, area]</span>
+<span class="line normal" id="Modes-L132"><a tabindex="-1" aria-hidden="true" href="#Modes-L132" data-n="132"></a>      linarith [(mul_le_mul_of_nonneg_left (neg_le_abs (gap m)) hp.le).trans h]</span>
+<span class="line normal" id="Modes-L133"><a tabindex="-1" aria-hidden="true" href="#Modes-L133" data-n="133"></a>  · rw [upper, div_mul_eq_mul_div, le_div_iff₀ hp, area]</span>
+<span class="line normal" id="Modes-L134"><a tabindex="-1" aria-hidden="true" href="#Modes-L134" data-n="134"></a>    linarith [(mul_le_mul_of_nonneg_left (le_abs_self (gap m)) hp.le).trans h]</span>
+<span class="line normal" id="Modes-L135"><a tabindex="-1" aria-hidden="true" href="#Modes-L135" data-n="135"></a></span>
+<span class="line comment" id="Modes-L136"><a tabindex="-1" aria-hidden="true" href="#Modes-L136" data-n="136"></a>/-- Summability of entropy suffices. The area sum converges by comparison. -/</span>
+<span class="line declaration" id="Modes-L137"><a tabindex="-1" aria-hidden="true" href="#Modes-L137" data-n="137"></a><b>theorem</b> full_comparison {ι : Type*} (hn : 2 ≤ n) (m : ι → Mode n)</span>
+<span class="line normal" id="Modes-L138"><a tabindex="-1" aria-hidden="true" href="#Modes-L138" data-n="138"></a>    (hs : Summable fun i =&gt; energy (m i)) :</span>
+<span class="line normal" id="Modes-L139"><a tabindex="-1" aria-hidden="true" href="#Modes-L139" data-n="139"></a>    Summable (fun i =&gt; area (m i)) ∧</span>
+<span class="line normal" id="Modes-L140"><a tabindex="-1" aria-hidden="true" href="#Modes-L140" data-n="140"></a>    lower n * (∑&#x27; i, energy (m i)) ≤ ∑&#x27; i, area (m i) ∧</span>
+<span class="line normal" id="Modes-L141"><a tabindex="-1" aria-hidden="true" href="#Modes-L141" data-n="141"></a>    (∑&#x27; i, area (m i)) ≤ upper n * (∑&#x27; i, energy (m i)) := <b>by</b></span>
+<span class="line normal" id="Modes-L142"><a tabindex="-1" aria-hidden="true" href="#Modes-L142" data-n="142"></a>  <b>have</b> hl : 0 ≤ lower n := <b>by</b></span>
+<span class="line normal" id="Modes-L143"><a tabindex="-1" aria-hidden="true" href="#Modes-L143" data-n="143"></a>    unfold lower</span>
+<span class="line normal" id="Modes-L144"><a tabindex="-1" aria-hidden="true" href="#Modes-L144" data-n="144"></a>    split &lt;;&gt; positivity</span>
+<span class="line normal" id="Modes-L145"><a tabindex="-1" aria-hidden="true" href="#Modes-L145" data-n="145"></a>  <b>have</b> hd : Summable fun i =&gt; area (m i) :=</span>
+<span class="line normal" id="Modes-L146"><a tabindex="-1" aria-hidden="true" href="#Modes-L146" data-n="146"></a>    .of_nonneg_of_le (fun i =&gt; (mul_nonneg hl (energy_nonneg hn (m i))).trans</span>
+<span class="line normal" id="Modes-L147"><a tabindex="-1" aria-hidden="true" href="#Modes-L147" data-n="147"></a>      (interval hn (m i)).1) (fun i =&gt; (interval hn (m i)).2) (hs.mul_left (upper n))</span>
+<span class="line normal" id="Modes-L148"><a tabindex="-1" aria-hidden="true" href="#Modes-L148" data-n="148"></a>  refine ⟨hd, ?_, ?_⟩</span>
+<span class="line normal" id="Modes-L149"><a tabindex="-1" aria-hidden="true" href="#Modes-L149" data-n="149"></a>  · rw [← hs.tsum_mul_left]</span>
+<span class="line normal" id="Modes-L150"><a tabindex="-1" aria-hidden="true" href="#Modes-L150" data-n="150"></a>    <b>exact</b> (hs.mul_left _).tsum_le_tsum (fun i =&gt; (interval hn (m i)).1) hd</span>
+<span class="line normal" id="Modes-L151"><a tabindex="-1" aria-hidden="true" href="#Modes-L151" data-n="151"></a>  · rw [← hs.tsum_mul_left]</span>
+<span class="line normal" id="Modes-L152"><a tabindex="-1" aria-hidden="true" href="#Modes-L152" data-n="152"></a>    <b>exact</b> hd.tsum_le_tsum (fun i =&gt; (interval hn (m i)).2) (hs.mul_left _)</span>
+<span class="line normal" id="Modes-L153"><a tabindex="-1" aria-hidden="true" href="#Modes-L153" data-n="153"></a></span>
+<span class="line comment" id="Modes-L154"><a tabindex="-1" aria-hidden="true" href="#Modes-L154" data-n="154"></a>/-- Both endpoints occur in the reduced cone at ℓ = 2. Analytic packet</span>
+<span class="line comment" id="Modes-L155"><a tabindex="-1" aria-hidden="true" href="#Modes-L155" data-n="155"></a>realization of these data is a separate step in Appendix C. -/</span>
+<span class="line declaration" id="Modes-L156"><a tabindex="-1" aria-hidden="true" href="#Modes-L156" data-n="156"></a><b>theorem</b> attained (hn : 2 ≤ n) :</span>
+<span class="line normal" id="Modes-L157"><a tabindex="-1" aria-hidden="true" href="#Modes-L157" data-n="157"></a>    (∃ m : Mode n, 0 &lt; energy m ∧ area m = lower n * energy m) ∧</span>
+<span class="line normal" id="Modes-L158"><a tabindex="-1" aria-hidden="true" href="#Modes-L158" data-n="158"></a>    (∃ m : Mode n, 0 &lt; energy m ∧ area m = upper n * energy m) := <b>by</b></span>
+<span class="line normal" id="Modes-L159"><a tabindex="-1" aria-hidden="true" href="#Modes-L159" data-n="159"></a>  <b>have</b> hp : 0 &lt; n + 4 := <b>by</b> linarith</span>
+<span class="line normal" id="Modes-L160"><a tabindex="-1" aria-hidden="true" href="#Modes-L160" data-n="160"></a>  constructor</span>
+<span class="line normal" id="Modes-L161"><a tabindex="-1" aria-hidden="true" href="#Modes-L161" data-n="161"></a>  · by_cases h : n = 2</span>
+<span class="line normal" id="Modes-L162"><a tabindex="-1" aria-hidden="true" href="#Modes-L162" data-n="162"></a>    · subst n</span>
+<span class="line normal" id="Modes-L163"><a tabindex="-1" aria-hidden="true" href="#Modes-L163" data-n="163"></a>      refine ⟨⟨.scalar, 2, 1, 0, 0, le_rfl, zero_le_one, le_rfl, le_rfl,</span>
+<span class="line normal" id="Modes-L164"><a tabindex="-1" aria-hidden="true" href="#Modes-L164" data-n="164"></a>        (<b>by</b> <b>intro</b> hx; cases hx), fun _ =&gt; rfl⟩, ?_⟩</span>
+<span class="line normal" id="Modes-L165"><a tabindex="-1" aria-hidden="true" href="#Modes-L165" data-n="165"></a>      norm_num [area, gap, energy, lower]</span>
+<span class="line normal" id="Modes-L166"><a tabindex="-1" aria-hidden="true" href="#Modes-L166" data-n="166"></a>    · refine ⟨⟨.tensor, 2, 1, 0, 0, le_rfl, zero_le_one, le_rfl, le_rfl,</span>
+<span class="line normal" id="Modes-L167"><a tabindex="-1" aria-hidden="true" href="#Modes-L167" data-n="167"></a>        fun _ =&gt; lt_of_le_of_ne hn (Ne.symm h), fun _ =&gt; rfl⟩, ?_⟩</span>
+<span class="line normal" id="Modes-L168"><a tabindex="-1" aria-hidden="true" href="#Modes-L168" data-n="168"></a>      simp only [area, gap, energy, lower, ite_eq_right h]</span>
+<span class="line normal" id="Modes-L169"><a tabindex="-1" aria-hidden="true" href="#Modes-L169" data-n="169"></a>      constructor</span>
+<span class="line normal" id="Modes-L170"><a tabindex="-1" aria-hidden="true" href="#Modes-L170" data-n="170"></a>      · linarith</span>
+<span class="line normal" id="Modes-L171"><a tabindex="-1" aria-hidden="true" href="#Modes-L171" data-n="171"></a>      · field_simp</span>
+<span class="line normal" id="Modes-L172"><a tabindex="-1" aria-hidden="true" href="#Modes-L172" data-n="172"></a>        ring</span>
+<span class="line normal" id="Modes-L173"><a tabindex="-1" aria-hidden="true" href="#Modes-L173" data-n="173"></a>  · refine ⟨⟨.vector, 2, 1, 0, 0, le_rfl, zero_le_one, le_rfl, le_rfl,</span>
+<span class="line normal" id="Modes-L174"><a tabindex="-1" aria-hidden="true" href="#Modes-L174" data-n="174"></a>      (<b>by</b> <b>intro</b> hx; cases hx), fun _ =&gt; rfl⟩, ?_⟩</span>
+<span class="line normal" id="Modes-L175"><a tabindex="-1" aria-hidden="true" href="#Modes-L175" data-n="175"></a>    simp only [area, gap, energy, upper]</span>
+<span class="line normal" id="Modes-L176"><a tabindex="-1" aria-hidden="true" href="#Modes-L176" data-n="176"></a>    constructor</span>
+<span class="line normal" id="Modes-L177"><a tabindex="-1" aria-hidden="true" href="#Modes-L177" data-n="177"></a>    · linarith</span>
+<span class="line normal" id="Modes-L178"><a tabindex="-1" aria-hidden="true" href="#Modes-L178" data-n="178"></a>    · field_simp</span>
+<span class="line normal" id="Modes-L179"><a tabindex="-1" aria-hidden="true" href="#Modes-L179" data-n="179"></a>      ring</span>
+<span class="line normal" id="Modes-L180"><a tabindex="-1" aria-hidden="true" href="#Modes-L180" data-n="180"></a></span>
+<span class="line normal" id="Modes-L181"><a tabindex="-1" aria-hidden="true" href="#Modes-L181" data-n="181"></a><b>end</b></span>
+<span class="line normal" id="Modes-L182"><a tabindex="-1" aria-hidden="true" href="#Modes-L182" data-n="182"></a><b>end</b> GravitonReconstruction.Modes</span>
+</code></pre><a class="return" href="#scope">Back to the index ↑</a></section><section class="source" id="Minimax"><p class="kicker">Minimax<span>5 results</span></p><h2>One observer</h2><p>An estimator can use the entire observation. The proof assumes an indistinguishable pair at the endpoints and derives the optimal worst-case relative error.</p><p class="links"><a href="letter.html#th-ambiguity">Theorem 2 ↗</a><a href="lean/GravitonReconstruction/Minimax.lean">Minimax.lean ↗</a></p><pre tabindex="0" aria-label="Minimax Lean source"><code><span class="line normal" id="Minimax-L1"><a tabindex="-1" aria-hidden="true" href="#Minimax-L1" data-n="1"></a><b>import</b> GravitonReconstruction.Modes</span>
+<span class="line normal" id="Minimax-L2"><a tabindex="-1" aria-hidden="true" href="#Minimax-L2" data-n="2"></a></span>
+<span class="line comment" id="Minimax-L3"><a tabindex="-1" aria-hidden="true" href="#Minimax-L3" data-n="3"></a>/-!</span>
+<span class="line comment" id="Minimax-L4"><a tabindex="-1" aria-hidden="true" href="#Minimax-L4" data-n="4"></a>Theorem 2 as a decision problem. The observation can be an entire function</span>
+<span class="line comment" id="Minimax-L5"><a tabindex="-1" aria-hidden="true" href="#Minimax-L5" data-n="5"></a>of centers and radii. Its evaluation on the target ball is just one number.</span>
+<span class="line comment" id="Minimax-L6"><a tabindex="-1" aria-hidden="true" href="#Minimax-L6" data-n="6"></a>-/</span>
+<span class="line normal" id="Minimax-L7"><a tabindex="-1" aria-hidden="true" href="#Minimax-L7" data-n="7"></a></span>
+<span class="line normal" id="Minimax-L8"><a tabindex="-1" aria-hidden="true" href="#Minimax-L8" data-n="8"></a><b>namespace</b> GravitonReconstruction.Minimax</span>
+<span class="line normal" id="Minimax-L9"><a tabindex="-1" aria-hidden="true" href="#Minimax-L9" data-n="9"></a>noncomputable section</span>
+<span class="line normal" id="Minimax-L10"><a tabindex="-1" aria-hidden="true" href="#Minimax-L10" data-n="10"></a></span>
+<span class="line normal" id="Minimax-L11"><a tabindex="-1" aria-hidden="true" href="#Minimax-L11" data-n="11"></a><b>def</b> risk (a b : ℝ) : ℝ := (b - a) / (b + a)</span>
+<span class="line normal" id="Minimax-L12"><a tabindex="-1" aria-hidden="true" href="#Minimax-L12" data-n="12"></a></span>
+<span class="line normal" id="Minimax-L13"><a tabindex="-1" aria-hidden="true" href="#Minimax-L13" data-n="13"></a><b>def</b> estimate (a b d : ℝ) : ℝ := 2 * d / (b + a)</span>
+<span class="line normal" id="Minimax-L14"><a tabindex="-1" aria-hidden="true" href="#Minimax-L14" data-n="14"></a></span>
+<span class="line normal" id="Minimax-L15"><a tabindex="-1" aria-hidden="true" href="#Minimax-L15" data-n="15"></a><b>variable</b> {a b d s : ℝ}</span>
+<span class="line normal" id="Minimax-L16"><a tabindex="-1" aria-hidden="true" href="#Minimax-L16" data-n="16"></a></span>
+<span class="line declaration" id="Minimax-L17"><a tabindex="-1" aria-hidden="true" href="#Minimax-L17" data-n="17"></a><b>theorem</b> upper_bound (ha : 0 &lt; a) (hab : a ≤ b) (hs : 0 &lt; s)</span>
+<span class="line normal" id="Minimax-L18"><a tabindex="-1" aria-hidden="true" href="#Minimax-L18" data-n="18"></a>    (lo : a * s ≤ d) (hi : d ≤ b * s) :</span>
+<span class="line normal" id="Minimax-L19"><a tabindex="-1" aria-hidden="true" href="#Minimax-L19" data-n="19"></a>    |estimate a b d / s - 1| ≤ risk a b := <b>by</b></span>
+<span class="line normal" id="Minimax-L20"><a tabindex="-1" aria-hidden="true" href="#Minimax-L20" data-n="20"></a>  <b>have</b> hp : 0 &lt; b + a := <b>by</b> linarith</span>
+<span class="line normal" id="Minimax-L21"><a tabindex="-1" aria-hidden="true" href="#Minimax-L21" data-n="21"></a>  unfold estimate risk</span>
+<span class="line normal" id="Minimax-L22"><a tabindex="-1" aria-hidden="true" href="#Minimax-L22" data-n="22"></a>  rw [abs_le]</span>
+<span class="line normal" id="Minimax-L23"><a tabindex="-1" aria-hidden="true" href="#Minimax-L23" data-n="23"></a>  constructor &lt;;&gt; field_simp &lt;;&gt; linarith</span>
+<span class="line normal" id="Minimax-L24"><a tabindex="-1" aria-hidden="true" href="#Minimax-L24" data-n="24"></a></span>
+<span class="line comment" id="Minimax-L25"><a tabindex="-1" aria-hidden="true" href="#Minimax-L25" data-n="25"></a>/-- The two indistinguishable endpoint states alone enforce the bound.</span>
+<span class="line comment" id="Minimax-L26"><a tabindex="-1" aria-hidden="true" href="#Minimax-L26" data-n="26"></a>The output q is the estimator&#x27;s value divided by the common deficit. -/</span>
+<span class="line declaration" id="Minimax-L27"><a tabindex="-1" aria-hidden="true" href="#Minimax-L27" data-n="27"></a><b>theorem</b> two_point (ha : 0 &lt; a) (hab : a ≤ b) (q : ℝ) :</span>
+<span class="line normal" id="Minimax-L28"><a tabindex="-1" aria-hidden="true" href="#Minimax-L28" data-n="28"></a>    risk a b ≤ max |q * a - 1| |q * b - 1| := <b>by</b></span>
+<span class="line normal" id="Minimax-L29"><a tabindex="-1" aria-hidden="true" href="#Minimax-L29" data-n="29"></a>  <b>have</b> hp : 0 &lt; b + a := <b>by</b> linarith</span>
+<span class="line normal" id="Minimax-L30"><a tabindex="-1" aria-hidden="true" href="#Minimax-L30" data-n="30"></a>  <b>let</b> r := max |q * a - 1| |q * b - 1|</span>
+<span class="line normal" id="Minimax-L31"><a tabindex="-1" aria-hidden="true" href="#Minimax-L31" data-n="31"></a>  <b>have</b> left : -(q * a - 1) ≤ r := (neg_le_abs _).trans (le_max_left _ _)</span>
+<span class="line normal" id="Minimax-L32"><a tabindex="-1" aria-hidden="true" href="#Minimax-L32" data-n="32"></a>  <b>have</b> right : q * b - 1 ≤ r := (le_abs_self _).trans (le_max_right _ _)</span>
+<span class="line normal" id="Minimax-L33"><a tabindex="-1" aria-hidden="true" href="#Minimax-L33" data-n="33"></a>  change (b - a) / (b + a) ≤ r</span>
+<span class="line normal" id="Minimax-L34"><a tabindex="-1" aria-hidden="true" href="#Minimax-L34" data-n="34"></a>  rw [div_le_iff₀ hp]</span>
+<span class="line normal" id="Minimax-L35"><a tabindex="-1" aria-hidden="true" href="#Minimax-L35" data-n="35"></a>  linarith only [mul_le_mul_of_nonneg_left left (ha.le.trans hab),</span>
+<span class="line normal" id="Minimax-L36"><a tabindex="-1" aria-hidden="true" href="#Minimax-L36" data-n="36"></a>    mul_le_mul_of_nonneg_left right ha.le]</span>
+<span class="line normal" id="Minimax-L37"><a tabindex="-1" aria-hidden="true" href="#Minimax-L37" data-n="37"></a></span>
+<span class="line comment" id="Minimax-L38"><a tabindex="-1" aria-hidden="true" href="#Minimax-L38" data-n="38"></a>/-- Optimality against *all* rules on the full observation space. The</span>
+<span class="line comment" id="Minimax-L39"><a tabindex="-1" aria-hidden="true" href="#Minimax-L39" data-n="39"></a>hypotheses isolate the two packet realizations from the minimax algebra. -/</span>
+<span class="line declaration" id="Minimax-L40"><a tabindex="-1" aria-hidden="true" href="#Minimax-L40" data-n="40"></a><b>theorem</b> minimax {State Data : Type*} (obs : State → Data) (target : Data → ℝ)</span>
+<span class="line normal" id="Minimax-L41"><a tabindex="-1" aria-hidden="true" href="#Minimax-L41" data-n="41"></a>    (entropy : State → ℝ) (ha : 0 &lt; a) (hab : a ≤ b)</span>
+<span class="line normal" id="Minimax-L42"><a tabindex="-1" aria-hidden="true" href="#Minimax-L42" data-n="42"></a>    (positive : ∀ h, 0 &lt; entropy h)</span>
+<span class="line normal" id="Minimax-L43"><a tabindex="-1" aria-hidden="true" href="#Minimax-L43" data-n="43"></a>    (interval : ∀ h, a * entropy h ≤ target (obs h) ∧ target (obs h) ≤ b * entropy h)</span>
+<span class="line normal" id="Minimax-L44"><a tabindex="-1" aria-hidden="true" href="#Minimax-L44" data-n="44"></a>    (pair : ∃ h k, obs h = obs k ∧ target (obs h) = a * entropy h ∧</span>
+<span class="line normal" id="Minimax-L45"><a tabindex="-1" aria-hidden="true" href="#Minimax-L45" data-n="45"></a>      target (obs k) = b * entropy k) :</span>
+<span class="line normal" id="Minimax-L46"><a tabindex="-1" aria-hidden="true" href="#Minimax-L46" data-n="46"></a>    (∀ h, |estimate a b (target (obs h)) / entropy h - 1| ≤ risk a b) ∧</span>
+<span class="line normal" id="Minimax-L47"><a tabindex="-1" aria-hidden="true" href="#Minimax-L47" data-n="47"></a>    ∀ rule : Data → ℝ, ∃ h, risk a b ≤ |rule (obs h) / entropy h - 1| := <b>by</b></span>
+<span class="line normal" id="Minimax-L48"><a tabindex="-1" aria-hidden="true" href="#Minimax-L48" data-n="48"></a>  refine ⟨fun h =&gt; upper_bound ha hab (positive h) (interval h).1 (interval h).2, ?_⟩</span>
+<span class="line normal" id="Minimax-L49"><a tabindex="-1" aria-hidden="true" href="#Minimax-L49" data-n="49"></a>  <b>intro</b> rule</span>
+<span class="line normal" id="Minimax-L50"><a tabindex="-1" aria-hidden="true" href="#Minimax-L50" data-n="50"></a>  <b>obtain</b> ⟨h, k, same, lo, hi⟩ := pair</span>
+<span class="line normal" id="Minimax-L51"><a tabindex="-1" aria-hidden="true" href="#Minimax-L51" data-n="51"></a>  <b>have</b> hh := positive h</span>
+<span class="line normal" id="Minimax-L52"><a tabindex="-1" aria-hidden="true" href="#Minimax-L52" data-n="52"></a>  <b>have</b> hk := positive k</span>
+<span class="line normal" id="Minimax-L53"><a tabindex="-1" aria-hidden="true" href="#Minimax-L53" data-n="53"></a>  <b>have</b> hb : 0 &lt; b := ha.trans_le hab</span>
+<span class="line normal" id="Minimax-L54"><a tabindex="-1" aria-hidden="true" href="#Minimax-L54" data-n="54"></a>  <b>have</b> low : (rule (obs h) / target (obs h)) * a = rule (obs h) / entropy h := <b>by</b></span>
+<span class="line normal" id="Minimax-L55"><a tabindex="-1" aria-hidden="true" href="#Minimax-L55" data-n="55"></a>    rw [lo]</span>
+<span class="line normal" id="Minimax-L56"><a tabindex="-1" aria-hidden="true" href="#Minimax-L56" data-n="56"></a>    field_simp</span>
+<span class="line normal" id="Minimax-L57"><a tabindex="-1" aria-hidden="true" href="#Minimax-L57" data-n="57"></a>  <b>have</b> high : (rule (obs h) / target (obs h)) * b = rule (obs k) / entropy k := <b>by</b></span>
+<span class="line normal" id="Minimax-L58"><a tabindex="-1" aria-hidden="true" href="#Minimax-L58" data-n="58"></a>    rw [same, hi]</span>
+<span class="line normal" id="Minimax-L59"><a tabindex="-1" aria-hidden="true" href="#Minimax-L59" data-n="59"></a>    field_simp</span>
+<span class="line normal" id="Minimax-L60"><a tabindex="-1" aria-hidden="true" href="#Minimax-L60" data-n="60"></a>  <b>have</b> bound := two_point ha hab (rule (obs h) / target (obs h))</span>
+<span class="line normal" id="Minimax-L61"><a tabindex="-1" aria-hidden="true" href="#Minimax-L61" data-n="61"></a>  rw [low, high, le_max_iff] at bound</span>
+<span class="line normal" id="Minimax-L62"><a tabindex="-1" aria-hidden="true" href="#Minimax-L62" data-n="62"></a>  <b>exact</b> bound.elim (fun h₀ =&gt; ⟨h, h₀⟩) (fun h₁ =&gt; ⟨k, h₁⟩)</span>
+<span class="line normal" id="Minimax-L63"><a tabindex="-1" aria-hidden="true" href="#Minimax-L63" data-n="63"></a></span>
+<span class="line normal" id="Minimax-L64"><a tabindex="-1" aria-hidden="true" href="#Minimax-L64" data-n="64"></a><b>open</b> GravitonReconstruction.Modes</span>
+<span class="line normal" id="Minimax-L65"><a tabindex="-1" aria-hidden="true" href="#Minimax-L65" data-n="65"></a></span>
+<span class="line declaration" id="Minimax-L66"><a tabindex="-1" aria-hidden="true" href="#Minimax-L66" data-n="66"></a><b>theorem</b> four (d : ℝ) :</span>
+<span class="line normal" id="Minimax-L67"><a tabindex="-1" aria-hidden="true" href="#Minimax-L67" data-n="67"></a>    risk (lower 2) (upper 2) = 1 / 7 ∧ estimate (lower 2) (upper 2) d = 6 * d / 7 := <b>by</b></span>
+<span class="line normal" id="Minimax-L68"><a tabindex="-1" aria-hidden="true" href="#Minimax-L68" data-n="68"></a>  norm_num [lower, upper, risk, estimate]</span>
+<span class="line normal" id="Minimax-L69"><a tabindex="-1" aria-hidden="true" href="#Minimax-L69" data-n="69"></a>  ring</span>
+<span class="line normal" id="Minimax-L70"><a tabindex="-1" aria-hidden="true" href="#Minimax-L70" data-n="70"></a></span>
+<span class="line comment" id="Minimax-L71"><a tabindex="-1" aria-hidden="true" href="#Minimax-L71" data-n="71"></a>/-- With n = D − 2 this is (D − 2)/(D + 2). -/</span>
+<span class="line declaration" id="Minimax-L72"><a tabindex="-1" aria-hidden="true" href="#Minimax-L72" data-n="72"></a><b>theorem</b> higher {n : ℝ} (hn : 2 &lt; n) (d : ℝ) :</span>
+<span class="line normal" id="Minimax-L73"><a tabindex="-1" aria-hidden="true" href="#Minimax-L73" data-n="73"></a>    risk (lower n) (upper n) = n / (n + 4) ∧ estimate (lower n) (upper n) d = d := <b>by</b></span>
+<span class="line normal" id="Minimax-L74"><a tabindex="-1" aria-hidden="true" href="#Minimax-L74" data-n="74"></a>  <b>have</b> hn&#x27; : 0 &lt; n + 4 := <b>by</b> linarith</span>
+<span class="line normal" id="Minimax-L75"><a tabindex="-1" aria-hidden="true" href="#Minimax-L75" data-n="75"></a>  <b>have</b> two : upper n + lower n = 2 := <b>by</b></span>
+<span class="line normal" id="Minimax-L76"><a tabindex="-1" aria-hidden="true" href="#Minimax-L76" data-n="76"></a>    rw [upper, lower, ite_eq_right (ne_of_gt hn)]</span>
+<span class="line normal" id="Minimax-L77"><a tabindex="-1" aria-hidden="true" href="#Minimax-L77" data-n="77"></a>    field_simp</span>
+<span class="line normal" id="Minimax-L78"><a tabindex="-1" aria-hidden="true" href="#Minimax-L78" data-n="78"></a>    ring</span>
+<span class="line normal" id="Minimax-L79"><a tabindex="-1" aria-hidden="true" href="#Minimax-L79" data-n="79"></a>  unfold risk estimate</span>
+<span class="line normal" id="Minimax-L80"><a tabindex="-1" aria-hidden="true" href="#Minimax-L80" data-n="80"></a>  rw [two]</span>
+<span class="line normal" id="Minimax-L81"><a tabindex="-1" aria-hidden="true" href="#Minimax-L81" data-n="81"></a>  constructor</span>
+<span class="line normal" id="Minimax-L82"><a tabindex="-1" aria-hidden="true" href="#Minimax-L82" data-n="82"></a>  · rw [upper, lower, ite_eq_right (ne_of_gt hn)]</span>
+<span class="line normal" id="Minimax-L83"><a tabindex="-1" aria-hidden="true" href="#Minimax-L83" data-n="83"></a>    field_simp</span>
+<span class="line normal" id="Minimax-L84"><a tabindex="-1" aria-hidden="true" href="#Minimax-L84" data-n="84"></a>    ring</span>
+<span class="line normal" id="Minimax-L85"><a tabindex="-1" aria-hidden="true" href="#Minimax-L85" data-n="85"></a>  · ring</span>
+<span class="line normal" id="Minimax-L86"><a tabindex="-1" aria-hidden="true" href="#Minimax-L86" data-n="86"></a></span>
+<span class="line normal" id="Minimax-L87"><a tabindex="-1" aria-hidden="true" href="#Minimax-L87" data-n="87"></a><b>end</b></span>
+<span class="line normal" id="Minimax-L88"><a tabindex="-1" aria-hidden="true" href="#Minimax-L88" data-n="88"></a><b>end</b> GravitonReconstruction.Minimax</span>
+</code></pre><a class="return" href="#scope">Back to the index ↑</a></section><section class="source" id="Boosts"><p class="kicker">Boosts<span>8 results</span></p><h2>Changing the observer</h2><p>Given the response polynomial, recover the leading weights from two averages or construct the mixture that defeats one average in higher dimensions.</p><p class="links"><a href="letter.html#th-observer">Theorem 14 ↗</a><a href="lean/GravitonReconstruction/Boosts.lean">Boosts.lean ↗</a></p><pre tabindex="0" aria-label="Boosts Lean source"><code><span class="line normal" id="Boosts-L1"><a tabindex="-1" aria-hidden="true" href="#Boosts-L1" data-n="1"></a><b>import</b> Mathlib.Basic.Real.Basic</span>
+<span class="line normal" id="Boosts-L2"><a tabindex="-1" aria-hidden="true" href="#Boosts-L2" data-n="2"></a><b>import</b> Mathlib.Tactic.FieldSimp</span>
+<span class="line normal" id="Boosts-L3"><a tabindex="-1" aria-hidden="true" href="#Boosts-L3" data-n="3"></a><b>import</b> Mathlib.Tactic.Linarith</span>
+<span class="line normal" id="Boosts-L4"><a tabindex="-1" aria-hidden="true" href="#Boosts-L4" data-n="4"></a><b>import</b> Mathlib.Tactic.LinearCombination</span>
+<span class="line normal" id="Boosts-L5"><a tabindex="-1" aria-hidden="true" href="#Boosts-L5" data-n="5"></a><b>import</b> Mathlib.Tactic.Positivity</span>
+<span class="line normal" id="Boosts-L6"><a tabindex="-1" aria-hidden="true" href="#Boosts-L6" data-n="6"></a><b>import</b> Mathlib.Tactic.Ring</span>
+<span class="line normal" id="Boosts-L7"><a tabindex="-1" aria-hidden="true" href="#Boosts-L7" data-n="7"></a></span>
+<span class="line comment" id="Boosts-L8"><a tabindex="-1" aria-hidden="true" href="#Boosts-L8" data-n="8"></a>/-!</span>
+<span class="line comment" id="Boosts-L9"><a tabindex="-1" aria-hidden="true" href="#Boosts-L9" data-n="9"></a>Theorem 14 after spherical averaging. The three coordinates are the W,</span>
+<span class="line comment" id="Boosts-L10"><a tabindex="-1" aria-hidden="true" href="#Boosts-L10" data-n="10"></a>H and E contributions to the leading rest area. The variable d in this</span>
+<span class="line comment" id="Boosts-L11"><a tabindex="-1" aria-hidden="true" href="#Boosts-L11" data-n="11"></a>file denotes the full spacetime dimension D of the paper.</span>
+<span class="line comment" id="Boosts-L12"><a tabindex="-1" aria-hidden="true" href="#Boosts-L12" data-n="12"></a>-/</span>
+<span class="line normal" id="Boosts-L13"><a tabindex="-1" aria-hidden="true" href="#Boosts-L13" data-n="13"></a></span>
+<span class="line normal" id="Boosts-L14"><a tabindex="-1" aria-hidden="true" href="#Boosts-L14" data-n="14"></a><b>namespace</b> GravitonReconstruction.Boosts</span>
+<span class="line normal" id="Boosts-L15"><a tabindex="-1" aria-hidden="true" href="#Boosts-L15" data-n="15"></a>noncomputable section</span>
+<span class="line normal" id="Boosts-L16"><a tabindex="-1" aria-hidden="true" href="#Boosts-L16" data-n="16"></a></span>
+<span class="line normal" id="Boosts-L17"><a tabindex="-1" aria-hidden="true" href="#Boosts-L17" data-n="17"></a><b>structure</b> Weights <b>where</b></span>
+<span class="line normal" id="Boosts-L18"><a tabindex="-1" aria-hidden="true" href="#Boosts-L18" data-n="18"></a>  w : ℝ</span>
+<span class="line normal" id="Boosts-L19"><a tabindex="-1" aria-hidden="true" href="#Boosts-L19" data-n="19"></a>  h : ℝ</span>
+<span class="line normal" id="Boosts-L20"><a tabindex="-1" aria-hidden="true" href="#Boosts-L20" data-n="20"></a>  e : ℝ</span>
+<span class="line normal" id="Boosts-L21"><a tabindex="-1" aria-hidden="true" href="#Boosts-L21" data-n="21"></a></span>
+<span class="line normal" id="Boosts-L22"><a tabindex="-1" aria-hidden="true" href="#Boosts-L22" data-n="22"></a><b>def</b> rest (p : Weights) := p.w + p.h + p.e</span>
+<span class="line normal" id="Boosts-L23"><a tabindex="-1" aria-hidden="true" href="#Boosts-L23" data-n="23"></a></span>
+<span class="line normal" id="Boosts-L24"><a tabindex="-1" aria-hidden="true" href="#Boosts-L24" data-n="24"></a><b>def</b> gH (d : ℝ) := 4 * d + 2 + 12 / d</span>
+<span class="line normal" id="Boosts-L25"><a tabindex="-1" aria-hidden="true" href="#Boosts-L25" data-n="25"></a><b>def</b> gE (d : ℝ) := 4 * (d - 1) * (d + 3) / 3</span>
+<span class="line normal" id="Boosts-L26"><a tabindex="-1" aria-hidden="true" href="#Boosts-L26" data-n="26"></a><b>def</b> kH (d : ℝ) := 6 * d</span>
+<span class="line normal" id="Boosts-L27"><a tabindex="-1" aria-hidden="true" href="#Boosts-L27" data-n="27"></a><b>def</b> kE (d : ℝ) := 2 * d^2 * (d - 1) / 3</span>
+<span class="line normal" id="Boosts-L28"><a tabindex="-1" aria-hidden="true" href="#Boosts-L28" data-n="28"></a></span>
+<span class="line normal" id="Boosts-L29"><a tabindex="-1" aria-hidden="true" href="#Boosts-L29" data-n="29"></a><b>def</b> first (d : ℝ) (p : Weights) := 16 * p.w + gH d * p.h + gE d * p.e</span>
+<span class="line normal" id="Boosts-L30"><a tabindex="-1" aria-hidden="true" href="#Boosts-L30" data-n="30"></a><b>def</b> second (d : ℝ) (p : Weights) := 12 * p.w + kH d * p.h + kE d * p.e</span>
+<span class="line normal" id="Boosts-L31"><a tabindex="-1" aria-hidden="true" href="#Boosts-L31" data-n="31"></a></span>
+<span class="line normal" id="Boosts-L32"><a tabindex="-1" aria-hidden="true" href="#Boosts-L32" data-n="32"></a><b>def</b> a (d : ℝ) := 1 / (2 * (d - 1))</span>
+<span class="line normal" id="Boosts-L33"><a tabindex="-1" aria-hidden="true" href="#Boosts-L33" data-n="33"></a><b>def</b> b (d : ℝ) := (4 * (3 * d + 2) / d) / (8 * (d - 1) * (d + 1))</span>
+<span class="line normal" id="Boosts-L34"><a tabindex="-1" aria-hidden="true" href="#Boosts-L34" data-n="34"></a></span>
+<span class="line normal" id="Boosts-L35"><a tabindex="-1" aria-hidden="true" href="#Boosts-L35" data-n="35"></a><b>def</b> average (d x : ℝ) (p : Weights) :=</span>
+<span class="line normal" id="Boosts-L36"><a tabindex="-1" aria-hidden="true" href="#Boosts-L36" data-n="36"></a>  rest p + x * (a d * first d p) + x^2 * (b d * second d p)</span>
+<span class="line normal" id="Boosts-L37"><a tabindex="-1" aria-hidden="true" href="#Boosts-L37" data-n="37"></a></span>
+<span class="line normal" id="Boosts-L38"><a tabindex="-1" aria-hidden="true" href="#Boosts-L38" data-n="38"></a><b>def</b> entropy (d : ℝ) (p : Weights) :=</span>
+<span class="line normal" id="Boosts-L39"><a tabindex="-1" aria-hidden="true" href="#Boosts-L39" data-n="39"></a>  (d + 2) / 4 * p.w + (d + 2) / (2 * d) * p.h + (d + 2) / (2 * (d - 1)) * p.e</span>
+<span class="line normal" id="Boosts-L40"><a tabindex="-1" aria-hidden="true" href="#Boosts-L40" data-n="40"></a></span>
+<span class="line declaration" id="Boosts-L41"><a tabindex="-1" aria-hidden="true" href="#Boosts-L41" data-n="41"></a><b>theorem</b> one_boost_four {x : ℝ} (hx : 0 &lt; x) (p : Weights) (hw : p.w = 0) :</span>
+<span class="line normal" id="Boosts-L42"><a tabindex="-1" aria-hidden="true" href="#Boosts-L42" data-n="42"></a>    15 * (average 4 x p - rest p) / (14 * x * (5 + 4 * x)) = entropy 4 p := <b>by</b></span>
+<span class="line normal" id="Boosts-L43"><a tabindex="-1" aria-hidden="true" href="#Boosts-L43" data-n="43"></a>  unfold average rest first second a b entropy gH gE kH kE</span>
+<span class="line normal" id="Boosts-L44"><a tabindex="-1" aria-hidden="true" href="#Boosts-L44" data-n="44"></a>  rw [hw]</span>
+<span class="line normal" id="Boosts-L45"><a tabindex="-1" aria-hidden="true" href="#Boosts-L45" data-n="45"></a>  field_simp</span>
+<span class="line normal" id="Boosts-L46"><a tabindex="-1" aria-hidden="true" href="#Boosts-L46" data-n="46"></a>  ring</span>
+<span class="line normal" id="Boosts-L47"><a tabindex="-1" aria-hidden="true" href="#Boosts-L47" data-n="47"></a></span>
+<span class="line comment" id="Boosts-L48"><a tabindex="-1" aria-hidden="true" href="#Boosts-L48" data-n="48"></a>/-- Two distinct nonzero speeds give both coefficients after rest subtraction. -/</span>
+<span class="line declaration" id="Boosts-L49"><a tabindex="-1" aria-hidden="true" href="#Boosts-L49" data-n="49"></a><b>theorem</b> interpolate {x y l q : ℝ} (hx : 0 &lt; x) (hy : 0 &lt; y) (hne : x ≠ y)</span>
+<span class="line normal" id="Boosts-L50"><a tabindex="-1" aria-hidden="true" href="#Boosts-L50" data-n="50"></a>    (h₁ : x * l + x^2 * q = 0) (h₂ : y * l + y^2 * q = 0) : l = 0 ∧ q = 0 := <b>by</b></span>
+<span class="line normal" id="Boosts-L51"><a tabindex="-1" aria-hidden="true" href="#Boosts-L51" data-n="51"></a>  <b>have</b> hq : q = 0 := <b>by</b></span>
+<span class="line normal" id="Boosts-L52"><a tabindex="-1" aria-hidden="true" href="#Boosts-L52" data-n="52"></a>    <b>apply</b> mul_left_cancel₀ (mul_ne_zero (mul_ne_zero hx.ne&#x27; hy.ne&#x27;) (sub_ne_zero.mpr hne))</span>
+<span class="line normal" id="Boosts-L53"><a tabindex="-1" aria-hidden="true" href="#Boosts-L53" data-n="53"></a>    linear_combination y * h₁ - x * h₂</span>
+<span class="line normal" id="Boosts-L54"><a tabindex="-1" aria-hidden="true" href="#Boosts-L54" data-n="54"></a>  rw [hq, mul_zero, add_zero] at h₁</span>
+<span class="line normal" id="Boosts-L55"><a tabindex="-1" aria-hidden="true" href="#Boosts-L55" data-n="55"></a>  <b>exact</b> ⟨(mul_eq_zero.mp h₁).resolve_left hx.ne&#x27;, hq⟩</span>
+<span class="line normal" id="Boosts-L56"><a tabindex="-1" aria-hidden="true" href="#Boosts-L56" data-n="56"></a></span>
+<span class="line normal" id="Boosts-L57"><a tabindex="-1" aria-hidden="true" href="#Boosts-L57" data-n="57"></a><b>def</b> det (d : ℝ) :=</span>
+<span class="line normal" id="Boosts-L58"><a tabindex="-1" aria-hidden="true" href="#Boosts-L58" data-n="58"></a>  (gH d - 16) * (kE d - 12) - (gE d - 16) * (kH d - 12)</span>
+<span class="line normal" id="Boosts-L59"><a tabindex="-1" aria-hidden="true" href="#Boosts-L59" data-n="59"></a></span>
+<span class="line declaration" id="Boosts-L60"><a tabindex="-1" aria-hidden="true" href="#Boosts-L60" data-n="60"></a><b>theorem</b> determinant {d : ℝ} (hd : 0 &lt; d) :</span>
+<span class="line normal" id="Boosts-L61"><a tabindex="-1" aria-hidden="true" href="#Boosts-L61" data-n="61"></a>    det d = 4 * (d - 2) * (d - 3) * (2 * d + 3) * (d^2 - 4 * d - 6) / (3 * d) := <b>by</b></span>
+<span class="line normal" id="Boosts-L62"><a tabindex="-1" aria-hidden="true" href="#Boosts-L62" data-n="62"></a>  unfold det gH gE kH kE</span>
+<span class="line normal" id="Boosts-L63"><a tabindex="-1" aria-hidden="true" href="#Boosts-L63" data-n="63"></a>  field_simp</span>
+<span class="line normal" id="Boosts-L64"><a tabindex="-1" aria-hidden="true" href="#Boosts-L64" data-n="64"></a>  ring</span>
+<span class="line normal" id="Boosts-L65"><a tabindex="-1" aria-hidden="true" href="#Boosts-L65" data-n="65"></a></span>
+<span class="line comment" id="Boosts-L66"><a tabindex="-1" aria-hidden="true" href="#Boosts-L66" data-n="66"></a>/-- D = 5 is on the other side of a real zero from every integer D ≥ 6. -/</span>
+<span class="line declaration" id="Boosts-L67"><a tabindex="-1" aria-hidden="true" href="#Boosts-L67" data-n="67"></a><b>theorem</b> determinant_ne {d : ℕ} (hd : 5 ≤ d) : det d ≠ 0 := <b>by</b></span>
+<span class="line normal" id="Boosts-L68"><a tabindex="-1" aria-hidden="true" href="#Boosts-L68" data-n="68"></a>  <b>have</b> h5 : (5 : ℝ) ≤ d := <b>by</b> exact_mod_cast hd</span>
+<span class="line normal" id="Boosts-L69"><a tabindex="-1" aria-hidden="true" href="#Boosts-L69" data-n="69"></a>  rw [determinant (<b>by</b> linarith)]</span>
+<span class="line normal" id="Boosts-L70"><a tabindex="-1" aria-hidden="true" href="#Boosts-L70" data-n="70"></a>  by_cases h : d = 5</span>
+<span class="line normal" id="Boosts-L71"><a tabindex="-1" aria-hidden="true" href="#Boosts-L71" data-n="71"></a>  · subst d</span>
+<span class="line normal" id="Boosts-L72"><a tabindex="-1" aria-hidden="true" href="#Boosts-L72" data-n="72"></a>    norm_num</span>
+<span class="line normal" id="Boosts-L73"><a tabindex="-1" aria-hidden="true" href="#Boosts-L73" data-n="73"></a>  <b>have</b> h6 : (6 : ℝ) ≤ d := <b>by</b></span>
+<span class="line normal" id="Boosts-L74"><a tabindex="-1" aria-hidden="true" href="#Boosts-L74" data-n="74"></a>    exact_mod_cast (show 6 ≤ d <b>by</b> omega)</span>
+<span class="line normal" id="Boosts-L75"><a tabindex="-1" aria-hidden="true" href="#Boosts-L75" data-n="75"></a>  <b>have</b> hc : 0 &lt; (d : ℝ)^2 - 4 * d - 6 := <b>by</b> nlinarith</span>
+<span class="line normal" id="Boosts-L76"><a tabindex="-1" aria-hidden="true" href="#Boosts-L76" data-n="76"></a>  <b>have</b> h₂ : (0 : ℝ) &lt; d - 2 := <b>by</b> linarith</span>
+<span class="line normal" id="Boosts-L77"><a tabindex="-1" aria-hidden="true" href="#Boosts-L77" data-n="77"></a>  <b>have</b> h₃ : (0 : ℝ) &lt; d - 3 := <b>by</b> linarith</span>
+<span class="line normal" id="Boosts-L78"><a tabindex="-1" aria-hidden="true" href="#Boosts-L78" data-n="78"></a>  positivity</span>
+<span class="line normal" id="Boosts-L79"><a tabindex="-1" aria-hidden="true" href="#Boosts-L79" data-n="79"></a></span>
+<span class="line declaration" id="Boosts-L80"><a tabindex="-1" aria-hidden="true" href="#Boosts-L80" data-n="80"></a><b>theorem</b> moments_injective {d : ℝ} (hd : det d ≠ 0) {p q : Weights}</span>
+<span class="line normal" id="Boosts-L81"><a tabindex="-1" aria-hidden="true" href="#Boosts-L81" data-n="81"></a>    (hr : rest p = rest q) (hg : first d p = first d q)</span>
+<span class="line normal" id="Boosts-L82"><a tabindex="-1" aria-hidden="true" href="#Boosts-L82" data-n="82"></a>    (hk : second d p = second d q) : p = q := <b>by</b></span>
+<span class="line normal" id="Boosts-L83"><a tabindex="-1" aria-hidden="true" href="#Boosts-L83" data-n="83"></a>  unfold rest at hr</span>
+<span class="line normal" id="Boosts-L84"><a tabindex="-1" aria-hidden="true" href="#Boosts-L84" data-n="84"></a>  unfold first at hg</span>
+<span class="line normal" id="Boosts-L85"><a tabindex="-1" aria-hidden="true" href="#Boosts-L85" data-n="85"></a>  unfold second at hk</span>
+<span class="line normal" id="Boosts-L86"><a tabindex="-1" aria-hidden="true" href="#Boosts-L86" data-n="86"></a>  unfold det at hd</span>
+<span class="line normal" id="Boosts-L87"><a tabindex="-1" aria-hidden="true" href="#Boosts-L87" data-n="87"></a>  <b>have</b> h : p.h = q.h := <b>by</b></span>
+<span class="line normal" id="Boosts-L88"><a tabindex="-1" aria-hidden="true" href="#Boosts-L88" data-n="88"></a>    <b>apply</b> mul_left_cancel₀ hd</span>
+<span class="line normal" id="Boosts-L89"><a tabindex="-1" aria-hidden="true" href="#Boosts-L89" data-n="89"></a>    linear_combination (kE d - 12) * (hg - 16 * hr) - (gE d - 16) * (hk - 12 * hr)</span>
+<span class="line normal" id="Boosts-L90"><a tabindex="-1" aria-hidden="true" href="#Boosts-L90" data-n="90"></a>  <b>have</b> e : p.e = q.e := <b>by</b></span>
+<span class="line normal" id="Boosts-L91"><a tabindex="-1" aria-hidden="true" href="#Boosts-L91" data-n="91"></a>    <b>apply</b> mul_left_cancel₀ hd</span>
+<span class="line normal" id="Boosts-L92"><a tabindex="-1" aria-hidden="true" href="#Boosts-L92" data-n="92"></a>    linear_combination (gH d - 16) * (hk - 12 * hr) - (kH d - 12) * (hg - 16 * hr)</span>
+<span class="line normal" id="Boosts-L93"><a tabindex="-1" aria-hidden="true" href="#Boosts-L93" data-n="93"></a>  <b>have</b> w : p.w = q.w := <b>by</b> linarith</span>
+<span class="line normal" id="Boosts-L94"><a tabindex="-1" aria-hidden="true" href="#Boosts-L94" data-n="94"></a>  calc</span>
+<span class="line normal" id="Boosts-L95"><a tabindex="-1" aria-hidden="true" href="#Boosts-L95" data-n="95"></a>    p = ⟨p.w, p.h, p.e⟩ := rfl</span>
+<span class="line normal" id="Boosts-L96"><a tabindex="-1" aria-hidden="true" href="#Boosts-L96" data-n="96"></a>    _ = q := <b>by</b> rw [w, h, e]</span>
+<span class="line normal" id="Boosts-L97"><a tabindex="-1" aria-hidden="true" href="#Boosts-L97" data-n="97"></a></span>
+<span class="line comment" id="Boosts-L98"><a tabindex="-1" aria-hidden="true" href="#Boosts-L98" data-n="98"></a>/-- Equality of the three observable numbers forces equality of the weights. -/</span>
+<span class="line declaration" id="Boosts-L99"><a tabindex="-1" aria-hidden="true" href="#Boosts-L99" data-n="99"></a><b>theorem</b> two_boosts {d : ℕ} (hd : 5 ≤ d) {x y : ℝ}</span>
+<span class="line normal" id="Boosts-L100"><a tabindex="-1" aria-hidden="true" href="#Boosts-L100" data-n="100"></a>    (hx : 0 &lt; x) (hy : 0 &lt; y) (hne : x ≠ y) {p q : Weights}</span>
+<span class="line normal" id="Boosts-L101"><a tabindex="-1" aria-hidden="true" href="#Boosts-L101" data-n="101"></a>    (hr : rest p = rest q) (h₁ : average d x p = average d x q)</span>
+<span class="line normal" id="Boosts-L102"><a tabindex="-1" aria-hidden="true" href="#Boosts-L102" data-n="102"></a>    (h₂ : average d y p = average d y q) : p = q := <b>by</b></span>
+<span class="line normal" id="Boosts-L103"><a tabindex="-1" aria-hidden="true" href="#Boosts-L103" data-n="103"></a>  <b>have</b> h5 : (5 : ℝ) ≤ d := <b>by</b> exact_mod_cast hd</span>
+<span class="line normal" id="Boosts-L104"><a tabindex="-1" aria-hidden="true" href="#Boosts-L104" data-n="104"></a>  <b>have</b> hm : (0 : ℝ) &lt; d - 1 := <b>by</b> linarith</span>
+<span class="line normal" id="Boosts-L105"><a tabindex="-1" aria-hidden="true" href="#Boosts-L105" data-n="105"></a>  <b>have</b> ha : 0 &lt; a d := <b>by</b> unfold a; positivity</span>
+<span class="line normal" id="Boosts-L106"><a tabindex="-1" aria-hidden="true" href="#Boosts-L106" data-n="106"></a>  <b>have</b> hb : 0 &lt; b d := <b>by</b> unfold b; positivity</span>
+<span class="line normal" id="Boosts-L107"><a tabindex="-1" aria-hidden="true" href="#Boosts-L107" data-n="107"></a>  unfold average at h₁ h₂</span>
+<span class="line normal" id="Boosts-L108"><a tabindex="-1" aria-hidden="true" href="#Boosts-L108" data-n="108"></a>  <b>obtain</b> ⟨hg, hk⟩ := interpolate (l := a d * first d p - a d * first d q)</span>
+<span class="line normal" id="Boosts-L109"><a tabindex="-1" aria-hidden="true" href="#Boosts-L109" data-n="109"></a>    (q := b d * second d p - b d * second d q) hx hy hne</span>
+<span class="line normal" id="Boosts-L110"><a tabindex="-1" aria-hidden="true" href="#Boosts-L110" data-n="110"></a>    (<b>by</b> linear_combination h₁ - hr) (<b>by</b> linear_combination h₂ - hr)</span>
+<span class="line normal" id="Boosts-L111"><a tabindex="-1" aria-hidden="true" href="#Boosts-L111" data-n="111"></a>  <b>exact</b> moments_injective (determinant_ne hd) hr</span>
+<span class="line normal" id="Boosts-L112"><a tabindex="-1" aria-hidden="true" href="#Boosts-L112" data-n="112"></a>    (mul_left_cancel₀ ha.ne&#x27; (sub_eq_zero.mp hg)) (mul_left_cancel₀ hb.ne&#x27; (sub_eq_zero.mp hk))</span>
+<span class="line normal" id="Boosts-L113"><a tabindex="-1" aria-hidden="true" href="#Boosts-L113" data-n="113"></a></span>
+<span class="line normal" id="Boosts-L114"><a tabindex="-1" aria-hidden="true" href="#Boosts-L114" data-n="114"></a><b>def</b> tensor : Weights := ⟨1, 0, 0⟩</span>
+<span class="line normal" id="Boosts-L115"><a tabindex="-1" aria-hidden="true" href="#Boosts-L115" data-n="115"></a><b>def</b> mixed : Weights := ⟨0, 1, 0⟩</span>
+<span class="line normal" id="Boosts-L116"><a tabindex="-1" aria-hidden="true" href="#Boosts-L116" data-n="116"></a><b>def</b> electric : Weights := ⟨0, 0, 1⟩</span>
+<span class="line normal" id="Boosts-L117"><a tabindex="-1" aria-hidden="true" href="#Boosts-L117" data-n="117"></a></span>
+<span class="line declaration" id="Boosts-L118"><a tabindex="-1" aria-hidden="true" href="#Boosts-L118" data-n="118"></a><b>theorem</b> response_order {d x : ℝ} (hd : 5 ≤ d) (hx : 0 &lt; x) :</span>
+<span class="line normal" id="Boosts-L119"><a tabindex="-1" aria-hidden="true" href="#Boosts-L119" data-n="119"></a>    average d x tensor &lt; average d x mixed ∧ average d x mixed &lt; average d x electric := <b>by</b></span>
+<span class="line normal" id="Boosts-L120"><a tabindex="-1" aria-hidden="true" href="#Boosts-L120" data-n="120"></a>  <b>have</b> hp : 0 &lt; d := <b>by</b> linarith</span>
+<span class="line normal" id="Boosts-L121"><a tabindex="-1" aria-hidden="true" href="#Boosts-L121" data-n="121"></a>  <b>have</b> hm : 0 &lt; d - 1 := <b>by</b> linarith</span>
+<span class="line normal" id="Boosts-L122"><a tabindex="-1" aria-hidden="true" href="#Boosts-L122" data-n="122"></a>  <b>have</b> ha : 0 &lt; a d := <b>by</b> unfold a; positivity</span>
+<span class="line normal" id="Boosts-L123"><a tabindex="-1" aria-hidden="true" href="#Boosts-L123" data-n="123"></a>  <b>have</b> hb : 0 &lt; b d := <b>by</b> unfold b; positivity</span>
+<span class="line normal" id="Boosts-L124"><a tabindex="-1" aria-hidden="true" href="#Boosts-L124" data-n="124"></a>  <b>have</b> hp&#x27; : 0 &lt; 12 / d := <b>by</b> positivity</span>
+<span class="line normal" id="Boosts-L125"><a tabindex="-1" aria-hidden="true" href="#Boosts-L125" data-n="125"></a>  <b>have</b> ht : 12 / d &lt; 3 := (div_lt_iff₀ hp).mpr (<b>by</b> linarith)</span>
+<span class="line normal" id="Boosts-L126"><a tabindex="-1" aria-hidden="true" href="#Boosts-L126" data-n="126"></a>  <b>have</b> hg : 16 &lt; gH d := <b>by</b> unfold gH; linarith</span>
+<span class="line normal" id="Boosts-L127"><a tabindex="-1" aria-hidden="true" href="#Boosts-L127" data-n="127"></a>  <b>have</b> hg&#x27; : gH d &lt; gE d := <b>by</b> unfold gH gE; nlinarith</span>
+<span class="line normal" id="Boosts-L128"><a tabindex="-1" aria-hidden="true" href="#Boosts-L128" data-n="128"></a>  <b>have</b> hk : 12 &lt; kH d := <b>by</b> unfold kH; linarith</span>
+<span class="line normal" id="Boosts-L129"><a tabindex="-1" aria-hidden="true" href="#Boosts-L129" data-n="129"></a>  <b>have</b> hk&#x27; : kH d &lt; kE d := <b>by</b></span>
+<span class="line normal" id="Boosts-L130"><a tabindex="-1" aria-hidden="true" href="#Boosts-L130" data-n="130"></a>    <b>have</b> hu : 9 &lt; d * (d - 1) := <b>by</b> nlinarith</span>
+<span class="line normal" id="Boosts-L131"><a tabindex="-1" aria-hidden="true" href="#Boosts-L131" data-n="131"></a>    unfold kH kE</span>
+<span class="line normal" id="Boosts-L132"><a tabindex="-1" aria-hidden="true" href="#Boosts-L132" data-n="132"></a>    linarith only [mul_lt_mul_of_pos_left hu hp]</span>
+<span class="line normal" id="Boosts-L133"><a tabindex="-1" aria-hidden="true" href="#Boosts-L133" data-n="133"></a>  simp only [average, rest, first, second, tensor, mixed, electric, mul_zero,</span>
+<span class="line normal" id="Boosts-L134"><a tabindex="-1" aria-hidden="true" href="#Boosts-L134" data-n="134"></a>    mul_one, add_zero, zero_add]</span>
+<span class="line normal" id="Boosts-L135"><a tabindex="-1" aria-hidden="true" href="#Boosts-L135" data-n="135"></a>  <b>exact</b> ⟨add_lt_add (add_lt_add_right (mul_lt_mul_of_pos_left (mul_lt_mul_of_pos_left hg ha) hx) _)</span>
+<span class="line normal" id="Boosts-L136"><a tabindex="-1" aria-hidden="true" href="#Boosts-L136" data-n="136"></a>    (mul_lt_mul_of_pos_left (mul_lt_mul_of_pos_left hk hb) (pow_pos hx 2)),</span>
+<span class="line normal" id="Boosts-L137"><a tabindex="-1" aria-hidden="true" href="#Boosts-L137" data-n="137"></a>    add_lt_add (add_lt_add_right (mul_lt_mul_of_pos_left (mul_lt_mul_of_pos_left hg&#x27; ha) hx) _)</span>
+<span class="line normal" id="Boosts-L138"><a tabindex="-1" aria-hidden="true" href="#Boosts-L138" data-n="138"></a>    (mul_lt_mul_of_pos_left (mul_lt_mul_of_pos_left hk&#x27; hb) (pow_pos hx 2))⟩</span>
+<span class="line normal" id="Boosts-L139"><a tabindex="-1" aria-hidden="true" href="#Boosts-L139" data-n="139"></a></span>
+<span class="line comment" id="Boosts-L140"><a tabindex="-1" aria-hidden="true" href="#Boosts-L140" data-n="140"></a>/-- At each positive speed a strictly positive W/E mixture imitates pure H</span>
+<span class="line comment" id="Boosts-L141"><a tabindex="-1" aria-hidden="true" href="#Boosts-L141" data-n="141"></a>at rest and under that boost, yet has strictly larger entropy. -/</span>
+<span class="line declaration" id="Boosts-L142"><a tabindex="-1" aria-hidden="true" href="#Boosts-L142" data-n="142"></a><b>theorem</b> one_boost_ambiguous {d x : ℝ} (hd : 5 ≤ d) (hx : 0 &lt; x) :</span>
+<span class="line normal" id="Boosts-L143"><a tabindex="-1" aria-hidden="true" href="#Boosts-L143" data-n="143"></a>    ∃ t : ℝ, 0 &lt; t ∧ t &lt; 1 ∧</span>
+<span class="line normal" id="Boosts-L144"><a tabindex="-1" aria-hidden="true" href="#Boosts-L144" data-n="144"></a>      rest ⟨1 - t, 0, t⟩ = rest mixed ∧</span>
+<span class="line normal" id="Boosts-L145"><a tabindex="-1" aria-hidden="true" href="#Boosts-L145" data-n="145"></a>      average d x ⟨1 - t, 0, t⟩ = average d x mixed ∧</span>
+<span class="line normal" id="Boosts-L146"><a tabindex="-1" aria-hidden="true" href="#Boosts-L146" data-n="146"></a>      entropy d mixed &lt; entropy d ⟨1 - t, 0, t⟩ := <b>by</b></span>
+<span class="line normal" id="Boosts-L147"><a tabindex="-1" aria-hidden="true" href="#Boosts-L147" data-n="147"></a>  <b>obtain</b> ⟨lo, hi⟩ := response_order hd hx</span>
+<span class="line normal" id="Boosts-L148"><a tabindex="-1" aria-hidden="true" href="#Boosts-L148" data-n="148"></a>  <b>have</b> hp : 0 &lt; d := <b>by</b> linarith</span>
+<span class="line normal" id="Boosts-L149"><a tabindex="-1" aria-hidden="true" href="#Boosts-L149" data-n="149"></a>  <b>have</b> hm : 0 &lt; d - 1 := <b>by</b> linarith</span>
+<span class="line normal" id="Boosts-L150"><a tabindex="-1" aria-hidden="true" href="#Boosts-L150" data-n="150"></a>  <b>have</b> denom := sub_pos.mpr (lo.trans hi)</span>
+<span class="line normal" id="Boosts-L151"><a tabindex="-1" aria-hidden="true" href="#Boosts-L151" data-n="151"></a>  <b>let</b> t := (average d x mixed - average d x tensor) /</span>
+<span class="line normal" id="Boosts-L152"><a tabindex="-1" aria-hidden="true" href="#Boosts-L152" data-n="152"></a>    (average d x electric - average d x tensor)</span>
+<span class="line normal" id="Boosts-L153"><a tabindex="-1" aria-hidden="true" href="#Boosts-L153" data-n="153"></a>  <b>have</b> ht : 0 &lt; t := div_pos (sub_pos.mpr lo) denom</span>
+<span class="line normal" id="Boosts-L154"><a tabindex="-1" aria-hidden="true" href="#Boosts-L154" data-n="154"></a>  <b>have</b> ht&#x27; : t &lt; 1 := (div_lt_one denom).mpr (<b>by</b> linarith)</span>
+<span class="line normal" id="Boosts-L155"><a tabindex="-1" aria-hidden="true" href="#Boosts-L155" data-n="155"></a>  refine ⟨t, ht, ht&#x27;, ?_, ?_, ?_⟩</span>
+<span class="line normal" id="Boosts-L156"><a tabindex="-1" aria-hidden="true" href="#Boosts-L156" data-n="156"></a>  · simp [rest, mixed]</span>
+<span class="line normal" id="Boosts-L157"><a tabindex="-1" aria-hidden="true" href="#Boosts-L157" data-n="157"></a>  · calc</span>
+<span class="line normal" id="Boosts-L158"><a tabindex="-1" aria-hidden="true" href="#Boosts-L158" data-n="158"></a>      _ = average d x tensor + t * (average d x electric - average d x tensor) := <b>by</b></span>
+<span class="line normal" id="Boosts-L159"><a tabindex="-1" aria-hidden="true" href="#Boosts-L159" data-n="159"></a>        unfold average rest first second tensor electric</span>
+<span class="line normal" id="Boosts-L160"><a tabindex="-1" aria-hidden="true" href="#Boosts-L160" data-n="160"></a>        dsimp</span>
+<span class="line normal" id="Boosts-L161"><a tabindex="-1" aria-hidden="true" href="#Boosts-L161" data-n="161"></a>        ring</span>
+<span class="line normal" id="Boosts-L162"><a tabindex="-1" aria-hidden="true" href="#Boosts-L162" data-n="162"></a>      _ = _ := <b>by</b></span>
+<span class="line normal" id="Boosts-L163"><a tabindex="-1" aria-hidden="true" href="#Boosts-L163" data-n="163"></a>        unfold t</span>
+<span class="line normal" id="Boosts-L164"><a tabindex="-1" aria-hidden="true" href="#Boosts-L164" data-n="164"></a>        rw [div_mul_cancel₀ _ denom.ne&#x27;]</span>
+<span class="line normal" id="Boosts-L165"><a tabindex="-1" aria-hidden="true" href="#Boosts-L165" data-n="165"></a>        ring</span>
+<span class="line normal" id="Boosts-L166"><a tabindex="-1" aria-hidden="true" href="#Boosts-L166" data-n="166"></a>  · <b>have</b> hw : (d + 2) / (2 * d) &lt; (d + 2) / 4 := <b>by</b> field_simp; nlinarith</span>
+<span class="line normal" id="Boosts-L167"><a tabindex="-1" aria-hidden="true" href="#Boosts-L167" data-n="167"></a>    <b>have</b> he : (d + 2) / (2 * d) &lt; (d + 2) / (2 * (d - 1)) := <b>by</b> field_simp; linarith</span>
+<span class="line normal" id="Boosts-L168"><a tabindex="-1" aria-hidden="true" href="#Boosts-L168" data-n="168"></a>    simp only [entropy, mixed, mul_zero, mul_one, zero_add, add_zero]</span>
+<span class="line normal" id="Boosts-L169"><a tabindex="-1" aria-hidden="true" href="#Boosts-L169" data-n="169"></a>    linarith only [mul_lt_mul_of_pos_right hw (sub_pos.mpr ht&#x27;),</span>
+<span class="line normal" id="Boosts-L170"><a tabindex="-1" aria-hidden="true" href="#Boosts-L170" data-n="170"></a>      mul_lt_mul_of_pos_right he ht]</span>
+<span class="line normal" id="Boosts-L171"><a tabindex="-1" aria-hidden="true" href="#Boosts-L171" data-n="171"></a></span>
+<span class="line normal" id="Boosts-L172"><a tabindex="-1" aria-hidden="true" href="#Boosts-L172" data-n="172"></a><b>end</b></span>
+<span class="line normal" id="Boosts-L173"><a tabindex="-1" aria-hidden="true" href="#Boosts-L173" data-n="173"></a><b>end</b> GravitonReconstruction.Boosts</span>
+</code></pre><a class="return" href="#scope">Back to the index ↑</a></section><section class="source" id="GravitonReconstruction"><p class="kicker">GravitonReconstruction<span>0 results</span></p><h2>Library imports</h2><p>The umbrella module imports the source modules listed above.</p><p class="links"><a href="lean/README.md">Proof guide ↗</a><a href="lean/GravitonReconstruction.lean">GravitonReconstruction.lean ↗</a></p><pre tabindex="0" aria-label="GravitonReconstruction Lean source"><code><span class="line normal" id="GravitonReconstruction-L1"><a tabindex="-1" aria-hidden="true" href="#GravitonReconstruction-L1" data-n="1"></a><b>import</b> GravitonReconstruction.Phase</span>
+<span class="line normal" id="GravitonReconstruction-L2"><a tabindex="-1" aria-hidden="true" href="#GravitonReconstruction-L2" data-n="2"></a><b>import</b> GravitonReconstruction.Spinor</span>
+<span class="line normal" id="GravitonReconstruction-L3"><a tabindex="-1" aria-hidden="true" href="#GravitonReconstruction-L3" data-n="3"></a><b>import</b> GravitonReconstruction.PlaneWave</span>
+<span class="line normal" id="GravitonReconstruction-L4"><a tabindex="-1" aria-hidden="true" href="#GravitonReconstruction-L4" data-n="4"></a><b>import</b> GravitonReconstruction.Sampling</span>
+<span class="line normal" id="GravitonReconstruction-L5"><a tabindex="-1" aria-hidden="true" href="#GravitonReconstruction-L5" data-n="5"></a><b>import</b> GravitonReconstruction.Modes</span>
+<span class="line normal" id="GravitonReconstruction-L6"><a tabindex="-1" aria-hidden="true" href="#GravitonReconstruction-L6" data-n="6"></a><b>import</b> GravitonReconstruction.Minimax</span>
+<span class="line normal" id="GravitonReconstruction-L7"><a tabindex="-1" aria-hidden="true" href="#GravitonReconstruction-L7" data-n="7"></a><b>import</b> GravitonReconstruction.Boosts</span>
+<span class="line normal" id="GravitonReconstruction-L8"><a tabindex="-1" aria-hidden="true" href="#GravitonReconstruction-L8" data-n="8"></a></span>
+<span class="line comment" id="GravitonReconstruction-L9"><a tabindex="-1" aria-hidden="true" href="#GravitonReconstruction-L9" data-n="9"></a>/-! Selected results from the comparison, reconstruction and observer arguments. -/</span>
+</code></pre><a class="return" href="#scope">Back to the index ↑</a></section><section class="source" id="replay"><p class="kicker">Verification</p><h2>Replay the proofs</h2>
+<p>With the pinned toolchain and dependencies, run the following from the repository root.</p>
+<pre tabindex="0"><code>cd lean
+lake exe cache get
+python3 -B replay.py -j 3</code></pre>
+<p>The replay compiles from source in a temporary directory, audits project declarations, then checks the modules again with the Lean kernel.</p>
+<p class="links"><a href="lean/Audit.lean">Audit.lean</a><a href="lean/replay.py">replay.py</a><a href="lean/README.md">Assumptions and scope</a></p></section>
+</div></div></main><footer class="tg-wrap"><a href="#scope">Back to the beginning ↑</a><a href="index.html">Interactive guide</a></footer>
+</body></html>

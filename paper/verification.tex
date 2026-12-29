@@ -1,0 +1,373 @@
+\sect{Velocity sampling and reproducibility}\label{app:samples}
+
+\subsect{Checking the 26 directions}
+
+Write $q=(q^0,x)$. In four dimensions the first term of \eqref{eq:polynomial} is
+a homogeneous quartic annihilated by $\Box_q$. Its value and
+first derivative in $q^0$ at $q^0=0$ are arbitrary homogeneous
+polynomials in $x$ of degrees four and three, respectively.
+This gives a convenient basis for an exact rank check.
+For a triple $\alpha$ with $|\alpha|=3$ or $4$ set
+$e=4-|\alpha|$ and define
+\begin{equation}\label{eq:basis}
+ H_\alpha(q)=24\sum_{j=0}^{\lfloor|\alpha|/2\rfloor}
+   \frac{(q^0)^{2j+e}}{(2j+e)!}\,
+               \Delta_{x}^{\,j}x^\alpha .
+\end{equation}
+Successive terms cancel under $\Box_q=-\partial_0^2+\Delta_{x}$.
+The initial data show that the 25 polynomials are independent.
+The trace term $(q^2)^2$ is independent of them since
+$\Box_q (q^2)^2=24q^2$.
+
+Use $(q^2)^2$ as the first column and the $H_\alpha$ as the
+remaining columns in increasing order of
+$(|\alpha|,\alpha_1,\alpha_2)$. Evaluate at the 26 integer
+vectors of the octant set in Section~\ref{sec:finite}, ordering the triples first by
+$i+j+k$, then by $i$, then by $j$. The entries are integers.
+Elimination gives determinant $8$ modulo $101$, so the evaluation
+matrix is invertible over the reals. Normalizing the velocities
+rescales each row by a nonzero factor.
+
+\lead{Extracting the tensor}
+We now reconstruct the quartic $F_p(q)$. At each of the 26 nodes
+multiply the observed coefficient by $(-q^2)^2$ and interpolate
+in the basis above.
+Since $\Box_q q^2=8$, its trace and trace-free parts give
+\[
+ I=-\frac{\Box_q^2 F_p}{24},\qquad
+ 7\mathcal T(q,q,q,q)=F_p(q)-\frac{(q^2)^2}{192}\Box_q^2 F_p .
+\]
+Equivalently, discard the first coefficient of the interpolant
+and divide the remaining polynomial by seven. This implements
+\eqref{eq:br} by interpolation alone.
+The verification program uses rational arithmetic to check the rank
+and interpolates a field with $E=\mathrm{diag}(1,-1,0)$ and $B=0$.
+It recovers $I=16$ and predicts the area at four further velocities.
+
+\lead{Conditioning of the two linear fits}
+Use the unit-velocity readings, so each input is
+$7\cT(u,u,u,u)-\Re\zeta$. Let $P$ take $\Re\zeta$ followed
+by the 25 real coordinates of $M=vv^\dagger$ to these inputs.
+Here $v=(Z_{11},Z_{22},Z_{12},Z_{13},Z_{23})$.
+Use the diagonal of $M$, then real parts above the diagonal,
+then imaginary parts above it, in lexicographic order.
+Polarization gives the entries of $P$. The program inverts
+both matrices over the rationals and checks the product
+with each inverse against the identity.
+
+Let $l_i$ be the absolute row sums of $P^{-1}$, indexed
+from zero, and $P_0$ the rest evaluation row. For the rest
+value $\cT(e_0,e_0,e_0,e_0)$ the row of weights is
+$w^t=(P_0+e_0^t)P^{-1}/7$, where $e_0$ selects the scalar.
+The worst gains from unit componentwise noise, rounded to six
+decimals, are
+\begin{equation}\label{eq:gains}
+ \begin{array}{l|rr}
+ \text{output}&\text{octant}&\text{spread}\\\hline
+ \|w\|_1&15.040873&0.079190\\
+ \max_{i>0}l_i&110.811726&0.451596\\
+ \max_{i\ge0}l_i&110.811726&1.899297
+ \end{array}
+\end{equation}
+For the octant set the first entry is $37903/2520$.
+In both sets every product row sums to zero, so a common
+offset affects only the scalar. For the spread set it is this
+scalar that gives the largest row sum. The square root of
+$\sum_{i=1}^{5} l_i^2+2\sum_{i=6}^{25}l_i^2$ bounds the
+Frobenius error for unit noise. This bound falls from
+$234.570065$ to $1.484759$. The maximizing signs can differ
+by row, so one pattern need not attain this bound. These
+factors exclude phase recovery and patch geometry.
+
+\lead{Comparison with differentiable data}
+For the 26 velocities there is a separate estimate for
+physical solutions, without an a priori $C^2$ bound on the
+competitor. On a closed diamond $K$ take a reference field
+$\Psi$ everywhere nonzero and nowhere type N. Set
+$\delta=\max_j\|\widetilde{\sA}(u_j)-\sA(u_j)\|_{C^1(K)}$.
+For sufficiently small $\delta$,
+\begin{equation}\label{eq:stability}
+ |\widetilde S_R-S_R|\le C_{K,\Psi}\,\delta .
+\end{equation}
+Linear interpolation gives $C^1$ error $O(\delta)$ in
+$M=\Psi\Psi^\dagger$. Then
+$\Phi=\widetilde M\Psi/(\Psi^\dagger\widetilde M\Psi)^{1/2}$
+is $C^1$-close to $\Psi$ by $O(\delta)$.
+Write $\widetilde\Psi=e^{\ii\chi}\Phi$. In the phase equation
+of Section~\ref{sub:worked} the right side is $O(\delta)$,
+and the least singular value on real gradients stays bounded
+below by \eqref{eq:phase} and compactness. Integrating
+$\dd\chi=O(\delta)$ on straight lines controls the field
+modulo a constant phase. Apply \eqref{eq:slice-bound}.
+
+\subsect{Reproducing the calculations}\label{app:certificates}
+
+The \texttt{Graviton-Reconstruction} repository accompanies
+Paper~II. Run \texttt{python3 -B verify.py} in its top directory
+with Python 3.10 or later and assertions enabled. These checks
+use only the standard library. The numerical experiment of
+Section~\ref{sub:trial} uses NumPy separately.
+
+\lead{The 16-observer minor}
+In \eqref{eq:blind} order the variables as the electric and
+magnetic parts of $Z_+$ followed by those of $Z_-$. Each block
+has order $11,22,12,13,23$, with the trace fixing $33$.
+Evaluate the unnormalized difference $F_+-F_-$ at $q=(4,x,y,z)$
+for the following triples in row order.
+\[
+\begin{array}{rrrr}
+ (0,0,0)&(-1,0,0)&(0,-1,0)&(0,0,-1)\\
+ (0,0,1)&(0,1,0)&(1,0,0)&(-1,-1,0)\\
+ (-1,0,-1)&(-1,0,1)&(0,-1,-1)&(0,-1,1)\\
+ (0,1,-1)&(-2,-1,0)&(-2,0,-1)&(0,-2,-1).
+\end{array}
+\]
+Number the columns of the Jacobian from one. Keeping
+columns 1--10, 13--15 and 18--20 gives a determinant of
+$57$ modulo $101$. The program uses centered differences
+with unit step, exact here by quadraticity. This gives an
+independent check of the rank argument.
+
+\lead{Finite-ball test}
+For \eqref{eq:worked} the generator evaluates $C_{aqbq}$ in
+Cartesian components and computes the area for each observer.
+The reconstruction routine receives only the resulting array of
+leading coefficients. Polarizing the Bel--Robinson form on a
+basis of five complex symmetric trace-free components gives the
+columns for the real diagonal entries of $vv^\dagger$ and the
+real and imaginary parts above the diagonal. The rank, gradient
+and entropy tests all use exact rational arithmetic.
+The direct comparison computes the squared norm of
+$\partial_{(i}Z_{jk)}$ from the original field, without using the
+curl identity \eqref{eq:sym-grad} used in the inversion.
+
+\lead{Finite probes}
+The script \texttt{checks/profiles.py} computes the pairings
+of $s^jY$ and $s^kY$ for $0\le j,k\le10$ directly in
+\eqref{eq:energy} and \eqref{eq:gap}. It projects
+$(-\mu)^j(1-\mu^2)$ onto the associated Legendre functions
+of order two and integrates the radial powers. All 121
+entropy entries agree in rational arithmetic with the
+piecewise polynomial kernel in \eqref{eq:profile-energy}.
+The constant row of the area pairing divided by seven gives
+the moments of \eqref{eq:four-readings}. A second rational test
+uses the cubic wave $1+s+s^2+s^3$ at a rest probe. Combining
+the mode sums at $\rho,2\rho$ removes the quadratic term.
+Weights $(15,-6,1)/10$ at $\rho,2\rho,3\rho$ remove both
+the quadratic and quartic terms.
+
+For \eqref{eq:profile-trial} the program translates and scales
+each polynomial to the probe, evaluates the wave by the area
+pairings and uses the constant row for its interference
+with the reference. The angular factors come from a Cartesian
+Weyl contraction. A separate check verifies the calibration
+with a rest probe of larger radius.
+The decoder takes the four noisy readings per event, $\eta$,
+the radius, the error bound and the grid. It integrates
+cell polynomials by antiderivatives, splitting the square
+at $s=t$ and including the diagonal term of \eqref{eq:jump}.
+The tent $1-|s|$ gives $-21/2$ in the derivative pairing.
+For $f=1-2s^2+s^4$ the program also expands the noiseless
+$\mathcal S_2[P_\tau f]-\mathcal S[f]$ in rational arithmetic.
+Both terms in the second correction contribute. The first
+nonzero power is $\tau^6$. Separate checks cover nonuniform
+spline knots, the natural boundary conditions and continuity
+through two derivatives.
+
+\lead{Checking the common-radius obstruction}
+For \eqref{eq:bessel-bracket}, \texttt{checks/null.py} certifies
+the signs of $m$ at $6,7,10,11$ as $+,-,-,+$ in rational
+arithmetic. Integrate the cosine Taylor polynomial through
+degree 41, bounding the remainder by the integrated absolute
+term of degree 42. Bisection and the area series used for
+Fig.~\ref{fig:null} give $z_i^2\mathcal D(z_i)$ about
+$75.012685$ and $79.977780$. Numerically,
+$W_{z_1}(\tau)-W_{z_2}(\tau)$ changes sign between
+$\tau=0.864$ and $0.865$. This illustrates why the proof uses
+a finite family of pairs. The code also checks both Bessel
+sums in Appendix~\ref{app:null} through degree 40 in rational
+arithmetic. The proof is independent of these numerical checks.
+
+The NumPy trial also evaluates \eqref{eq:circular-reading}
+by integrating the boosted field. At the two zeros it computes
+the normalizing deficits by Legendre projection. Near $x=1/16$
+the factor $x^{-4}$ in the gap amplifies projection errors.
+There the trial evaluates the area series through degree 102
+in rational arithmetic before rounding. In both cases the
+trial independently integrates the fields in all four probe
+frames by spherical quadrature. For $\eta=0.01$, $\tau=1/4$ and $b_*=0.005$
+in \eqref{eq:invisible-pair}, the normalized readings
+$A_\varphi^\rho$ agree within $10^{-12}$ at
+$s=-1,0,0.273,1$. The target difference is about
+$3.866\times10^{-10}$. At the same events take
+$\nu=\rho^{12}$ and compare the two low frequencies
+$1/4$ and $1/4+\nu/(100\rho^6)$, matching the pure wave
+deficits as in Theorem~\ref{th:radius-limit}. Each normalized
+reading is checked against \eqref{eq:circular-reading} to
+within $5\times10^{-11}$. The largest
+input difference is below $0.72\sigma$ even though
+$\sigma>\eta^7$. These tests check the formulas at selected
+parameters. The lower bound uses the uniform analytic argument.
+
+\lead{Two tilted grids}
+Run \texttt{python3 -B -m checks.trial} with NumPy.
+The program fits $M$ by the 26-coordinate linear inverse and
+chooses the pivot from the central diagonal in the selected
+frame. It checks the real singular gap and pivot on both cubes
+using a verification mesh and the derivative bound of the
+explicit field. These extra field evaluations are used only
+to check the example.
+
+Use centered differences with second-order one-sided boundary
+values to form $\widehat b$. Fit nearest-neighbor phase
+differences to the trapezoidal edge integrals of this field,
+weighting transverse coordinates by the trapezoidal rule.
+Cosines diagonalize the resulting Neumann problem. For
+transfer, extend differences from each face by odd reflection
+over $m/4$ cells and taper the extension to zero. A spatial
+Fourier mode with frequency $k$ evolves by the matrix
+exponential of $-t'(k\times\,\cdot\,)$, retaining the
+longitudinal part. Use trilinear interpolation on the returned
+slice and the complex overlap integral to align phases.
+
+For \eqref{eq:trial-results} integrate with 32 radial and 36
+polar-cosine Gauss nodes, 72 azimuths and degrees through 12.
+Changing these to $48,54,108,16$ shifts the answers at
+$m=24,48$ by less than $3\times 10^{-7}$ and $5\times 10^{-8}$,
+respectively. The exact field has angular degrees at most
+four in the scalar contraction. Its direct quadrature agrees
+with the analytic target to $10^{-11}$.
+
+For \eqref{eq:constant-gain} the two noiseless fits give the
+same matrices. Take centered differences of step $10^{-5}$
+in their 25 real coordinates, adding the same increment at
+all events. Compose this derivative with the last 25 rows of
+each $P^{-1}$. A direct centered difference of step $10^{-6}$
+along each maximizing sign vector agrees to six significant
+figures. The fixed pattern in \eqref{eq:trial-noise} is positive
+at rows $1,4,9,11$--$15,17,18,22$--$24,26$ and negative elsewhere
+in the stated orders.
+
+For \eqref{eq:trial-finite} boost the polynomial and its
+probe-time derivative to the unit ball. The latter is affine,
+so each scalar velocity mode is proportional to $r^\ell$.
+Thus $q_z=-\dot z/(2\ell+3)$ in \eqref{eq:primitive}.
+Use $6,8,16,4$ for the four quadrature parameters above.
+By parity and degree the exact normalized response has form
+\[
+ A^\rho=A^0+\rho^2(c_0+c\cdot s+d s_3^2)+\rho^4 e ,
+ \qquad s=(s_1,s_2,s_3).
+\]
+To generate all events efficiently, determine the coefficients
+for each observer from quadrature at $\rho=1$ for
+$s=0,e_1,e_2,\pm e_3$ and at $\rho=2$ for $s=0$.
+Check the quartic coefficient independently from the pure
+quadratic wave, and compare at other events with direct
+quadrature refined to $9,12,24,6$. Only the resulting noisy
+deficits at the requested radii enter the inversion.
+For each radius and method the program checks the signed
+changes for both noise signs before taking the larger
+absolute value.
+
+\lead{Null waves}
+The program checks the two projections contributing to
+\eqref{eq:plane-jet}. For Figure~\ref{fig:null} it integrates the
+independent spherical Bessel mode sum after removing the
+monopole and dipole.
+It also obtains the area directly from \eqref{eq:rim} and
+\eqref{eq:fixed-volume}, checking its expansion through $x^{18}$
+against the sum of entropy and gap in rational arithmetic.
+The dots use the series through $x^{102}$, with a second
+truncation at $x^{90}$ as a convergence check.
+
+The program differentiates both fields in \eqref{eq:sphere-pair}
+and checks the vacuum equations at four points with
+$t=r=1$, $y=0$ and $w=0,-1,1,2$.
+For $u=q/\sqrt{-q^2}$ it constructs the real Weyl tensor of
+$\partial_q Z$ and divides its Bel--Robinson contraction with
+four copies of $q$ by $(-q^2)^3$. This computes $\|\dot Z'\|^2$
+without the complex boost matrix. The axial differences vanish.
+At $p$ and $q=(5,0,3,0)$ the two norms squared are
+$12325/4096$ and $87325/4096$, giving \eqref{eq:sphere-split}.
+
+\lead{An exact minor in five dimensions}
+For \eqref{eq:rankrows} list the weakly increasing four-tuples
+from $\{0,1,2,3,4\}$ in lexicographic order. Set $x_i$ equal to
+the multiplicity of $i$ for $i=1,\ldots,4$ and $q=(5,x)$.
+Order the column labels $(a,b,c,d)$ of Section~\ref{sub:rank}
+lexicographically with time index zero. Number the rows and
+columns starting at one. Use the same submatrix at both tensors,
+with inclusive ranges
+\[
+\begin{array}{ll}
+ \text{rows}&
+ 2\text{--}14,\ 17,\ 18,\ 20\text{--}24,\ 26,\\
+ &28,\ 30,\ 31,\ 33,\ 34,\ 37,\ 38,\
+ 40\text{--}44,\ 48,\ 50,\\
+ \text{columns}&1\text{--}21,\ 23\text{--}26,\ 35\text{--}44 .
+\end{array}
+\]
+The determinants at $C_0$ and $C_1$ are respectively $d_*$ and
+$-d_*$, where
+\[
+ d_*=2^{92}\cdot3^{61}\cdot5^{20}\cdot13^2\cdot23^4\equiv 74\pmod{101}.
+\]
+The program uses fraction-free elimination and also checks
+the ranks modulo 101. It verifies equality of the two initial
+quartics and the two electric contractions.
+
+\lead{The rank examples in dimensions five through nine}
+For $j=0,\ldots,4D-1$ let the $i$th component of $v_j$ be the
+least nonnegative residue of $(jD+i+1)^7$ modulo 31, with
+$i=0,\ldots,D-1$. Form
+\[
+ R=\sum_{h=0}^{2D-1}(v_{2h}\wedge v_{2h+1})^{\otimes 2}.
+\]
+Use $(D-1)(D-2)$ times its Weyl part in \eqref{eq:rankrows}.
+This gives integral entries. The script verifies the traces and
+cyclic identity and reduces the rows modulo 101.
+
+\lead{Other checks}
+The program checks six radial identities on 3,375 pairs of powers,
+the sharp endpoint examples and the observer identities in
+$D=4,\ldots,64$. It transforms curvature tensors directly in four,
+five and six dimensions and reproduces the detector ratios of
+the supplemental material and its modular crossings.
+The arguments about local algebras and analytic continuation
+are given separately in the text.
+
+\lead{Formal verification}
+The accompanying Lean~4 library verifies selected steps of the
+reconstruction and comparison arguments. It checks the phase
+freedom of a rank-one product, the spinor kernel argument and
+the two-invariant sign test in Section~\ref{sec:finite}.
+Starting with the intensity and \eqref{eq:plane-jet}, it proves
+uniqueness of analytic plane-wave profiles up to constant phase
+and conjugation, including across zeros. It also checks the
+comparison for summable modes, the minimax estimate and the
+sufficiency and necessity of the stated boost averages.
+For Section~\ref{sec:discrete} it checks the dual estimate
+given the bounded lift and pairing, the noisy two-point
+argument, the interval cube inequality, the sensitivity bound
+for a family and the error in one difference of readings.
+Given the analytic remainder estimates, it checks the
+two-radius noise factor $257/192$ and the combination of
+bounds in \eqref{eq:corrected-error}. It also checks the
+cancellation through fourth order in Theorem~\ref{th:one-radius}
+given \eqref{eq:profile-expansion} and the stability estimates,
+and \eqref{eq:constant-gain} given the derivative weights.
+For Theorem~\ref{th:radius-limit} it verifies the amplitude
+normalization and entropy difference, the passage from
+pointwise separation of continuous responses to finitely many
+uniformly separating pairs on a compact interval, and the
+square-root lower bound given \eqref{eq:radius-floor}.
+The Bessel estimates and the physical reading formula remain
+analytic inputs.
+The patch construction, partial differential equations and
+profile kernel are proved analytically. The
+curvature-to-mode reduction, radial identities, derivation of the
+area coefficients, sharp velocity count, spherical example
+and differential argument for local phase constancy remain
+outside the formalization.
+The file \texttt{lean/README.md} gives the hypotheses of each
+formal result and instructions for independent kernel replay.

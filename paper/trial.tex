@@ -1,0 +1,121 @@
+\subsect{A numerical test on two tilted patches}\label{sub:trial}
+
+How much does the choice of observers affect the final
+entropy after phase recovery and transfer between patches?
+We test this on a polynomial solution with an independently
+known target. Let $Y_j=m_j m_j^{\mathsf T}/2$ with cyclic indices as in
+Section~\ref{sub:worked}, and $s_j=t-x_j$. Use
+\begin{equation}\label{eq:trial-wave}
+ \begin{aligned}
+ Z&=Q+\sum_{j=1}^3 a_j s_jY_j+0.08s_3^2 Y_3,\\
+ (a_1,a_2,a_3)&=(0.18+0.1\ii,\,0.25\ii,\,0.2\ii).
+ \end{aligned}
+\end{equation}
+The quadratic wave decouples from $Q$ by axial symmetry
+and from the linear terms by parity. Its contribution
+at unit amplitude is $\langle s^2,Ts^2\rangle=58/495$. Adding
+the affine part of \eqref{eq:jet-entropy} gives
+$\mathcal S=44630491/1237500=36.06504323\ldots$.
+
+\lead{Decoder}
+At the two centers $\mp e_1/2$ on the base, select a frame
+by Step 3 before sampling the rest of the cube. The negative
+center selects the $e_2$ boost and the positive center the
+$e_1$ boost for both velocity sets in all runs. Each selected
+cube has half-width $9/4$, with $m$ intervals per edge.
+Use the first estimate on $x_1\le-1/4$ and the second on
+$x_1\ge1/4$, aligning phases in the overlap and blending
+linearly across it. Each required domain of dependence fits
+inside its cube since $|t'|+\max_i |x'_i|\le2$ there.
+Querying only the selected grids uses $N=2(m+1)^3$ events,
+including both centers. This is a two-stage implementation.
+A fixed design can acquire all three candidate grids per center.
+
+The leading data use the complex boosts of
+Section~\ref{sub:curved}. The inverse uses a separate Cartesian
+Weyl contraction. Project the estimated phase gradient onto
+edge differences by a discrete Neumann solve. Propagate each
+column in spatial Fourier modes and interpolate on the target
+slice. For these noiseless spread-set readings the absolute
+entropy errors are
+\begin{equation}\label{eq:trial-results}
+ \begin{array}{c|r|c}
+ m&N&|\widehat{\mathcal S}-\mathcal S|\\\hline
+ 16&9\,826&1.023\times 10^{-3}\\
+ 24&31\,250&1.324\times 10^{-4}\\
+ 32&71\,874&3.645\times 10^{-5}\\
+ 48&235\,298&1.371\times 10^{-5}
+ \end{array}
+\end{equation}
+
+\lead{Sensitivity of the reconstructed entropy}
+At $m=24$ give each velocity its own additive error $e_j$ in
+the leading reading, held constant over both grids. Denote the
+resulting numerical entropy by $F(e)$. The largest first-order
+gain for such errors is
+\begin{equation}\label{eq:constant-gain}
+ G_{\rm const}=\max_{\|v\|_\infty\le1}|DF(0)v|
+      =\sum_{j=1}^{26}|\partial_j F(0)|.
+\end{equation}
+The signs of the partial derivatives attain the maximum.
+The choices of frame and pivot are strict at zero error.
+Centered differences through the full reconstruction give
+$405.78$ for the octant set and $7.368$ for the spread set,
+a factor of about 55. This compares the two designs on the
+same field, allowing each its own most sensitive direction.
+It does not bound errors varying from event to event.
+
+For a finite check take $\epsilon=10^{-4}$. The first two
+rows below use these maximizing signs and their negatives.
+The other rows use one fixed list of signs by row number,
+multiplied at each event by $1$, $\cos(2t+x_1+2x_2-3x_3)$ or
+$\cos[\pi(t+x_1+x_2+x_3)/h]$, where $h=9/(2m)$.
+The absolute change from the noiseless estimate divided by
+$\epsilon$ is
+\begin{equation}\label{eq:trial-noise}
+ \begin{array}{l|rr}
+ \text{pattern}&\text{octant}&\text{spread}\\\hline
+ +\operatorname{sign}\nabla F(0)&416.25&7.3682\\
+ -\operatorname{sign}\nabla F(0)&395.31&7.3681\\
+ \text{fixed signs}&62.94&0.6482\\
+ \text{smooth modulation}&20.19&0.1170\\
+ \text{mesh modulation}&0.05687&0.0003282
+ \end{array}
+\end{equation}
+The fixed list understates the constant sensitivity of the
+spread set by a factor of about 11. The worst nonlinear
+response over all bounded errors remains unknown.
+
+\lead{Finite probes on the same patches}
+For the spread set at $m=24$ compute the deficits by
+integrating \eqref{eq:energy} and \eqref{eq:gap} in each
+probe frame. Compare $A^\rho$ alone with
+$(4A^\rho-A^{2\rho})/3$. In the noisy runs add
+$\pm\sigma\operatorname{sign}\nabla F(0)$ to the inner deficits
+and the opposite errors to the outer ones, before dividing by
+the sixth powers of the radii. Set $\sigma=\rho^{10}$.
+For each method report the larger absolute change over these
+two signs. All entries use the estimate with exact leading
+data on the same grid as reference, in units of $10^{-6}$.
+\begin{equation}\label{eq:trial-finite}
+ \begin{array}{c|rr|rr}
+ &\text{one}&\text{two}&\text{one}&\text{two}\\
+ \rho&\text{clean}&\text{clean}&\text{noisy}&\text{noisy}\\\hline
+ 0.200&3879&1114&15667&16897\\
+ 0.100&955.2&69.64&1692&1056\\
+ 0.050&237.9&4.352&283.9&65.99\\
+ 0.025&59.41&0.2720&62.28&4.125
+ \end{array}
+\end{equation}
+At $\rho=0.1$ one sign partly cancels the one-radius bias,
+giving $218.3$ instead of $1692$. The larger of the two
+responses favors extrapolation at the three smaller radii.
+These signs probe one direction in the space of errors.
+Halving $\rho$ reduces both two-radius columns by about
+16, consistent with the $\sigma^{2/5}$ term in
+\eqref{eq:multi-radius}. The leading-data estimate itself
+exceeds the target by $132.4$ in these units.
+The calculation isolates the effect of replacing leading
+coefficients with finite probes. It does not test the
+$C^4$ sampling rate, which requires higher-order spatial
+interpolation.

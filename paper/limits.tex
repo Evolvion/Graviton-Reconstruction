@@ -1,0 +1,190 @@
+\subsect{What any estimator can miss}\label{sub:limits}
+
+Write $\mathcal R$ for the infimum over estimators of the
+largest absolute error in $\mathcal S$ over the stated fields
+and admissible reading errors. We use the two-input argument
+of optimal recovery \cite{MR}. If two data arrays differ by
+at most twice the error allowance in every entry, their midpoint
+is compatible with both. This forces an error at least half the
+entropy difference. For a pair close on the whole observation region, the
+midpoint can be supplied at each successive query, even
+when later choices depend on earlier readings.
+
+\begin{proposition}[Resolution of the grids]\label{prop:resolution}
+Suppose the bounds $B,b$ in Theorem~\ref{th:noisy} hold with
+strict slack at the constant field $Q+Y$ of
+\eqref{eq:axis} and \eqref{eq:one-slice}. On the specified
+grids, with the same bounded velocities, the minimax errors obey
+\begin{equation}\label{eq:grid-risk}
+ \begin{aligned}
+ \mathcal R_{\rm leading}&\asymp N^{-2/3}+\epsilon,\\
+ \mathcal R_{\rho}&\asymp N^{-2/3}+\sigma^{1/4}
+              \qquad(\rho=\sigma^{1/8}).
+ \end{aligned}
+\end{equation}
+Here $\asymp$ allows two positive constants independent of
+$N$ and the small error levels. For arbitrary placements of
+$N$ events the leading-data lower bound is
+$c(N^{-2}+\epsilon)$ for bounded velocities.
+\end{proposition}
+
+\begin{proof}
+\textit{Noise.}
+Scale the constant field by $1+\tau$ for small $\tau>0$.
+The target changes by at least $c\tau$, while the changes of
+the readings are at most $C\tau$ for leading data and
+$C\rho^6\tau$ for finite probes by \eqref{eq:constant}.
+This gives lower bounds $c\epsilon$ and
+$c\min(1,\sigma/\rho^6)$, independent of the number of events.
+
+\textit{Missing a pulse.}
+Put $s=t-x_3$ and perturb $Q+Y$ to
+$Z_f=Q+(1+f(s))Y$ for smooth nonnegative real $f$.
+The vacuum equations allow any such profile. Its interference
+with the constant field can be computed exactly, giving
+\begin{equation}\label{eq:pulse-weight}
+ \begin{aligned}
+ \mathcal S[Z_f]-\mathcal S[Z_0]
+   &=\frac{105}{8}\int_{-1}^1 (1-s^2)^3 f(s)\,\dd s\\
+   &\quad+\mathcal S[fY].
+ \end{aligned}
+\end{equation}
+The $Q$ term decouples by the quarter-turn of
+Section~\ref{sub:varying}. The static $Y$ has only degree two.
+In \eqref{eq:radial-square} it pairs with the pulse only
+through $3\cB$ at $n=2$. The angular normalization squared
+in \eqref{eq:doublet} is $1/96$ and
+$|x^ix^jY_{ij}|^2=(x_1^2+x_2^2)^2/4$.
+Including the factor two for the cross term and integrating
+over each transverse disk gives \eqref{eq:pulse-weight}.
+For constant $f$ the linear term is $12f$, as required by
+\eqref{eq:four}.
+
+Suppose the events have $J$ distinct values of $s$.
+Remove these values from $[-1/2,1/2]$. In each remaining
+interval $(a_i,a_i+\ell_i)$ take
+\[
+ f(s)=c_0\ell_i^2\,\psi((s-a_i)/\ell_i)
+\]
+for a fixed smooth nonnegative bump $\psi$ supported inside
+$(0,1)$ with positive integral. Set $f=0$ elsewhere.
+The $C^2$ norm is bounded by $C c_0$ irrespective of the
+intervals. A fixed small $c_0>0$ preserves the prior bounds.
+The leading readings are unchanged at every event for
+\emph{every} observer, whereas the entropy increases by at least
+\[
+ c\sum_i\ell_i^3\ \ge\ c\,(\textstyle\sum_i\ell_i)^3/(J+1)^2 .
+\]
+This gives the general lower bound since $J\le N$. It also
+applies to deterministic adaptive placements by taking the
+events queried on the unperturbed field.
+
+\textit{Why the grid exponent is different.}
+Each cube has only $O(m)$ levels of $s$. In its own spatial
+coordinates $y$ the levels are translates of $-y_3$ or
+$3y_i/4-y_3$ for $i=1,2$ on the same regular mesh.
+There are a fixed number of cubes, hence $J=O(m)$ even
+though the event count is of order $m^3$. This proves the
+$m^{-2}$ obstruction.
+
+For finite probes remove an interval of radius $C_*\rho$
+around every sampled level, with $C_*$ bounding $|\dd s(u_j)|$.
+The whole corresponding probe diamond lies in that interval
+of $s$. For $\rho\le c_*/m$ with small enough $c_*$, at least
+half the unit interval remains. The same pulses are now
+invisible throughout every probe and give the same order of
+entropy separation. For $\rho=\sigma^{1/8}>c_*/m$ the noise
+bound already gives $c\sigma^{1/4}=c\rho^2\ge c' m^{-2}$.
+Together with Theorem~\ref{th:noisy} this proves both estimates.
+\end{proof}
+
+The lower bounds in \eqref{eq:grid-risk} concern these grids
+and the indicated common radius. The following extension shows
+why both restrictions matter.
+
+\lead{Smoother fields and several probe radii}
+For an integer $k\ge2$ replace the $C^2$ bound by a $C^k$
+bound. In Step 3 interpolate on fixed local tensor stencils of
+$k$ nodes per axis, containing each cell's endpoints and using
+one-sided stencils at the boundary. Choose each axis stencil
+by its own interval so adjacent formulas agree on shared faces.
+For $h\asymp\max(m^{-1},e^{1/k})$ the uniform error is
+$O(h^k+e)$ and the slope error is $O(h^{k-1}+e/h)$, by scaling
+the finite Lagrange basis and subtracting a local Taylor
+polynomial. Thus the remaining steps give
+$O(N^{-k/3}+e)$. For leading data the rate on these grids is
+sharp under the corresponding slack hypothesis. Use pulses
+of height $c_0\ell_i^k$ in the proof above.
+
+For $k=2J$ take $J$ distinct fixed positive multiples
+$\lambda_i\rho$ of the radius at each event and velocity.
+Write $A^\rho=d(p,\rho)/\rho^6$. The exact normalized
+reading is an even function of the signed scale. On the
+unit probe base it is a bounded quadratic form of the rescaled
+curvature by \eqref{eq:global} and \eqref{eq:slice-bound}
+on vacuum data. Simultaneous reversal of space and time maps
+the scaled vacuum solution at $\rho$ to that at $-\rho$ and
+preserves the area. Taylor expansion in $L^2$ therefore leaves
+only even powers through order $2J-1$, with $O(\rho^{2J})$
+remainder. Equivalently, the form extends continuously to the
+closure of its vacuum data by polarization, so the expansion
+applies also to the Taylor coefficients.
+
+Choose weights $c_i$ for polynomial interpolation at zero
+from the nodes $\lambda_i^2$. Then $\sum c_i A^{\lambda_i\rho}$
+has bias $O(\rho^{2J})$ and noise at most
+$\sigma\rho^{-6}\sum |c_i|\lambda_i^{-6}$.
+For $J=2$ the combination $(4A^\rho-A^{2\rho})/3$
+has noise factor $257/192$. With
+$\rho=\sigma^{1/(2J+6)}$ we obtain
+\begin{equation}\label{eq:multi-radius}
+ \mathcal R_{\{\lambda_i\rho\}}
+ \asymp N^{-2J/3}+\sigma^{J/(J+3)}
+\end{equation}
+on the same grids, with $J$ readings per velocity and the
+$C^{2J}$ slack hypothesis. Indeed the constant-field noise
+bound uses the largest radius and is of order $\rho^{2J}$.
+If that radius is at most $c_*/m$, pulses of height
+$c_0\ell_i^{2J}$ give the sampling lower bound. Otherwise
+$\rho^{2J}$ already dominates $m^{-2J}$ up to a fixed factor.
+This comparison fixes the radii before the measurements.
+
+\lead{Loss of resolution near radiation}
+On any fixed bounded observation region use
+\[
+ Z_{\eta,k}=\eta Q+e^{\ii k(t-x_3)}Y,\qquad 0<\eta\le1 .
+\]
+As $\eta\downarrow0$ the gap $g$ is comparable to $\eta$.
+For the upper bound
+perturb the rank-one field in the three fixed frames.
+For the lower bound, the rest-frame longitudinal singular
+value is $2\eta$. The transverse squared singular values on
+real vectors are $\eta^2+1/2\pm\eta$, both at least
+$\eta^2/2$. Thus $g\ge\eta/\sqrt2$. All these fields have a common
+$C^2$ bound for $k$ in a compact interval.
+By rotation symmetry $\mathcal S=36\eta^2+F(k)$.
+Choose an interval where $|F'|$ is bounded below, which exists
+by \eqref{eq:null-response}. Changing $k$ by $\Delta k$ there
+changes the target by at least $c|\Delta k|$. For any bounded
+set of observers the leading readings change by at most
+$C\eta|\Delta k|$, since the pure wave term is independent
+of $k$. For finite probes the bound is
+$C\rho^6(\eta+\rho^2)|\Delta k|$ by the same Taylor expansion
+as in Step 2 applied also to the smooth $k$ derivative.
+Consequently, on this family and for any number of events,
+\begin{equation}\label{eq:near-null-risk}
+ \begin{aligned}
+ \mathcal R_{\rm leading}
+   &\ge c\min(1,\epsilon/\eta),\\
+ \mathcal R_{\rho}
+   &\ge c\min\left(1,\frac{\sigma}{\rho^6(\eta+\rho^2)}\right).
+ \end{aligned}
+\end{equation}
+Even a continuum of centers cannot remove this ambiguity.
+For the pure wave the first frequency information in the
+deficit is of order $\rho^8$, in agreement with
+\eqref{eq:null-next}. The leading data for two fixed distinct
+frequencies converge to one another even in $C^1$ as
+$\eta\downarrow0$, while the entropy separation persists. In particular any
+uniform Lipschitz constant for leading noise must grow at
+least as $1/b$ along this family.

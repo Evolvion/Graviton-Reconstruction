@@ -1,0 +1,163 @@
+\subsect{Sampling and genericity}\label{sub:sample}
+
+\lead{Seventeen generic velocities}
+The spinor has five complex components. The difference of two
+Hermitian products has rank at most two. The real dimension of
+that matrix set is $16$ at rank two. Its complex two-plane of
+support contributes $2\cdot2(5-2)=12$ parameters and the
+Hermitian form on that plane contributes four. Rank one has
+smaller dimension. Allow an independent scalar difference in $I$
+and remove an overall real scale. The nonzero differences of
+\eqref{eq:polynomial} thus lie in a projective set of dimension
+at most 16. The spinor-to-tensor identification is linear and
+injective, and the trace term is independent.
+
+A nonzero homogeneous quartic has a zero set of dimension at
+most two on $\mathbb H^3$, since vanishing on an open patch would
+give vanishing on an open cone. The incidence set of a projective
+difference and $m$ velocities where it vanishes has dimension at
+most $16+2m$. These are semialgebraic sets, so projection cannot
+increase dimension. For $m=17$ this is less than $3m$.
+Thus almost every such tuple separates all possible quartics
+at once. The proof in fact excludes the entire kernel on
+nonzero pairs of a Hermitian matrix of rank at most two and
+an independent scalar, as used in \eqref{eq:velocity-margin}.
+This adapts the low-rank argument in phase retrieval
+\cite{CEHV} to timelike directions and an additional scalar.
+It gives no uniform lower bound on the margin as the tuple
+varies. For example, generic tuples can approach the blind
+configuration in \eqref{eq:blind} arbitrarily closely.
+
+\lead{An obstruction for every 15-tuple}
+The measurement count here comes from phase retrieval.
+Conca, Edidin, Hering and Vinzant
+\cite[Proposition~5.4 and Lemma~5.5]{CEHV} prove the
+obstruction for rank-one measurements using the odd degree
+of the rank-at-most-two variety ($175$ in dimension five).
+We use the more general result of Wang and Xu
+\cite[Theorem~5.3]{WX}. In $\mathbb C^5$ the minimum number
+of arbitrary Hermitian quadratic measurements for recovery
+up to phase is 16. Thus for any 15 real linear functionals
+on Hermitian matrices there is a nonzero common kernel element
+$H=xx^\dagger-yy^\dagger$. It has rank one or is indefinite
+of rank two. The area also measures a scalar, so this fact
+alone does not give a pair of indistinguishable curvatures.
+
+Write $T_H(u)$ for the Bel--Robinson evaluation extended
+linearly to Hermitian matrices on the spinor coordinates.
+Apply the result to $T_H(u_j)$ for 15 velocities, padding
+shorter lists. Strict positivity on nonzero positive
+semidefinite matrices follows from the sum of squares in
+each frame. It excludes rank one, so $x,y$ are independent.
+A real hyperbolic rotation of $x,y$ preserves $H$ and can
+avoid type N for both vectors. Their projective line meets
+the curve of fourth powers in only finitely many points,
+since this irreducible curve is not a line.
+Write $B$ for the nondegenerate complex symmetric form with
+$B(x,x)=\zeta(x)$. A common phase on the resulting pair
+sets $\Re(\zeta(x)-\zeta(y))=0$, matching the scalar as well.
+
+\lead{An obstruction for almost every 16-tuple}
+Apply the same theorem to the 15 differences
+$T_H(u_j)-T_H(u_1)$, $2\le j\le16$. These are still
+Hermitian measurements although they need not be positive.
+Odd degree alone could give a semidefinite matrix of rank two.
+Wang and Xu supply a difference $xx^\dagger-yy^\dagger$,
+excluding that possibility. We must still exclude rank one
+and arrange that the scalar cancels the common value in
+\eqref{eq:polynomial}.
+
+For any nonzero $H$, $T_H(u)$ is nonconstant on $\mathbb H^3$.
+A constant would make its trace-free quartic a multiple of
+$(q^2)^2$, hence zero. Thus each level has dimension at most two.
+The incidence set of a projective rank-one matrix, a common
+level and 16 velocities has dimension at most $8+1+32=41<48$,
+using normalized representatives in local charts. Also exclude
+rank-two matrices on whose support plane $B$ vanishes identically.
+Such planes form a complex three-dimensional family. At an
+isotropic plane the three entries of the restricted form have
+independent differentials, since nondegeneracy supplies vectors
+dual to a basis of the plane. The complex Grassmannian has
+dimension six. Including the projective Hermitian form on that
+plane gives incidence dimension at most $6+3+1+32=42<48$.
+Both excluded sets thus project to null sets of velocity tuples.
+
+For the resulting $H=xx^\dagger-yy^\dagger$ choose the phase of
+$y$ so that $\zeta(x+y)\ne0$, possible by the exclusion above.
+Set $x_t=x\cosh t+y\sinh t$ and $y_t=x\sinh t+y\cosh t$.
+The pair $x_t,\ii y_t$ preserves $H$, while
+\[
+ \zeta(x_t)-\zeta(\ii y_t)
+ =\tfrac12\big[e^{2t}\zeta(x+y)+e^{-2t}\zeta(x-y)\big].
+\]
+Its modulus grows without bound. Choose large $t$ avoiding
+type N as before. A common phase now sets the real part equal
+to $7T_H(u_1)$, giving equal sampled areas. In both counts
+$T_H$ is nonzero in some target frame, so the constant packets
+of Section~\ref{sec:ambiguity} differ in finite entropy there.
+
+\lead{An explicit blind set}
+Take $Z_\pm=E\pm\ii B$ with $E=\operatorname{diag}(1,-1,0)$
+and $B=\operatorname{diag}(1,0,-1)$. Then
+$\zeta_\pm=\pm 2\ii$ and direct contraction gives
+\begin{equation}\label{eq:blind}
+ F_+(q)-F_-(q)=-672\,q^0xyz,\qquad q=(q^0,x,y,z).
+\end{equation}
+All velocities in the three coordinate planes miss the
+difference. At $(4,1,1,1)/\sqrt{13}$ the normalized entropy
+difference is $-2304/169$. The exact Jacobian minor in
+Appendix~\ref{app:certificates} also exhibits a 16-tuple where
+this ambiguity persists under small perturbations by the
+implicit function theorem.
+
+\lead{Twenty-six explicit velocities}
+Linear inversion uses $\binom74-\binom52=25$ trace-free
+quartic coefficients and one scalar. Normalize $q=(5,i,j,k)$
+to a unit four-velocity. A simple octant set uses nonnegative
+triples of sum at most three, then $(0,j,4-j)$ for $0\le j\le4$
+and $(1,0,3)$. We use it for the exact example below.
+For noisy readings we recommend the following spread set,
+at the same maximum speed $4/5$.
+\[
+\begin{array}{rrrr}
+ (-3,-1,-2)&(-3,-1,1)&(-3,1,-1)&(-3,2,0)\\
+ (-2,-1,3)&(-2,1,1)&(-1,-2,-3)&(-1,-2,-2)\\
+ (-1,1,-1)&(-1,2,3)&(-1,3,0)&(-1,3,2)\\
+ (0,-4,0)&(0,-2,2)&(0,2,2)&(0,3,-2)\\
+ (1,-3,1)&(1,-2,-1)&(1,-1,-3)&(1,-1,3)\\
+ (2,-1,-3)&(2,1,0)&(2,1,1)&(3,-2,0)\\
+ (3,2,1)&(4,0,0)&&
+\end{array}
+\]
+Section~\ref{sub:trial} compares the sensitivity of the
+recovered entropy for these two designs.
+Appendix~\ref{app:samples} gives the separate gains of
+the linear fits. We make no optimality claim for this design.
+
+\lead{Scope of the smooth hypothesis}
+In a bounded region, add an arbitrary constant Weyl tensor to a
+given smooth curvature using Appendix~\ref{app:extension}.
+Shifts that produce a zero or type N point are in the image
+of $f(p,\xi)=\xi^{\otimes4}-\Psi(p)$ from $U\times\mathbb C^2$
+to $\mathbb C^5$. The image has Hausdorff dimension at most eight, so the
+exceptional shifts have ten-dimensional Lebesgue measure zero.
+This statement specifies the perturbations being varied.
+
+\lead{Relation to Rainich theory}
+Ferrando and S\'aez \cite{FS} reconstruct the Weyl tensor up to
+duality from $\cT$. Bergqvist and Lankinen
+\cite[Theorem~5 and Corollary~8]{BL} give a differential
+condition for a source-free representative when
+$\cT_{abcd}\cT^{abcd}\ne0$. Here existence is given. Comparing
+solutions avoids division by that invariant and covers type III.
+The distinction between twisting and twist-free rays has a
+parallel in the electromagnetic problem \cite{Torre}.
+
+\lead{A twisting wave}
+For the type N gravitational hopfion \cite[Eqs.~(23)--(25)]{Hopf},
+the spatial ray direction at $t=0$ is
+$\mathbf n=(2z,1,-2x)+O(r^2)$ near the origin in the cited
+coordinates. There $\mathbf n\cdot(\nabla\times\mathbf n)=4$,
+so the spatial pullback of $k\wedge\dd k$ is nonzero.
+Theorem~\ref{th:finite} thus applies locally even though the
+field is null throughout.

@@ -1,0 +1,87 @@
+\subsect{From the local tensor to a finite-ball entropy}\label{sub:worked}
+
+\lead{Recovering a representative}
+Factor the Hermitian product locally using a nonzero diagonal entry
+and call the resulting spinor $\Phi$. To obtain
+$\Psi=e^{\ii\chi}\Phi$ off the type N locus solve
+\[
+ \Phi_{ABCD}\partial^{AA'}\chi=\ii\partial^{AA'}\Phi_{ABCD}.
+\]
+The kernel argument gives a unique gradient. Local integrability
+follows from the existence of the packet. On a twisting type N
+patch the algebraic equation leaves a multiple of $k$ free.
+Writing $\dd\chi=b+f k$, exterior differentiation gives
+$k\wedge\dd b+f k\wedge\dd k=0$, fixing $f$ wherever the twist
+is nonzero. These operations require spatial and temporal
+derivatives of the data.
+
+\lead{An exact example}
+Every step of the following example uses rational arithmetic.
+Fix a length $L_0$ and a curvature unit $a$.
+Use coordinates in units of $L_0$ and write $Z$ below in units
+of $a$. The target has $p=0$, $R=L_0$ and rest velocity.
+We assume here that $Z$ is affine on a larger diamond.
+This assumption makes nine events sufficient for this example.
+
+\lead{Generating the data}
+With $Q$ from \eqref{eq:axis}, put $m_3=e_1-\ii e_2$,
+$m_1=e_2-\ii e_3$ and $s_j=t-x_j$. Use
+\begin{equation}\label{eq:worked}
+ Z=Q+\ii s_3\,m_3\otimes m_3+
+         (1+\ii)s_1\,m_1\otimes m_1 .
+\end{equation}
+For $\epsilon_{0123}=1$ the vacuum equations in this convention
+are $\partial_iZ_{ij}=0$ and
+$\dot Z_{ij}=\ii\epsilon_{ikl}\partial_kZ_{lj}$.
+Both traveling terms obey them. The field has nonconstant
+polarization and $\zeta=6+6(1+\ii)s_1+2(1-\ii)s_1s_3$.
+At the origin and at the eight events $\pm e_\mu$, measure the
+26 leading areas from the octant set of Section~\ref{sub:sample}.
+Only these $9\times26$ numbers enter the inversion. Two columns of
+the input, with $u_\parallel=(5e_0+3e_3)/4$, are
+\[
+\begin{array}{c|rr}
+p&\sA_p(e_0)/a^2&32\sA_p(u_\parallel)/a^2\\\hline
+0&36&1152\\
+ e_0&140&6643\\
+-e_0&68&4339\\
+ e_1&56&4375\\
+-e_1&128&6679\\
+\pm e_2&36&1152\\
+\pm e_3&64&1208
+\end{array}
+\]
+
+\lead{Inversion}
+Write $v=(Z_{11},Z_{22},Z_{12},Z_{13},Z_{23})$.
+Use \eqref{eq:polynomial} to recover $M=vv^\dagger$ at each event.
+Equivalently, polarize $2X(q)-(q^2)^2\Re\zeta$ as a Hermitian
+quadratic form in $v$, where $X(q)=C_{aqbq}C^a{}_{q}{}^b{}_{q}$.
+This gives the 25 matrix columns of the interpolation system
+after multiplication by seven. The last unknown is $\Re\zeta$.
+The centered differences of $M$ are exact first derivatives
+at the origin because $M$ is quadratic.
+
+The first component of $v$ is nonzero at the origin. In the local gauge
+$w=M_{\cdot1}/\sqrt{M_{11}}$ we obtain $Z(0)=Q$.
+Insert $\partial_\mu v=\partial_\mu w+\ii b_\mu w$ at zero into
+the vacuum equations. The unique solution is
+$b_\mu=(1,0,0,-1)$ in the order $t,x_1,x_2,x_3$.
+The recovered derivatives give
+$\|\dot Z\|^2=10$ and $\sum_i\|\partial_i Z\|^2=12$.
+Here $\|Z\|^2=Z_{ij}\bar Z^{ij}$ counts off-diagonal entries twice.
+
+\lead{Entropy}
+For affine curvature the angular expansion terminates at degree
+three. Using \eqref{eq:sym-grad} in \eqref{eq:jet-entropy} gives the
+exact answer for this profile,
+\begin{equation}\label{eq:worked-result}
+ \boxed{\quad\frac{S_{L_0}}{\kappa_{L_0}a^2}
+    =6\cdot6+\frac{8\cdot12-2\cdot10}{15}
+    =\frac{616}{15}.\quad}
+\end{equation}
+Keeping the central term alone gives $36$.
+Appendix~\ref{app:samples} describes the independent angular check.
+The exact nine-event answer uses affinity. For general
+smooth fields, Section~\ref{sec:discrete} gives a finite-data
+estimate under quantitative regularity and gap assumptions.

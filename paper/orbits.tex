@@ -1,0 +1,62 @@
+\subsect{Two waves along their modular orbits}
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=\linewidth]{orbit.pdf}
+\caption{Modular evolution in $D=5$.
+\textbf{(a)} The two area deficits start equal and approach
+different entropies, in units of the common initial deficit.
+\textbf{(b)} The tensor deficit stays below the entropy. It crosses
+the transported four-bin and optimal Fisher levels at
+$|\tau|\simeq0.43$ and $0.93$, respectively.}\label{fig:orbit}
+\end{figure*}
+
+For the equal-area family \papereqref{eq:matched-pair}, both
+profiles have degree two and the same radial dependence. Put
+$D_\tau=D_R[(h_\theta)_\tau]$ and $S=S_R[h_\theta]$.
+Their signed gaps acquire the same factor $b(\tau)$. Hence
+\begin{equation}\label{eq:finite-orbit}
+ \begin{aligned}
+ D_\tau&=b(\tau)D_0+\big(1-b(\tau)\big)S,\\
+ S&=\frac{D_\tau-b(\tau)D_0}{1-b(\tau)}\quad(\tau\ne0).
+ \end{aligned}
+\end{equation}
+One additional modular time resolves the ambiguity for this
+family. In five dimensions the integral in \eqref{eq:example-orbit}
+reduces to $b=(10w+4w^2+w^3)/15$ with
+$w=\operatorname{sech}^2(\tau/2)$. Figure~\ref{fig:orbit} shows how the two
+deficits separate.
+
+\lead{When a measurement can certify the violation}
+For $T$ alone the ratio $D_\tau/S=1-\delta_2 b(\tau)$ is less
+than one at every finite rapidity. Modular evolution maps the set of measurements onto itself,
+so the optimal Fisher information stays constant along the orbit. By \eqref{eq:ratio} and
+\papereqref{eq:family},
+\begin{equation}\label{eq:fraction}
+ f_D:=\frac{\mF_{\max}}{2S}
+ =\frac{D+3}{\pi}\left[
+ \frac{\Gamma((D+3)/2)}{\Gamma((D+4)/2)}\right]^2
+ \longrightarrow\frac{2}{\pi}.
+\end{equation}
+Proposition~\ref{prop:test} gives $f_D>1-\delta_2$. Strict log
+convexity of $\Gamma$ at $(D+4)/2$ gives
+$f_D<2(D+4)/[\pi(D+3)]<1$. There is therefore a unique
+$\tau_*>0$ with $b(\tau_*)=(1-f_D)/\delta_2$. For
+$|\tau|\ge\tau_*$ no fixed single-copy Fisher test certifies
+$D_\tau<S$ via \eqref{eq:fourobs}. Below it the optimal observable,
+transported along with the state, does so.
+
+In $D=5$, $f_5=8192/(1225\pi^2)$ and $\tau_*\simeq0.9298$.
+The particular four-bin test of Section~\ref{sec:meter},
+transported by the same automorphism, stops certifying the
+violation at $|\tau|\simeq0.4299$. This earlier value depends
+on the binning.
+
+The threshold $\tau_*$ also applies per copy to a fixed finite
+number of independent copies, even with collective measurements.
+The optimal score in \eqref{eq:score} becomes the sum of the
+transported scores on the copies. Its variance is additive by
+independence and zero vacuum mean. The Cauchy--Schwarz bound
+in Section~\ref{app:optimal} then gives the same maximum Fisher
+information per copy. This statement concerns the quadratic
+coefficient at $\lambda=0$ for a fixed experiment.

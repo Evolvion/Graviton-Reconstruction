@@ -1,0 +1,88 @@
+\subsect{Sharpness at each angular degree}\label{sec:bounds}
+
+\begin{table*}[!tb]
+\caption{Ratios $D_R/S_R$ at degree $\ell$. Static refers to the amplitude
+$z\propto r^\ell$, $\dot z=0$ in the ball. Only the scalar
+infimum for $n>2$ is unattained.}\label{tab:sector}
+\centering
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{lccc}
+\toprule
+Type & Infimum & Static profile & Supremum\\
+\midrule
+Tensor ($n>2$) & $1-\delta_\ell$ & $1-\delta_\ell$ & $1$\\[3pt]
+Vector & $1$ & $1+\delta_\ell$ & $1+\delta_\ell$\\[3pt]
+Scalar & $1$ & $1+(n-2)/(2\ell+n)$ & $1+(n-1)/(2\ell+n+1)$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+At fixed angular degree $\ell\ge2$ let $\delta_\ell=n/(2\ell+n)$.
+For $S_R>0$ the attainable ratios are exactly
+\begin{equation}\label{eq:degree}
+ \frac{D_R}{S_R}\ \in\
+ \begin{cases}
+ [1,\,1+\delta_\ell] & D=4,\\
+ [1-\delta_\ell,\,1+\delta_\ell] & D\ge5 .
+ \end{cases}
+\end{equation}
+\begin{proof}[Proof of Theorem~\ref{th:dimension}]
+Complete the radial square using $N(R)=0$, $N'=-r/R$ and regularity
+at the center. For each profile,
+\begin{equation}\label{eq:radial-square}
+ \cE[z]=
+ \int_0^R Nr^n\left[\dot z^2+
+       \left(z'-\frac\ell r z\right)^2\right]\dd r
+        +(\ell+n/2)\cB[z].
+\end{equation}
+It follows at once that the tensor and vector ratios are bounded
+by $1-\delta_\ell$ from below and $1+\delta_\ell$ from above,
+respectively. The outer endpoints require $z\propto r^\ell$ and
+$\dot z=0$. Pure velocity data give ratio one in either sector.
+
+For scalar type, $\dot z=-(\dr+\ell+n+1)q_z$. Expanding both
+squares and integrating the cross term gives
+\begin{equation}\label{eq:velocity-square}
+ \int_0^R Nr^n\dot z^2\,\dd r
+  =\int_0^R Nr^n\big[(\dr-\ell)q_z\big]^2\,\dd r
+       +(2\ell+n+1)\cQ[z].
+\end{equation}
+For displacement alone and velocity alone, respectively, the
+fractional excess $(D_R-S_R)/S_R$ is bounded by the first and
+second numbers in
+\[
+ \frac{n-2}{2\ell+n}
+   <\frac{n-1}{2\ell+n+1}
+   <\frac n{2\ell+n}=\delta_\ell .
+\]
+The scalar excess is the entropy-weighted average of the
+two separate excesses. The maximum is reached by
+$z=0$, $\dot z\propto r^\ell$. For $n>2$ the scalar gap is
+strictly positive at nonzero entropy, with infimum zero for the
+fractional excess. For example take a fixed smooth bump in an
+interior annulus times $\sin(kr)$, with zero velocity, and send
+$k\to\infty$. At $n=2$ every zero-velocity scalar profile has
+zero gap.
+
+All the stated data admit smooth packet realizations by
+Appendix~\ref{app:extension}. Distinct angular modes add in both forms, so
+superposing extremizers fills each interval. For $n=2$
+the tensor sector is absent. Taking the largest $\delta_\ell$,
+at $\ell=2$, gives \eqref{eq:global}. When $S_R=0$ all the
+local mode data vanish and \eqref{eq:gap} gives $D_R=0$.
+\end{proof}
+
+At fixed $D$ both endpoints approach one as $\ell$ increases.
+The largest uncertainty comes from the quadrupole.
+
+\lead{The converse ambiguity}
+In $D\ge5$ rescale $V_3$ in \eqref{eq:matched-pair} to
+$\widetilde V=\sqrt{D/2}\,V_3$. The two modes $T,\widetilde V$
+now have equal entropy and their area deficits differ by the
+factor $D/2$. In fact both normalized profiles are multiples of
+$r^2$ with equal magnitude and zero time derivative. Up to a
+sign, the unitary interchanging these two scalar copies in
+Lemma~\ref{lem:local} preserves the vacuum and the centered
+diamond algebra. It exchanges the two displacements there.
+Thus a symmetry of the centered vacuum algebra
+can change the stationary area.

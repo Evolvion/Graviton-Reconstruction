@@ -1,0 +1,87 @@
+\sect{Smooth packets and vacuum extensions}\label{app:extension}
+
+The local curvature argument used no inverse radial operator.
+For preparation we are free to extend outside the diamond. We
+show that the smooth mode data used in the proof come from
+smooth TT packets.
+
+\lead{Lifting the radial data}
+Treat each scalar amplitude as a coefficient of $Y_\ell$, each
+vector amplitude as a coefficient of the Cartesian $\cV_i$, and
+each tensor amplitude as a coefficient of $\cT_{ij}$. All have
+componentwise degree $\ell$. Orthogonal projection onto any one
+of these families preserves smoothness at the center. In fact it
+acts within each scalar angular degree, commutes with the
+componentwise Laplacian and is bounded on every spatial Sobolev
+space by the angular Fourier decomposition. A common radial
+cutoff outside a slightly larger ball thus gives smooth compact
+data $c,\dot c,v,\dot v,f,\dot f$ in this sense.
+
+For the first two metric potentials in \eqref{eq:potentials}
+solve on the initial slice
+\begin{equation}\label{eq:lifting}
+ \Delta_\ell A=-2c,\quad \Delta_\ell\dot A=-2\dot c,\quad
+ \Delta_\ell B=-2\dot v,\quad \dot B=-2v .
+\end{equation}
+Use the Newton potential componentwise, then cut off the potentials
+beyond a larger ball. The convolution preserves the angular
+families. Reconstruct $h,\dot h$ by \eqref{eq:divergence} on
+$r>0$ with radial entries $A/r^2$, $B/r$, tensor entry $f$
+and their velocities. These data are TT by construction and
+have the required curvature in the ball. Finite propagation
+then gives the desired displacements throughout the diamond.
+
+\lead{Regularity at the center}
+For clarity, the divisions by $r$ in this construction are
+removable. On the punctured ball the TT tensor $\Delta^j h$
+has potentials $\Delta_\ell^j A,\Delta_\ell^j B,\Delta_\ell^j f$.
+This follows by commuting the contractions with $\Delta$ as in
+\eqref{eq:wave}, and by the componentwise eigenvalue of $\cT$.
+All these smooth potentials are $O(r^2)$ in every angular Sobolev
+norm, also after applying any fixed power of $\dr$, because
+degrees zero and one are absent. Angular inversion in
+\eqref{eq:divergence} thus gives $\Delta^j h=O(1)$ and
+$\partial\Delta^j h=O(r^{-1})$. Integration by parts across a
+sphere of radius $\epsilon$ has boundary error
+$O(\epsilon^{n-1})$. Each next Laplacian is therefore the
+distributional one across the center. Interior elliptic regularity
+for all $j$ gives smoothness, and the same proof applies to
+$\dot h$. Compact smooth data have finite one-particle norm for
+$d\ge3$.
+
+\lead{A direct cutoff for plane waves}
+For \eqref{eq:pulse} and \eqref{eq:null-metrics} one can preserve
+the TT metric data themselves. For each of $h,\dot h$ take a
+fourth primitive $F_{ij}$ in $x_3$ on the initial slice, preserving
+the transverse polarization, and multiply it by a smooth cutoff
+equal to one near a larger ball. With $L_{ij}=\delta_{ij}\Delta-
+\partial_i\partial_j$ use the compact data
+\[
+  \left(L_{ik}L_{jl}-\frac1{d-1}L_{ij}L_{kl}\right)F_{kl}.
+\]
+These are TT since $\partial_i L_{ij}=0$ and $L^2=\Delta L$.
+Where the cutoff is one the result is $\partial_3^4F_{ij}$,
+as required.
+
+\lead{Second order}
+A local second-order extension in any dimension
+can be made in linear harmonic gauge for $k$. Put
+$T_{ab}=-[\lambda^2]G_{ab}(\eta+\lambda h)$, where $G_{ab}$
+is the Einstein tensor. The Bianchi identity gives
+$\partial^aT_{ab}=0$. For $v_{ab}=k_{ab}-\eta_{ab}\tr k/2$
+solve $\Box v=-2T$ with
+\[
+ \begin{gathered}
+ v_{00}=U,\quad v_{0i}=v_{ij}=\dot v_{0a}=0,\quad
+ \dot v_{ij}=V_{ij},\\
+ \Delta U=-2T_{00},\quad \partial_iV_{ij}=2T_{0j}.
+ \end{gathered}
+\]
+The Poisson equation is local on a larger ball, and one can
+take $V$ diagonal by integrating in the corresponding coordinate.
+The gauge divergence $\partial^a v_{ab}$ satisfies the free wave
+equation. Its value vanishes initially and the two constraints on
+$U,V_{ij}$ make its time derivative zero. Thus the linearized
+Einstein tensor of $k$ equals $T$. When the initial velocity of
+$h$ vanishes, $T_{0j}=0$ initially and we can take $V_{ij}=0$,
+giving a time-symmetric initial slice.

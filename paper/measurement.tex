@@ -1,0 +1,157 @@
+\sect{The central curvature measurement}\label{app:optimal}
+
+We prove Proposition~\ref{prop:test} using only the area calculation
+in Appendix~\paperref{app:area} and the graviton vacuum. The local
+scalar decomposition is unnecessary for this test.
+
+\subsect{An independent calculation of the area}
+
+The curvature symmetries imply \papereqref{eq:tangent}, transversality,
+tracelessness and $\Delta h=0$. This static free solution has
+$C^{(1)}_{ijkl}=W_{ijkl}$ and every temporal curvature component
+zero.
+
+With $\mathbf u$ a unit spatial vector, put
+$T_{ij}(\mathbf u)=W_{iajb}u^a u^b$ and
+$A_W^2=\int_{S^{d-1}}|h(\mathbf u)|^2\,\dd\Omega$.
+The fourth angular moment is the sum of the three metric pairings
+divided by $d(d+2)$. In $|T|^2$ the trace pairing vanishes and the
+others give $|W|^2$ and $|W|^2/2$ by the cyclic identity. Thus
+\begin{equation}\label{eq:angular}
+ \frac1{\Omega_{d-1}}\int |T|^2\,\dd\Omega
+ =\frac{3|W|^2}{2d(d+2)},\qquad
+ A_W^2=\frac{\Omega_{d-1}|W|^2}{6d(d+2)} .
+\end{equation}
+Since $\Delta |h|^2=2|\partial h|^2$, the angular integral of
+$|\partial h|^2$ is $2(d+2)A_W^2 r^2$. Equation~\papereqref{eq:tensor-area}
+now gives
+\begin{equation}\label{eq:static-area}
+ G_D\hbar D_R=
+ \frac{A_W^2R^{d+3}}{16(d+4)}
+ =\frac{\Omega_{d-1}|W|^2R^{d+3}}{96d(d+2)(d+4)} .
+\end{equation}
+
+\lead{A finite-energy preparation}
+Multiply the spatial data by a smooth radial cutoff equal to one
+near $\overline B_R$ and zero at large radius. Radial tangency
+preserves the divergence constraint. Zero initial velocity and
+finite propagation reproduce \papereqref{eq:profile} in the diamond.
+The initial slice can be time symmetric through second order by
+Appendix~\paperref{app:extension}. Only the linearized field needs to be
+static in the diamond.
+
+\subsect{Signal and vacuum fluctuations}
+
+Use the vacuum measure following \papereqref{eq:action}. On a plane mode
+of polarization
+$e_{ij}$ the contraction with $W$ gives
+$2k^2T_{ij}(\mathbf k/k)e_{ij}$. Since $\Pi T=T$,
+\eqref{eq:angular} gives, for $\widehat g(k)=\int e^{\ii kt}g(t)\,\dd t$,
+\begin{equation}\label{eq:spectrum}
+ \begin{aligned}
+ \langle Z(g)^*Z(g)\rangle_0
+ &=a_d\int_0^\infty k^{d+2}|\widehat g(k)|^2\,\dd k,\\
+ a_d&=\frac{96\pi G_D\hbar\,\Omega_{d-1}}
+                 {(2\pi)^d d(d+2)} .
+ \end{aligned}
+\end{equation}
+
+The window integral and transform for $p>0$ are
+\[
+ \begin{gathered}
+ I_{\sigma}=\int w(x)\,\dd x
+      =\frac{\sqrt\pi\,\Gamma(\sigma+1)}{\Gamma(\sigma+3/2)},\\
+ \widehat w(p)=\sqrt\pi\,\Gamma(\sigma+1)
+       (2/p)^{\sigma+1/2}J_{\sigma+1/2}(p).
+ \end{gathered}
+\]
+Using $\int_0^\infty J_\alpha(p)^2\,\dd p/p=1/(2\alpha)$
+for $\alpha>0$ gives
+\[
+ \int_0^\infty p^{2\sigma}|\widehat w(p)|^2\,\dd p
+ =\frac{\pi\,2^{2\sigma}\Gamma(\sigma+1)^2}{\sigma+1/2}
+ =\pi\Gamma(2\sigma+1)I_{\sigma} .
+\]
+The Bessel integral follows by integrating the Wronskian of the
+equations of orders $\alpha$ and $\beta$, then taking $\beta\to\alpha$.
+The Gaussian outcome of $Y$ has mean $\lambda m$ and variance $V_0$,
+where
+\begin{equation}\label{eq:noise}
+ m=R|W| I_{\sigma},\qquad
+ V_0=a_d R^{-d-1}\pi\Gamma(2\sigma+1)I_{\sigma} .
+\end{equation}
+
+The spectral norm in \eqref{eq:spectrum} is finite for this window.
+First shorten the window slightly and smooth it in time. Dilations
+and mollification are continuous in that norm. For each interior
+window, spatial mollification approaching the central line converges
+by rapid Fourier decay. The spatial support can be kept inside the
+diamond. The means converge as well. Strong continuity of the Weyl
+operators puts the spectral projections of $Y$ in $\cA(\cO_R)$.
+
+\subsect{Finite outcomes}
+
+Using the gamma duplication formula in \eqref{eq:static-area}
+and \eqref{eq:noise} gives \eqref{eq:ratio}. Its lower bound uses
+strict log convexity, $\Gamma(x+1/2)^2<\Gamma(x)\Gamma(x+1)$.
+Keep only which of four intervals contains $Y/\sqrt{V_0}$, using
+thresholds $-1,0,1$. Let $\varphi$ be the standard normal density
+and $p=\int_1^\infty\varphi(x)\,\dd x$. The two outer probabilities
+at the vacuum are $p$, the two inner ones $1/2-p$. Differentiating
+them with respect to the mean shift gives
+\begin{equation}\label{eq:binning}
+ \frac{\mF_4}{\mF_Y}
+ =2\left[\frac{\varphi(1)^2}{p}
+  +\frac{\big(\varphi(0)-\varphi(1)\big)^2}{1/2-p}\right]
+ =0.88244675\ldots .
+\end{equation}
+For example, bounding $\int_0^1 e^{-x^2/2}\dd x$ by the alternating
+Taylor sums through $x^{10}$ and $x^{12}$ already gives a fraction
+above $0.882$. In $D=5$ we have $\rho_5=2048/(175\pi^2)$.
+For $D\ge6$ the lower bound in \eqref{eq:ratio} suffices.
+Thus $\mF_4/2>D_R$ throughout.
+
+Two simpler binnings work in higher dimensions. For a threshold at
+zero and for two thresholds at $\pm a$, respectively, the fractions
+are
+\begin{equation}\label{eq:fewer}
+ \begin{gathered}
+ \frac{\mF_2}{\mF_Y}=\frac2\pi,\\
+ \frac{\mF_3}{\mF_Y}=
+ \frac{2\varphi(a)^2}{\int_a^\infty\varphi(x)\,\dd x}
+ =0.80975295\ldots\quad(a=3/5).
+ \end{gathered}
+\end{equation}
+The central bin has zero derivative by symmetry. The same Taylor
+bounds give $\mF_3/\mF_Y>0.809$. By \eqref{eq:ratio},
+$0.809(D+2)/(2\pi)>1$ for $D\ge6$, and $(D+2)/\pi^2>1$ for
+$D\ge8$. The probabilities and their first derivatives converge
+under the interior approximation above, so all strict violations
+persist for smooth tests. These are sufficient bin counts for this
+observable. The optimum over arbitrary measurements with a prescribed
+number of outcomes remains open.
+
+The resulting ratios appear in Table~\ref{tab:meter}.
+
+\lead{Five-dimensional check}
+In four spatial coordinates set
+$a=x_1\dd x_2-x_2\dd x_1$, $b=x_3\dd x_4-x_4\dd x_3$
+and $h=A_0(a\otimes b+b\otimes a)$, with $A_0$ of dimension
+inverse length squared. Here $|W|^2=48A_0^2$ by \eqref{eq:angular}.
+The window is $(1-x^2)^3$ on $[-1,1]$.
+Direct integration gives $I_3=32/35$ and
+$\int_{-1}^{1}|w'''|^2\dd x=4608/7$. Parseval in
+\eqref{eq:spectrum} then gives
+\[
+ G_5\hbar D_R=\frac{\pi^2}{192}A_0^2R^7,\qquad
+ G_5\hbar\,\frac{\mF_Y}{2}=\frac{32}{525}A_0^2R^7 .
+\]
+One can also check the area directly. On the time-symmetric slice
+take $k_{ij}=A_0^2r^4\delta_{ij}/18$. This solves the constraint
+through second order, since $\cR^{[2]}[h]=4A_0^2r^2=-\cR'[k]$.
+The angular average of $|h|^2$ is $A_0^2r^4/3$. The averaged relative
+volume element therefore changes by $\lambda^2 A_0^2r^4/36$,
+whereas the averaged area element on a coordinate sphere has
+zero quadratic change. Restoring the volume shifts its coordinate
+radius by $-\lambda^2 A_0^2R^5/288$ through this order. The resulting
+area loss gives the same coefficient $\pi^2/192$.

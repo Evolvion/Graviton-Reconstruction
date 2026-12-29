@@ -1,0 +1,107 @@
+\sect{Beyond four dimensions}\label{sec:higher}
+
+Without the four-dimensional phase argument, can the local area
+data determine the actual curvature? There are three different
+questions. A derivative can have full rank at a tensor, the data
+can distinguish that tensor from every other one up to sign, or
+one can recover entropy using data at many events. We separate
+these statements.
+
+\subsect{An open set in five dimensions}
+
+At one event consider the quartic map on real Weyl tensors
+\begin{equation}\label{eq:jacobi}
+ \mathcal X(C)(q)=X(q)=E(q)_{ab}E(q)^{ab},\qquad E(q)_{ab}=C_{aqbq}.
+\end{equation}
+For $D\ge5$ the leading areas at all velocities determine $X$.
+Indeed, Theorem~\ref{th:observer} gives $E^2$ in each frame,
+and homogeneity extends the result to all $q$. Conversely
+$\Box_q X=6J(q)$ and $\Box_q J=2I$ as shown in
+Section~\ref{sec:observers}. Thus $X$ determines all the leading
+areas via \eqref{eq:invariants}. This is a finite-dimensional
+question about a single tensor.
+
+\begin{proposition}[Five-dimensional recovery]\label{prop:five}
+There is a nonempty open set of five-dimensional Weyl tensors
+for which the leading area data determine the tensor up to sign
+among all real Weyl tensors. If an analytic packet on a connected
+open $U$ takes a value in this set at one point, its leading
+areas throughout $U$ determine every finite-diamond entropy in
+$U$ within the analytic class.
+\end{proposition}
+
+\begin{proof}
+\textit{Find all competitors at a special tensor.}
+In a fixed frame take a purely spatial Weyl tensor on $\mathbb R^4$.
+Every competitor is purely spatial in that frame, since
+Theorem~\ref{th:observer} recovers $E^2=H^2=0$.
+With $e^{ij}=\dd x_i\wedge\dd x_j$, use the triples
+\[
+ I^\pm=(e^{12}\pm e^{34},\,e^{13}\pm e^{42},\,e^{14}\pm e^{23}).
+\]
+Write $W(A,B)$ for the spatial Weyl tensor
+\[
+ W_{ijkl}=A_{\alpha\beta}I^+_{\alpha,ij} I^+_{\beta,kl}
+           +B_{\alpha\beta}I^-_{\alpha,ij} I^-_{\beta,kl}
+\]
+with $A,B$ real symmetric trace-free $3\times3$ matrices.
+These are the two Hodge blocks. Each expression is trace-free
+and obeys the cyclic identity. Independence and the count
+$5+5=10$ give all spatial Weyl tensors.
+
+For a spatial unit vector $x$, both triples $I^\pm_\alpha x$
+are orthonormal bases of $x^\perp$. The relative rotation
+$O(x)$ runs through $SO(3)$ as $x$ runs through $S^3$.
+Indeed, identifying $x$ with a unit quaternion, the two triples
+are, up to common signs, multiplication by the three imaginary
+units on opposite sides. The change of basis is quaternionic
+conjugation. Thus the measured polynomial gives
+\[
+ X(0,x)=\|A\|^2+\|B\|^2+2\langle A,O(x)B O(x)^t\rangle .
+\]
+The mean gives the first two terms. The remaining matrix
+coefficient determines $A\otimes B$ by orthogonality of matrix
+coefficients of the irreducible degree-two spherical harmonics.
+Explicitly, in an orthonormal basis the rotation matrices
+$\rho(O)$ on this five-dimensional space satisfy
+$\int\rho_{ij}\rho_{kl}\,\dd O=\delta_{ik}\delta_{jl}/5$
+for Haar probability measure.
+
+Set $A=\mathrm{diag}(1,1,-2)$ and take
+$C_0=W(A,3A)$ and $C_1=W(3A,A)$. Equality of the product forces
+the two blocks to be $sA,3A/s$. Equality of the norm sum gives
+$s^2+9/s^2=10$. Thus the entire real fiber is
+$\{\pm C_0,\pm C_1\}$.
+
+\textit{Separate the two branches.}
+Let $e$ be the purely electric Weyl tensor with
+$E_{13}=E_{31}=E_{24}=E_{42}=2$ and other electric entries zero.
+For spatial $W$ put $K_W(E)_{ij}=W_{ikjl}E_{kl}$. Using
+\eqref{eq:weyl-decomp} in \eqref{eq:jacobi} gives
+\[
+ \mathrm d\mathcal X_W[e](t,x)
+   =2(t^2+|x|^2/2)\,x^t K_W(E)x .
+\]
+The spatial blocks give $K_{C_0}(E)=-10E$ and $K_{C_1}(E)=2E$.
+Hence $\mathrm d\mathcal X_{C_0}[e]=-5\,\mathrm d\mathcal X_{C_1}[e]$.
+
+At both tensors the derivative has rank 35, as verified below.
+Project to 35 independent output coordinates at $C_1$ and
+invert locally. Any competitor near $C_1$ for $C_0+\epsilon e$
+must be $C_1-5\epsilon e+O(\epsilon^2)$. Its rest electric norm
+squared would be $25\epsilon^2 E^2+O(\epsilon^3)$, whereas the
+data prescribe $\epsilon^2 E^2$. This excludes that branch and
+its negative for sufficiently small nonzero $\epsilon$.
+
+There are no other branches. The leading rest area
+\eqref{eq:constant} is a positive definite quadratic form, so
+competitors for convergent data stay bounded. Any sequence as
+$\epsilon\to0$ has a subsequence limiting to one of the four
+tensors above. Local injectivity at $\pm C_0$ leaves only the
+original tensor and its negative. Full rank persists under small
+perturbations, so the same compactness and local inversion give
+an open set. For an analytic field taking a value in that set,
+the sign is constant on a small neighborhood and the identity
+theorem extends it throughout $U$. The entropy is quadratic in
+the local curvature.
+\end{proof}

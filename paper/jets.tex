@@ -1,0 +1,88 @@
+\sect{The next small-ball coefficient in four dimensions}\label{app:jets}
+
+This appendix proves \eqref{eq:null-jet} and the finite
+example \eqref{eq:worked-result}. All tensors on the right below
+are evaluated at the central event. Write
+$P_{ijk}=\partial_{(i}Z_{jk)}$ with unit-weight symmetrization.
+This is trace-free by the divergence constraint.
+For a complex tensor the squared norm includes conjugation.
+The curl equation gives
+\begin{equation}\label{eq:sym-grad}
+ \|P\|^2=\|\nabla Z\|^2-\tfrac23\|\dot Z\|^2 .
+\end{equation}
+The contraction of the alternating tensors in
+$\|\operatorname{curl} Z\|^2$ gives $\|\nabla Z\|^2$ minus
+$\partial_i\bar Z_{jk}\partial_j Z_{ik}$. In the symmetrized
+square this cross term has weight $2/3$.
+
+\lead{The angular terms}
+Combine the two amplitudes \eqref{eq:doublet} into
+$z=z_{\rm S}+\ii z_{\rm V}$. On writing $x=r\nu$, the
+degree-two part of $x^ix^jZ_{ij}(x)$ through fourth order is
+$r^2\nu^i\nu^j(Z_{ij}+r^2\Delta Z_{ij}/14)$.
+To see the factor, apply the spatial Laplacian to the quartic
+Taylor term. Transversality and tracelessness leave
+$x^ix^j\Delta Z_{ij}$, and $\Delta_2 r^4=14r^2$.
+The cubic term is $r^3P_{ijk}\nu^i\nu^j\nu^k$.
+Using the fourth and sixth moments on $S^2$ gives
+\[
+ \begin{aligned}
+ \sum_m |z_{2m}|^2&=\frac{\pi r^4}{180}
+          \left\|Z+\frac{r^2}{14}\Delta Z\right\|^2+O(r^8),\\
+ \sum_m |z_{3m}|^2&=\frac{\pi r^6}{2100}\|P\|^2+O(r^8).
+ \end{aligned}
+\]
+The same linear projections apply before radial or time
+differentiation. Higher degrees start at order $r^4$ in the
+amplitude. Orthogonality removes all cross terms of opposite
+parity.
+
+\lead{Entropy for general curvature}
+Let $H=\Re(\bar Z^{ij}\Delta Z_{ij})$. With
+$\int_0^R N r^j\dd r=R^{j+2}/[(j+1)(j+3)]$,
+\eqref{eq:energy} gives
+\begin{equation}\label{eq:jet-entropy}
+ \frac{S_R}{\kappa_R}=6\mathcal U+R^2
+  \left(\tfrac23 H+\tfrac8{15}\|P\|^2+\tfrac29\|\dot Z\|^2\right)+O(R^4).
+\end{equation}
+The three terms come from the degree-two radial cross term, the
+cubic profile and the degree-two velocity. For affine curvature
+the displayed expression has zero remainder and $H=0$.
+Using $\ddot Z=\Delta Z$ and \eqref{eq:sym-grad} gives the
+second line of \eqref{eq:null-jet} even away from type N.
+
+\lead{Area for null curvature}
+Locally $Z$ is a scalar times $m\otimes m$, with $m\cdot m=0$.
+Since $m\cdot\partial_\mu m=0$, the complex bilinear contractions
+$\partial_\mu Z:\partial_\nu Z$ vanish. So do $Z:\Delta Z$
+and $P:P$, the latter by the bilinear version of
+\eqref{eq:sym-grad}. The real and imaginary parts thus contribute
+equally to each norm and radial cross term above. The degree-two
+velocity gives $q_z=-\dot z/7$ to leading order in
+\eqref{eq:primitive}. Hence the vector and scalar terms in
+\eqref{eq:gap} give
+\[
+  \sA_2-\sS_2=\tfrac19 H+\tfrac1{15}\|P\|^2+
+                                 \tfrac1{63}\|\dot Z\|^2 .
+\]
+Substitute \eqref{eq:sym-grad}, $\Delta\mathcal U=2H+2\|\nabla Z\|^2$
+and $\ddot{\mathcal U}=2H+2\|\dot Z\|^2$. This proves the first
+line of \eqref{eq:null-jet}.
+
+\lead{Local realization of a vacuum spinor}
+For the local solutions in Sections~\ref{sec:finite} and
+\ref{sec:null}, apply Appendix~\ref{app:extension} to $c=c_E$
+and $v=c_B/\sqrt L$. For $X=E,B$ the field $x^ix^jX_{ij}$
+solves the scalar wave equation by the traces and divergence.
+Its monopole and dipole vanish by the divergence theorem applied
+to $X_{ij}x^j$ and $x^aX_{ij}x^j$ on each ball. In the latter
+case the volume integral of $X_{aj}x^j$ vanishes by integrating
+$\partial^j[(r^2-R^2)X_{aj}/2]$ on the ball of radius $R$.
+
+To check uniqueness on the initial slice, subtract the lifted
+solution. The two radial contractions and their velocities vanish.
+Hence $X_{rr}=0$ and the angular one-form $X_{rA}$ has zero
+divergence by transversality and zero curl by the radial Bianchi
+evolution equation. It vanishes on $S^2$. The remaining angular
+block is TT and therefore also zero. Finite propagation gives
+the prescribed curvature in the smaller diamond.

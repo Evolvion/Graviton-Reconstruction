@@ -1,0 +1,161 @@
+\sect{Entropy of a plane wave}\label{app:null}
+
+\lead{An area bound in all dimensions}
+As in Appendix~\ref{app:area}, take $K_1=\dot h/2+\nabla^2\psi$.
+To prove \eqref{eq:null-bound}, integrate $N K_1^{ij}\partial_i\partial_j\psi$
+twice. The result is zero. The bulk term vanishes by transversality,
+tracelessness and the pure-trace Hessian of $N$. The boundary
+terms vanish by $N=(K_1)_{rr}=0$ at the rim. Thus
+\[
+  4\int N|K_1|^2\le\int N|\dot h|^2,\qquad
+  |\dot h|^2+|\partial h|^2=4a^2/\omega^2 .
+\]
+Drop the nonpositive boundary term in \eqref{eq:fixed-volume}
+and use $\int N=\Omega_{d-1}R^{d+1}/[d(d+2)]$. For the rim
+correction, \eqref{eq:theta} gives $|\theta|\le |a|(1+D/(\omega R))/(2\omega)$
+since $P$ and its derivative have operator norm one. The smallest
+eigenvalue $L-n$ in \eqref{eq:rim} is $D$. Parseval gives the
+second term in brackets. Every field has nonzero curvature in
+the diamond, hence positive entropy by Lemma~\ref{lem:local}
+and \eqref{eq:energy}.
+
+\lead{An arbitrary complex profile in four dimensions}
+Use the dimensionless variables of Section~\ref{sec:discrete}.
+The reference in \eqref{eq:profile-class} decouples by a
+quarter-turn, leaving the field $f(t-x_3)Y$. Choose any
+second primitive $q''=f$. With $x_3=r\cos\theta$ one has
+\[
+ x^i x^j Z_{ij}=\tfrac12 L_-^2 q(t-x_3),\qquad
+ L_-=e^{-\ii\phi}(-\partial_\theta+\ii\cot\theta\,\partial_\phi).
+\]
+On each zonal harmonic the two lowering operations supply
+$\sqrt{L(L-2)}$, killing degrees zero and one. They cancel
+the angular denominator in \eqref{eq:doublet}. Thus the
+normalized wave entropy is $2520/(16\pi)$ times the unit-ball
+scalar energy of $q(t-x_3)$ in degrees $\ell\ge2$.
+The energy here is \eqref{eq:energy} with squared moduli.
+
+Write $w(s)=1-s^2$. Integrating over the transverse disks,
+the energy of all degrees divided by $\pi$ is
+$\int_{-1}^1(w^2 |q'|^2/2+w|q|^2)\,\dd s$.
+For the two removed modes set
+\[
+ b_j(r)=\tfrac12\int_{-1}^1 y^j q(ry)\,\dd y
+ \quad(j=0,1).
+\]
+Their normalized angular coefficients are $\sqrt{4\pi}\,b_0$
+and $\sqrt{12\pi}\,b_1$ with axis $-e_3$.
+For the even and odd parts $q_e,q_o$ at $r$,
+\[
+ \begin{aligned}
+ r b'_0&=q_e-b_0,& r\dot b_0&=q_o,\\
+ r b'_1&=q_o-2b_1,& r\dot b_1&=q_e-b_0 .
+ \end{aligned}
+\]
+Insert these into \eqref{eq:energy}, using
+$|q_e-b_0|^2=|q_e|^2-(r|b_0|^2)'$ and
+$|q_o-2b_1|^2+2|b_1|^2=|q_o|^2-2(r|b_1|^2)'$.
+The removed energy divided by $\pi$ is
+\[
+ 4\int_{-1}^1 w |q|^2\,\dd s
+      -12\int_0^1 r^2(|b_0|^2+|b_1|^2)\,\dd r .
+\]
+The last integral is $\langle q,Jq\rangle/2$ with $J$ from
+\eqref{eq:profile-energy}. Indeed on $0<s,t<1$ the kernels
+for the even and odd parts obtained by reversing the order of
+integration are $1-\max(s,t)$ and $\min(s,t)-st$,
+respectively. These are $J(s,t)\pm J(s,-t)$.
+
+To eliminate the primitive, let $H$ have integral kernel
+$2J(s,t)^3/3$. Splitting its integral at $t=s$, differentiating
+twice and integrating the two cubic polynomials by parts gives
+\[
+ (Hq'')''=-\tfrac12(w^2 q')'-3wq+6Jq .
+\]
+The function $Hq''$ and its first derivative vanish at both
+endpoints. The energy left after subtraction, divided by $\pi$,
+is therefore $\langle q'',Hq''\rangle$. Multiplication by
+$2520/16$ gives \eqref{eq:profile-energy}. With $f(s)=e^{\ii x s}$
+integration at fixed $u=|s-t|$ gives
+\[
+ F(x)=\tfrac3{16}\int_0^2(2-u)^7\cos(xu)\,\dd u .
+\]
+Successive integrations by parts give \eqref{eq:null-response}.
+
+\lead{The first frequency correction to area}
+For the same exponential profile the zonal plane wave has
+coefficient $\ii^\ell\sqrt{4\pi(2\ell+1)}\,j_\ell(xr)$ up to
+phase, with $j_\ell$ the spherical Bessel function.
+The squared doublet norm at degree $\ell\ge2$ after applying
+the two lowering operations is therefore
+$\pi(2\ell+1)j_\ell(xr)^2/(4x^4)$. Here $R=1$ and
+$\omega=x$ in the scaled coordinates.
+The real and imaginary parts of the $|m|=2$ harmonic carry equal
+norms. In \eqref{eq:primitive} the identity
+$\partial_r(r^{\ell+2}j_{\ell+1}(\omega r))=\omega r^{\ell+2}j_\ell(\omega r)$
+replaces $j_\ell$ by $j_{\ell+1}/r$ in the norm of $q_z$.
+Thus \eqref{eq:gap} gives
+\[
+ \frac{D_R-S_R}{\kappa_R a^2}
+ =\frac{315}{x^4}\int_0^1\rho^2
+   \sum_{\ell\ge2}(2\ell+1)(j_\ell^2+j_{\ell+1}^2)(x\rho)\,\dd\rho .
+\]
+Using $j_2(y)=y^2/15-y^4/210+O(y^6)$ and $j_3(y)=y^3/105+O(y^5)$
+gives $1-23x^2/315+O(x^4)$. Adding
+$6-4x^2/15+O(x^4)$ from \eqref{eq:null-response}
+proves \eqref{eq:null-next}.
+
+\lead{Uniform separation of the wave pair}
+To complete Theorem~\ref{th:radius-limit} put $B(x)=x^2 F(x)$ and $C(x)=x^2\mathcal D(x)$.
+The identity $\sum_{\ell\ge0}(2\ell+1)j_\ell(y)^2=1$
+\cite[Eq.~10.60.12]{DLMF} puts the sum in the gap integral
+between zero and two. Since \eqref{eq:null-response}
+gives $0\le B(x)-(84-630/x^2)\le1890/x^4$, we obtain
+\begin{equation}\label{eq:bessel-bracket}
+ 84-\frac{630}{x^2}\le C(x)\le
+ 84-\frac{420}{x^2}+\frac{1890}{x^4}.
+\end{equation}
+The multiplier $m$ has opposite
+signs at the ends of each of $(6,7)$ and $(10,11)$.
+Choose zeros $z_1,z_2$ in these intervals respectively.
+The upper bound increases for $x>3$, so
+$C(z_1)<76.22$ and $C(z_2)>77.7$.
+This already proves uniform separation for sufficiently
+small radii since $W_z(\tau)=B(z/\tau)/C(z)$ and
+$B(\infty)=84$.
+
+To treat an arbitrary bounded range of radii, reindex the
+gap sum as $2-H_*(y)$. The unweighted sum of squares gives
+\cite[Eq.~10.60.11]{DLMF}
+\[
+\begin{aligned}
+ H_*(y)&=2\sum_{\ell\ge0} j_\ell(y)^2+4j_1(y)^2+3j_2(y)^2\\
+       &=\frac{\operatorname{Si}(2y)}{y}+4j_1(y)^2+3j_2(y)^2 .
+\end{aligned}
+\]
+Here $\operatorname{Si}(u)=\int_0^u(\sin t)/t\,\dd t$.
+Integrating the tail by parts gives
+$\operatorname{Si}(2y)=\pi/2+O(y^{-1})$
+\cite[Eq.~6.2.10]{DLMF}. Since $j_1,j_2=O(y^{-1})$,
+\[
+ I(x)=\frac{1}{x^3}\int_0^x y^2 H_*(y)\,\dd y
+     =\frac{\pi}{4x}+O(x^{-2}).
+\]
+Consequently the area has a nonzero term of order $x^{-3}$
+after rescaling,
+\[
+\begin{aligned}
+ C(x)&=B(x)+\frac{210-315 I(x)}{x^2}\\
+     &=84-\frac{420}{x^2}-\frac{315\pi}{4x^3}+O(x^{-4}).
+\end{aligned}
+\]
+For fixed $\tau\ge0$, $W_z(\tau)$ tends to one along the
+unbounded sequence of positive zeros of $j_3$. If all the ratios were equal,
+$B(z/\tau)=C(z)$ at every such zero, with $B(z/0)=84$.
+Yet $B(z/\tau)=84-630\tau^2/z^2+O_\tau(z^{-4})$.
+Equality would require $630\tau^2=420$ and then a matching
+$z^{-3}$ term, which is absent.
+Thus for each $\tau$ some pair has a nonzero difference.
+By continuity it retains at least half that difference in a
+neighborhood. A finite subcover of $[0,\gamma\rho_0]$ gives
+both the finite set of zeros and a uniform positive separation.

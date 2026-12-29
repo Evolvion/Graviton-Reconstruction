@@ -1,0 +1,195 @@
+\begin{abstract}
+How accurately can noisy areas of small spacelike balls
+determine the relative entropy of a coherent graviton in a
+finite causal diamond? We consider stationary balls at fixed
+proper volume to quadratic order in Einstein vacuum about
+Minkowski space. In four dimensions 17 generic observer
+velocities recover the local Bel--Robinson tensor. Every set
+of 15 and almost every set of 16 admit counterexamples.
+For curvature with bounded second derivatives and a uniform
+gap from zero and Petrov type N, we reconstruct the normalized
+entropy from $N$ events on spacelike patches with error
+$O(N^{-2/3}+\epsilon)$ for leading area coefficients accurate
+to $\epsilon$. The vacuum constraint recovers the polarization
+phase in a weak norm. Even perfect data on the target slice
+alone can fail. For deficits with absolute error $\sigma$,
+one probe radius gives a $\sigma^{1/4}$ contribution, and two
+radii give $\sigma^{2/5}$ with four bounded derivatives. We
+prove matching lower bounds for the prescribed grids and
+radii. For a known wave axis and reference tide of amplitude
+$\eta$, four transverse observers at one common radius give
+error $O(N^{-2}+\sqrt{\sigma/\eta})$ with only two bounded
+derivatives of the profile. The square-root noise exponent
+is optimal for these observers even if one can choose the
+radius and sample every center. Two waves can agree exactly
+in all four areas while differing in entropy at sixth order
+in the radius.
+\end{abstract}
+\maketitle
+\bookmarksetup{startatroot}
+
+\sect{What does an area measurement determine?}\label{sec:intro}
+
+Imagine a laboratory that can measure the area deficit of
+a small spacelike ball in any rest frame. The target is the
+relative entropy of one gravitational wave in a much larger
+causal diamond. A boost changes the electric and magnetic
+parts of the wave. It can reveal information hidden from a
+stationary laboratory. But even a complete set of boosts on
+one time slice can miss a change in the target entropy.
+
+We give a finite sampling protocol in four dimensions. It
+varies the velocities of the balls and also the spacelike
+planes on which their centers lie. On the grids of
+Theorem~\ref{th:noisy}, doubling the spatial resolution in
+three directions costs about eight times as many events and
+reduces the sampling term in the error bound by a factor of
+four. Proposition~\ref{prop:resolution} shows why this term
+survives even with noiseless readings.
+
+\lead{A worked measurement}
+For a known wave axis and a known constant tidal component
+in the same state, four transverse observers measure a
+weighted average of the unknown complex profile. A double
+integral of that profile gives the entropy. Section~\ref{sub:profiles}
+derives both formulas. The averaging bias in the measured
+profile is quadratic in the probe radius. By moving derivatives
+to the entropy kernel, Theorem~\ref{th:one-radius} reduces
+the bias in the target to sixth order. A spline on a mesh
+chosen from the error bound controls noise without requiring
+any extra observations. Theorem~\ref{th:radius-limit}
+shows why the sixth power is a limit. The averaging kernel
+erases certain frequencies. Waves at two such frequencies
+can have the same measured intensity yet contribute different
+amounts to the target entropy.
+
+\lead{Choosing observers}
+Seventeen is a generic identifiability threshold. For noisy
+data we give a linear design with 26 velocities spread across
+directions. In the two-patch trial of Section~\ref{sub:trial},
+this design reduces the first-order sensitivity of the recovered
+entropy to constant errors per velocity by a factor of 55
+relative to a design confined to one octant. The trial uses
+both leading coefficients and finite probes.
+
+\lead{The two inverse problems}
+Paper~I \cite{Companion} varies the incident waves in a fixed
+ball. Computing their relative entropy from the free theory
+isolates the effect of the quadratic gravitational source on
+the area. Here, in Paper~II, we impose the vacuum Einstein
+equation through that order and infer the entropy of an
+unknown state from areas alone. Both papers derive the
+four-dimensional comparison they use.
+
+\lead{The two quantities}
+Fix an event $p$ and a future unit timelike vector $u$. In adapted
+inertial coordinates let $B_R$ be the ball at $t=0$ and
+$\cO_R=\{(t,\mathbf x):|t|+|\mathbf x|<R\}$ its causal diamond.
+Write $d=D-1$, $n=d-1$, and let $\Omega_{d-1}$ be the area of
+the unit $S^{d-1}$. A free wave $h$ specifies a coherent
+displacement and the first variation in a vacuum family
+$g_\lambda=\eta+\lambda h+\lambda^2 k+O(\lambda^3)$. Set
+\begin{equation}\label{eq:definitions}
+ \begin{aligned}
+ S_R[h]&=[\lambda^2]S_{\cA(\cO_R)}(\omega_{\lambda h}\Vert\omega_0),\\
+ D_R[h]&=[\lambda^2]\,\frac{\Omega_{d-1}R^{d-1}-A_\lambda}{4G_D\hbar}.
+ \end{aligned}
+\end{equation}
+Here $[\lambda^2]$ means half the second derivative at zero.
+The von Neumann algebra $\cA(\cO_R)$ is
+generated by exponentials of real linearized Weyl smearings
+inside the flat diamond. Relative to the Minkowski vacuum $\omega_0$,
+the coherent state shifts the curvature mean by $\lambda C^{(1)}[h]$
+and preserves the covariance. We use Araki relative entropy
+\cite{Araki,BCDV} and natural logarithms.
+
+We vary the rim of area $A_\lambda$ and its spacelike filling
+at fixed proper volume $\Omega_{d-1}R^d/d$. The embedding
+obeys the stationarity conditions \eqref{eq:stationarity} through
+first order, with the volume fixed through second order.
+The center, frame and quantum diamond stay fixed as the geometric rim moves.
+We use signature $(-+\cdots+)$, light speed one and the convention
+$R^a{}_{bcd}=\partial_c\Gamma^a_{db}-\partial_d\Gamma^a_{cb}+\cdots$.
+
+\begin{theorem}[Sharp comparison at every radius]\label{th:dimension}
+Let $h$ be a smooth free graviton packet of finite one-particle norm
+with a vacuum Einstein extension through order $\lambda^2$ near the
+closed diamond. For every $R>0$ the optimal constants are
+\begin{equation}\label{eq:global}
+ \boxed{\begin{gathered}
+ a_D S_R\le D_R\le b_D S_R,\\
+ (a_D,b_D)=\begin{cases}
+  (1,\,4/3) & D=4,\\[2pt]
+  (4/(D+2),\,2D/(D+2)) & D\ge5 .
+ \end{cases}
+ \end{gathered}}
+\end{equation}
+Both endpoints are attained.
+\end{theorem}
+
+Only transverse traceless tensor harmonics on $S^{D-2}$ can lower
+the deficit below the entropy. There are none on $S^2$.
+In higher dimensions a tensor wave and a vector wave with the
+same normalized radial data have equal entropy and opposite
+values of $D_R-S_R$. In five dimensions rescaling gives two
+waves with entropy $7/4$ and $7/10$ times the same deficit.
+
+\lead{One frame}
+Theorem~\ref{th:ambiguity} gives the optimal worst-case error
+when all balls share one velocity. Constant linearized
+curvature realizes the full interval $[D_R/b_D,D_R/a_D]$.
+Section~\ref{sub:varying} gives time-dependent examples with the
+same hidden entropy difference.
+
+\lead{Several frames, one state}
+Theorem~\ref{th:finite} gives the sharp generic count in four
+dimensions. The same 17 velocities are used throughout a
+region. The number of sampled events is a separate issue.
+Section~\ref{sub:worked} gives a finite example for affine fields.
+Section~\ref{sec:null} shows why plane and spherical waves
+respond differently to the next area coefficient.
+Section~\ref{sec:discrete} treats noisy measurements at finitely
+many events and the loss of stability near radiation.
+Section~\ref{sec:higher} gives recovery up to sign on an open
+set of five-dimensional Weyl tensors.
+Sections~\ref{sec:sector} and \ref{sec:observers} establish the
+area and entropy formulas used throughout. The supplemental
+material treats a local curvature detector and an experiment
+in which the state evolves.
+
+\lead{Relation to earlier work}
+The sampling problem combines optimal recovery from inaccurate
+data \cite{MR} with phase retrieval \cite{CEHV,WX,GKR}.
+Vysk and Osipenko \cite{VO} study wave evolution from noisy
+Fourier coefficients of initial data. Here an area reading is
+quadratic in curvature and the target is another quadratic
+functional. Recovering a phase consistent with the vacuum
+equations is essential even when the data are exact.
+
+Fixed-volume balls enter Jacobson's entanglement equilibrium
+argument \cite{Jacobson}. Jacobson,
+Senovilla and Speranza \cite{JSS} computed the small-ball area loss
+and its dependence on the shape of the rim. We use their corrected
+formula as a check on the area coefficient. Wang \cite{Wang}
+compared small-diamond prescriptions. Dorau and Much
+\cite{DMhorizon} relate scalar relative entropy to horizon energy
+flux. Alonso-Serrano and Li\v{s}ka \cite{ASL} study the role of
+vacuum superenergy in gravitational thermodynamics.
+Colin-Ellerin, Lin and Penington \cite{CLP} study generalized
+entropy for gravitons in anti-de Sitter space. Mondal and
+Prabhu \cite{MP} include a boundary charge in a black hole
+horizon algebra. Our observable is the relative entropy on
+the interior curvature algebra of a flat diamond.
+
+In four dimensions Benedetti and Casini \cite{BC} obtained
+two scalar towers for a sphere. David and Mukherjee \cite{DMedge}
+studied the corresponding curvature data at the boundary.
+Houg \cite{Houg} derived the four-dimensional positive remainder
+under a completeness assumption. His later work gives the static
+vector ratio $(\ell+n)/(\ell+n/2)$ conditional on the
+higher-dimensional entropy \cite[assumption A6 and Step~18]{Houg5}.
+His public working record \cite{HougLog} also lists the static
+scalar ratio and reports the tensor value $\ell/(\ell+n/2)$ as
+an unchecked comparison. We derive the
+full time-dependent comparison from the local vacuum two-point
+function and study what the area data determine.

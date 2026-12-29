@@ -1,0 +1,120 @@
+\sect{Boundary cancellations in the stationary area}\label{app:area}
+
+We prove Proposition~\ref{prop:gap} in TT gauge. There are two
+distinct boundary cancellations. The spatial rim removes surface
+terms in the gradient energy of the metric. The temporal condition
+on the filling removes a surface term in the norm of $K_1$.
+
+Let $U$ be the future unit normal to the filling $\Sigma$,
+$K$ its second fundamental form with sign $\cL_Ug/2$ on tangents,
+and $\nu$ the outward spatial normal to the rim. In this appendix $H$
+denotes its spatial mean curvature, positive on a round sphere.
+
+\subsect{Stationarity and the vacuum constraint}
+
+The flat Lagrange multiplier in $A-\mu V$ is $\mu=n/R$.
+An interior time displacement varies volume with density $\tr K$.
+At the rim the temporal variation of area has density
+$\tr K-K_{\nu\nu}$ and the outward spatial variation of $A-\mu V$
+has density $H-\mu$. To first order the embedding obeys
+\begin{equation}\label{eq:stationarity}
+ \tr K=0\ \text{in }\Sigma,\quad
+ (K_{\nu\nu},H)=(0,\mathrm{const.})\ \text{on }\partial\Sigma .
+\end{equation}
+
+The stationary point of $A-\mu V$ is a saddle. We use
+spatial transverse traceless (TT) gauge, $h_{0a}=0$,
+$\partial_i h_{ij}=0$, $h_{ii}=0$. For a graph $t=\lambda\psi$, \eqref{eq:stationarity} gives
+\[
+ \begin{gathered}
+ (K_1)_{ij}=[\lambda]K_{ij}=\dot h_{ij}/2+\partial_i\partial_j\psi,\\
+ \Delta\psi=0,\qquad (K_1)_{rr}|_{R}=0 .
+ \end{gathered}
+\]
+On a regular harmonic $r^\ell Y_\ell$, the radial Hessian is
+$\ell(\ell-1)r^{\ell-2}Y_\ell$. This fixes the graph up to a time
+translation and boosts. The radial-radial component of a regular
+TT tensor has no monopole or dipole, as shown in
+Appendix~\ref{app:local}.
+
+\lead{The spatial rim}
+In a unit frame let $s=h_{rr}$, $j_A=h_{rA}$ and $h_\top$
+be the angular block. The graph leaves this first-order metric
+unchanged. Let $\theta=[\lambda]H$ on a coordinate sphere. The
+variation of its area density, radial lapse and shift gives
+\begin{equation}\label{eq:theta}
+ 2r\theta=-(\dr+n)s-2\Div j=(\dr+n+2)s,\qquad \dr=r\partial_r .
+\end{equation}
+Indeed $\tr h_\top=-s$ and the radial divergence equation is
+$\Div j=-(\dr+n+1)s$, with $\Div$ on the unit sphere.
+
+The volume change at first order is zero. Let $D_R^\circ$ use
+the coordinate rim at first order and restore the proper volume
+at second order. For a real unit harmonic $Y_\ell$ let
+$L=\ell(\ell+n-1)$ and $P=L-n$. A normal displacement
+$\lambda u Y_\ell$ adds
+$R^n\theta_\ell(R)u+R^{n-2}P u^2/2$ to the quadratic area at
+fixed volume. The second term follows from the flat Hessian of
+$A-nV/R$, with eigenvalue $P/R^2$ per unit area. Fixing the
+center removes translations. Stationarity selects
+$u=-R^2\theta_\ell(R)/P$ and hence
+\begin{equation}\label{eq:rim}
+ 8G_D\hbar(D_R-D_R^\circ)=
+ \sum_{\ell\ge2}\frac{R^{n+2}}P\,\theta_\ell(R)^2 .
+\end{equation}
+All angular sums include degeneracies.
+
+\lead{Eliminating the second-order metric}
+Write $\delta+\lambda h+\lambda^2 k_\Sigma$ for the induced
+metric through this order, including the graph terms.
+Let $\cR$ be its scalar curvature and $N=(R^2-r^2)/(2R)$.
+Unmarked measures are flat. With $N(R)=0$, $N'(R)=-1$,
+\[
+ \int_{B_R}N\cR'[k_\Sigma]
+ =-\oint_{\partial B_R}\tr_{\partial B_R}k_\Sigma
+            +\frac nR\int_{B_R}\tr k_\Sigma .
+\]
+Expanding both determinants in $A-nV/R$ gives
+\[
+ \begin{aligned}
+ 8G_D\hbar D_R^\circ
+ &=\int_{B_R}N\cR'[k_\Sigma]\\
+  &\quad+\frac12\oint_{\partial B_R}\left(|h_\top|^2-\tfrac12s^2\right)
+   -\frac n{2R}\int_{B_R}|h|^2 .
+ \end{aligned}
+\]
+The vacuum constraint $\cR+(\tr K)^2-|K|^2=0$ implies
+$\cR'[k_\Sigma]=|K_1|^2-\cR^{[2]}[h]$, where
+$\cR^{[2]}[h]=[\lambda^2]\cR(\delta+\lambda h)$. In TT gauge
+\begin{equation}\label{eq:secondR}
+ \cR^{[2]}[h]=\tfrac12\Delta |h|^2
+ -\tfrac14|\partial h|^2
+ -\tfrac12\partial_i\partial_j(h_{ik}h_{jk}).
+\end{equation}
+Indeed, for the spatial connection of $\delta+\lambda h$,
+$\delta^{ij}\Gamma^{[2]a}_{ij}=0$ and
+$\Gamma^{[2]j}_{ij}=-\partial_i|h|^2/4$. The product
+$\Gamma^{[1]a}_{ib}\Gamma^{[1]b}_{ia}$ is
+$-|\partial h|^2/4+\partial_i\partial_j(h_{ik}h_{jk})/2$.
+The inverse metric contributes $h_{ij}\Delta h_{ij}/2$.
+Integrating the two divergences in \eqref{eq:secondR} gives
+a bulk term $-n\int |h|^2/(2R)$ and a surface term
+$\oint(|h|^2-s^2-|j|^2)/2$. The bulk term cancels, leaving
+\begin{equation}\label{eq:fixed-volume}
+ \boxed{\begin{aligned}
+  32G_D\hbar D_R^\circ
+  &=\int_{B_R} N\big(4|K_1|^2+|\partial h|^2\big)\\
+  &\quad-\oint_{\partial B_R}\big(s^2+2|j|^2\big).\end{aligned}}
+\end{equation}
+Equations \eqref{eq:rim} and \eqref{eq:fixed-volume} give the
+deficit for all polarizations. Only the linear data are needed.
+
+For radially tangent data,
+\begin{equation}\label{eq:tangent}
+ x^ih_{ij}=x^i\dot h_{ij}=0 ,
+\end{equation}
+both boundary terms vanish and $K_1=\dot h/2$. Thus
+\begin{equation}\label{eq:tensor-area}
+ G_D\hbar D_R=\frac1{32}\int_{B_R}
+                     N\big(|\dot h|^2+|\partial h|^2\big)\,\dd^dx .
+\end{equation}

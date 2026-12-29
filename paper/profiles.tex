@@ -1,0 +1,489 @@
+\subsect{Four readings per event for a known wave axis}\label{sub:profiles}
+
+A restricted family makes the noise dependence explicit.
+Keep the state fixed and suppose that in the observation
+region
+\begin{equation}\label{eq:profile-class}
+ Z=\eta Q+f(t-x_3)Y,\quad 0<\eta\le1,\quad
+ \|f\|_{C^2}\le M_0 .
+\end{equation}
+The bound holds throughout the sampled interval and on the
+collar reached by the probes. The constant tidal field $\eta Q$ and the propagation direction
+are known. The complex profile $f$ is unknown. Here one can
+improve the finite-radius bias at fixed regularity by targeting
+the entropy directly.
+
+\lead{The measured profile}
+Use four transverse velocities
+$u_\varphi=(5,3\cos\varphi,3\sin\varphi,0)/4$ for
+$\varphi=0,\pi/4,\pi/2,3\pi/4$.
+Set $\gamma=5/4$, $L_*=168\gamma^2(\gamma^2-1)=4725/32$.
+Write $A_\varphi^\rho=d_\varphi/\rho^6$ for $\rho>0$ and
+$A_\varphi^0=A_\varphi$ for the leading reading. At the event
+with $s=t-x_3$ we have the exact identities
+\begin{equation}\label{eq:four-readings}
+ \begin{aligned}
+ \frac{A_{\varphi+\pi/2}^\rho-A_\varphi^\rho}{L_*\eta}
+ &=\Re\big(e^{-2\ii\varphi}P_{\gamma\rho} f(s)\big),\\
+ P_\tau f(s)&=\frac{35}{32}\int_{-1}^1
+         (1-y^2)^3 f(s+\tau y)\,\dd y .
+ \end{aligned}
+\end{equation}
+Thus the two differences give the real and imaginary parts
+of one weighted average.
+
+Indeed, a quarter-turn reverses the wave and preserves $Q$,
+so the difference keeps only the interference term.
+At zero radius the boost in Section~\ref{sub:curved} along
+$e_1$ gives
+$\langle OQO^{\mathsf T},OYO^{\mathsf T}\rangle
+=-6\gamma^2(\gamma^2-1)$ in the Hermitian product.
+The invariant term drops out since $Q:Y=0$. Equation
+\eqref{eq:polynomial} and rotation by $\varphi$ give the
+first line of \eqref{eq:four-readings} at $\rho=0$.
+
+At finite radius the boosted reference has static degree
+two. In \eqref{eq:radial-square} and \eqref{eq:gap} it pairs
+with the wave only through the displacement squares.
+In the probe frame the wave still has transverse trace-free
+polarization and the argument of $f$ on the scaled ball is
+$s+\gamma\rho y$ along its axis, up to the sign of $y$.
+For any constant trace-free symmetric $T$ and transverse
+trace-free $P$, the transverse disk integral of
+$(x^i x^j T_{ij})(x^k x^l P_{kl})$ at $y$ is
+$\pi(1-y^2)^3 T:P/12$ by the fourth moment of the disk.
+The weight is the same for both electric and magnetic
+displacements. Normalizing at constant $f$ proves the formula.
+
+\lead{Checking the reference}
+Its amplitude can also be calibrated within the same state.
+Let $\bar A^\rho$ be the mean of the four readings. At the
+same center use one rest reading of radius $\gamma\rho R$.
+Then
+\[
+ \bar A^\rho-\gamma^4 A_{\rm rest}^{\gamma\rho}
+     =\tfrac{5427}{32}\eta^2 .
+\]
+The cross terms cancel in the mean. The pure wave in each
+tilted frame is the rest wave with profile argument stretched
+by $\gamma$ and amplitude multiplied by $\gamma^2$, up to a
+spatial rotation. Rescaling the ball in \eqref{eq:energy} and
+\eqref{eq:gap} gives the stated cancellation. The remaining
+constant follows from \eqref{eq:four} for the boosted $Q$.
+If only a floor $\eta\ge\eta_0>0$ is known, use the extra
+rest reading at one sampled center and project the estimate
+of $\eta^2$ onto $[\eta_0^2,1]$. An error $e_*$ per normalized
+reading then changes the amplitude and its reciprocal by
+$O_{\eta_0}(e_*)$. Thus the sampling and noise exponents
+below persist at a fixed floor. The explicit bounds uniform
+as $\eta$ decreases assume known $\eta$.
+
+\lead{The target}
+Define the Dirichlet Green function on $[-1,1]$ by
+$J(s,t)=(1+\min(s,t))(1-\max(s,t))/2$.
+Appendix~\ref{app:null} gives the finite entropy as
+\begin{equation}\label{eq:profile-energy}
+ \boxed{\mathcal S=36\eta^2+
+ 105\iint_{[-1,1]^2}\!\!\bar f(s)J(s,t)^3 f(t)\,\dd s\,\dd t .}
+\end{equation}
+The cube is pointwise. The positive weight $105J^3$ has
+total mass six. Thus a sup error $\Delta$ in $f$ costs at
+most $6\Delta(2M_0+\Delta)$ in the target.
+
+\lead{From four readings to an error bar}
+Place $N\ge2$ events at $t=0$, $x_1=x_2=0$, with
+$s=-x_3$ equally spaced from $-1$ to $1$, including the
+endpoints. Interpolate the two measured differences linearly.
+The averaging weight in \eqref{eq:four-readings} has second
+moment $1/9$. Taylor's theorem and the linear interpolation
+error therefore give
+\begin{equation}\label{eq:profile-error}
+ \Delta\le \frac{M_0}{2(N-1)^2}+
+  \frac{M_0\gamma^2\rho^2}{18}+\frac{2\sqrt2\,e_*}{L_*\eta},
+\end{equation}
+where $e_*=\sigma/\rho^6$ for finite probes and
+$e_*=\epsilon$ for leading readings at $\rho=0$.
+This procedure uses the measured averages as approximations
+to $f$. No derivatives of those readings are needed.
+
+\lead{Leading data and a prescribed small radius}
+Let $M_0>1$ and fix a bounded observation region and a compact
+set of allowed velocities containing the four used above.
+Minimize the worst-case error over deterministic choices
+of $N$ events, directions and estimators. For small errors the rates are
+\begin{equation}\label{eq:profile-risk}
+ \begin{aligned}
+ \mathcal R_{\rm leading}^{\rm profile}
+   &\asymp N^{-2}+\min(1,\epsilon/\eta),\\
+ \mathcal R_{\rho}^{\rm profile}
+   &\asymp N^{-2}+(\sigma/\eta)^{1/4},
+ \end{aligned}
+\end{equation}
+where the second line uses one prescribed radius ratio
+$\rho=(\sigma/\eta)^{1/8}$ and $0<\sigma\le\eta^5$,
+with the probes inside the observation region.
+The constants can be chosen independently of $\eta$.
+
+For the upper bounds use \eqref{eq:profile-error}, returning
+the reference entropy alone when the bound on the error exceeds
+$M_0$. For the lower bounds the pulses of
+Proposition~\ref{prop:resolution} can be added to $f=1$
+at every $\eta$. The term \eqref{eq:pulse-weight} is unchanged.
+There are at most $N$ distinct levels of $s$ for any placement,
+giving the $N^{-2}$ lower bound for leading data and also
+for $\rho\le c_*/N$. For the noise bounds use the two
+frequencies in \eqref{eq:near-null-risk}, chosen small enough
+for $M_0$. In the second line $\rho^2\le\eta$, so that bound
+is at least $c\rho^2$. This covers the remaining radii.
+The same state supplies its polarization reference.
+As that component disappears the tolerable noise goes to zero.
+
+\lead{A fourth-order correction at one radius}
+Let $T$ have kernel $105J^3$ on $L^2[-1,1]$ with
+$\langle u,v\rangle=\int_{-1}^1\bar u v\,\dd s$.
+Write $g=P_\tau f$, $\tau=\gamma\rho$, and $\widehat g$ for
+the linear interpolant of the noisy averages. Let $\mathcal S[h]$
+denote \eqref{eq:profile-energy} with profile $h$.
+Use the same four readings to form
+\begin{equation}\label{eq:correction}
+ \boxed{\quad\widehat{\mathcal S}
+ =\mathcal S[\widehat g]-\frac{\tau^2}{9}
+    \Re\langle\widehat g,(T\widehat g)''\rangle .\quad}
+\end{equation}
+All derivatives act on a known kernel. Its first derivative
+jumps at $s=t$, giving
+\begin{equation}\label{eq:jump}
+ \begin{aligned}
+ (Th)''(s)={}&630\int_{-1}^1 J(s,t)(\partial_s J(s,t))^2 h(t)\,\dd t\\
+             &-\tfrac{315}{4}(1-s^2)^2 h(s).
+ \end{aligned}
+\end{equation}
+The two terms have absolute integral at most $84\|h\|_\infty$
+each. Put $D_* = M_0/[2(N-1)^2]+2\sqrt2\,e_*/(L_*\eta)$.
+For every $C^2$ profile in \eqref{eq:profile-class},
+\begin{equation}\label{eq:corrected-error}
+ \begin{aligned}
+ |\widehat{\mathcal S}-\mathcal S|
+ &\le 3M_0^2\tau^4+
+    (6+\tfrac{56}{3}\tau^2)D_*(2M_0+D_*)\\
+ &= O\big(N^{-2}+\rho^4+\sigma/(\eta\rho^6)\big)
+ \end{aligned}
+\end{equation}
+for small errors. In particular at $\rho=(\sigma/\eta)^{1/10}$
+the error is $O(N^{-2}+(\sigma/\eta)^{2/5})$.
+
+\begin{proof}
+Set $\phi=Tf$. Both $\phi$ and $\phi'$ vanish at the endpoints,
+so its zero extension belongs to $W^{2,1}(\mathbb R)$.
+For a shift $h$, the $L^1$ norm of the second difference of
+this extension is at most $h^2\|\phi''\|_1$. With the symmetric
+weight of \eqref{eq:four-readings} this gives
+\[
+ \left|\langle g-f,\phi\rangle
+      -\frac{\tau^2}{18}\langle f'',\phi\rangle\right|
+ \le\frac{\tau^4}{24\cdot33}M_0\|\phi''\|_1 .
+\]
+Indeed, use the integral Taylor remainder
+$h^2\int_0^1(1-v)f''(s+vh)\,\dd v$ with $h=\tau y$.
+After translating the shift onto $\phi$, average the two
+signs and subtract the unshifted term. The factor is
+$\int_0^1(1-v)v^2\,\dd v/2=1/24$ times the fourth moment
+$1/33$. This estimate needs no modulus of continuity for $f''$.
+
+Integrate by parts twice to obtain
+$\langle f'',Tf\rangle=\langle f,(Tf)''\rangle$.
+Write $d=\|g-f\|_\infty\le M_0\tau^2/18$.
+Expanding $\mathcal S[g]$ leaves a quadratic remainder at most
+$6d^2$. Replacing $f$ by $g$ in the correction costs at most
+$336M_0d\,\tau^2/9$ by \eqref{eq:jump}. Together with twice
+the Taylor remainder these terms are below $3M_0^2\tau^4$
+for positive $\tau$. Finally $g$ has the same $C^2$ bound
+as $f$, so $\|\widehat g-g\|_\infty\le D_*$. Apply the
+integral bounds to the two quadratic forms to finish.
+\end{proof}
+
+For $0<\sigma\le\eta^6$ the new choice has $\rho^2\le\eta$,
+and \eqref{eq:near-null-risk} gives a matching lower bound
+$c(\sigma/\eta)^{2/5}$ on the noise contribution at this radius.
+The pulse bound still applies for $\rho\le c_*/N$.
+For intermediate radii with $c_*/N<\rho<N^{-1/2}$ these
+arguments need not give a matching sampling lower bound.
+We return to the choice of radius below.
+
+\lead{Removing the fourth-order bias}
+A second correction recovers two more powers of the radius.
+Its main difficulty is that the data give averages of a
+$C^2$ function. Differentiating noisy samples twice on the
+original mesh need not give a bounded answer.
+
+Put $a_2=1/18$, $a_4=1/792$. Write
+$L(q)=\Re\langle q,(Tq)''\rangle$. For $q\in C^2$ set
+\[
+ A(q)=\Re\langle q'',(Tq)''\rangle,\qquad
+ B(q)=\langle q'',Tq''\rangle .
+\]
+Use the two estimates
+\begin{equation}\label{eq:second-correction}
+ \begin{aligned}
+ \mathcal S_1[q]&=\mathcal S[q]-2a_2\tau^2 L(q),\\
+ \mathcal S_2[q]&=\mathcal S_1[q]\\
+ &\quad-\tau^4\big[(2a_4-2a_2^2)A(q)-a_2^2B(q)\big].
+ \end{aligned}
+\end{equation}
+The first is \eqref{eq:correction} applied to $q$.
+
+\begin{theorem}[Four readings at one radius]\label{th:one-radius}
+For \eqref{eq:profile-class} take the same $N$ events and
+four directions as in \eqref{eq:profile-error}. Let
+$\delta=2\sqrt2\,\sigma/(L_*\eta\rho^6)$ bound the complex
+sample error. On a quasiuniform subset including both endpoints
+with spacing comparable to
+$H=\max\{2/(N-1),\sqrt\delta\}$, let $q$ be the natural cubic
+spline of the measured averages. For small $\delta$ and
+probes in the collar,
+\begin{equation}\label{eq:one-radius}
+ \left|\mathcal S_2[q]-\mathcal S[f]\right|
+ \le C_{M_0}\left(N^{-2}+\rho^6+\frac{\sigma}{\eta\rho^6}\right).
+\end{equation}
+In particular $\rho=(\sigma/\eta)^{1/12}$ gives error
+$O_{M_0}(N^{-2}+(\sigma/\eta)^{1/2})$.
+\end{theorem}
+
+\begin{proof}
+\textit{Moving derivatives to the target.}
+Write $U_j(\psi)$ for the total variation of the distributional
+$j$th derivative of the zero extension of $\psi$ whenever
+this is a finite measure. By \eqref{eq:jump},
+$U_2(Th)\le168\|h\|_\infty$. For $h\in C^2$, splitting the
+integral at $t=s$ shows that $Th$ has bounded derivatives
+through order four, with norm at most $C\|h\|_{C^2}$.
+Its value and first two derivatives vanish at both ends.
+Thus $U_4(Th)\le C\|h\|_{C^2}$, including the two possible
+atoms from jumps of the third derivative.
+
+Set $r=g-f$ and $w=r-a_2\tau^2 f''$. Then
+$\|r\|_\infty\le a_2 M_0\tau^2$ and
+\begin{equation}\label{eq:weak-averaging}
+ \begin{aligned}
+ |\langle w,\psi\rangle|&\le a_4 M_0\tau^4 U_2(\psi),\\
+ \langle w,Tf\rangle&=a_4\tau^4\langle f'',(Tf)''\rangle
+                          +O_{M_0}(\tau^6).
+ \end{aligned}
+\end{equation}
+For the first line use the integral Taylor remainder as in
+\eqref{eq:corrected-error}. The symmetric average of translates
+by $\pm k$ of the zero extension differs from it in $L^1$
+by at most $k^2 U_2(\psi)/2$. For $\psi=Tf$, subtract also
+$k^2\psi''/2$, extended by zero. The remaining norm is at most
+$k^4 U_4(\psi)/24$. Both estimates follow by the integral
+Taylor formula after mollification, then passage to the limit.
+Here $k=v\tau y$ in the remainder integral, and the second,
+fourth and sixth moments of the averaging law are $1/9$,
+$1/33$ and $5/429$. In particular the fourth-order coefficient
+is $(1/33)\int_0^1(1-v)v^2\,\dd v/2=a_4$.
+
+\textit{Cancelling both terms.}
+With constants depending on $M_0$, the expansions are
+\begin{equation}\label{eq:profile-expansion}
+ \begin{aligned}
+ \mathcal S[g]-\mathcal S[f]
+ &=2a_2\tau^2 L(f)\\
+ &\quad+\tau^4\big[2a_4 A(f)+a_2^2B(f)\big]+O(\tau^6),\\
+ L(g)-L(f)&=a_2\tau^2\big[A(f)+B(f)\big]+O(\tau^4).
+ \end{aligned}
+\end{equation}
+Indeed, for the first line expand the quadratic form and
+use \eqref{eq:weak-averaging} with $Tf$. In the quadratic
+remainder, $\langle r,Tr\rangle-a_2^2\tau^4B(f)$ equals
+$\Re\langle w,T(r+a_2\tau^2 f'')\rangle$, of order $\tau^6$
+by the $U_2$ estimate. The linear part of $L(g)-L(f)$ pairs
+$r$ with $(Tf)''+Tf''$ after integration by parts.
+This test has bounded $U_2$ by the fourth-derivative estimate,
+and $L(r)=O(\tau^4)$.
+
+On bounded $C^2$ sets all three forms $L,A,B$ are Lipschitz
+in the sup norm. For $A(v)-A(u)$ pair $(v-u)''$ with
+$(Tv)''$ and $u''$ with $(T(v-u))''$, taking real parts.
+Moving the first two derivatives onto the zero extension
+costs $U_4(Tv)\|v-u\|_\infty$, including endpoint terms.
+The second pairing uses \eqref{eq:jump}. For $B$ pair
+$(v-u)''$ with $T(v''+u'')$ and use $U_2$ instead.
+Thus $A(g),B(g)$ differ from $A(f),B(f)$ by $O(\tau^2)$.
+Substitution in \eqref{eq:second-correction} cancels both
+displayed orders and gives $\mathcal S_2[g]-\mathcal S[f]
+=O(\tau^6)$.
+
+\textit{Controlling noise.}
+Start with $m=N-1$ and replace $m$ by $\lfloor m/2\rfloor$
+while $m>1$ and $2/m<\sqrt\delta$. Keep indices
+$\lfloor j(N-1)/m\rfloor$ for $0\le j\le m$ starting at zero.
+The retained spacings $h_i$ are comparable to $H$.
+For data $u_i$ at these knots, let $b_i=(u_{i+1}-u_i)/h_i$.
+The spline has second derivatives $d_0=d_m=0$ and
+\[
+ h_{i-1}d_{i-1}+2(h_{i-1}+h_i)d_i+h_i d_{i+1}
+ =6(b_i-b_{i-1}).
+\]
+Since $\|g\|_{C^2}\le M_0$, the right side is
+$O(M_0 H+\delta/H)$. At a largest $|d_i|$, diagonal
+dominance gives $\|q''\|_\infty\le C(M_0+\delta/H^2)$,
+uniformly bounded. Comparing $q$ and $g$ with their linear
+interpolants gives $\|q-g\|_\infty\le C_{M_0}(H^2+\delta)$.
+This also bounds $\|q\|_{C^2}$ uniformly, using the interval
+length to control the first derivative. The Lipschitz estimates
+now give \eqref{eq:one-radius}.
+\end{proof}
+
+Keep the bounded region and compact velocity set of
+\eqref{eq:profile-risk}. For $M_0>1$ and $0<\sigma\le\eta^7$
+the chosen radius has $\rho^2\le\eta$.
+Equation~\eqref{eq:near-null-risk} gives
+a matching noise lower bound $c(\sigma/\eta)^{1/2}$ at
+this radius. The pulse lower bound applies for $\rho\le c_*/N$.
+The noise term dominates $N^{-2}$ for $\rho\ge N^{-1/3}$.
+Between these regimes the sampling lower bound is open.
+
+\lead{Optimizing a common radius}
+The preceding lower bound at a prescribed radius allows
+arbitrary velocities in a compact set. For the four observers
+of \eqref{eq:four-readings} we can also optimize the radius.
+Their common transverse speed gives all four the same
+averaging kernel.
+
+\begin{theorem}[Optimal noise exponent at one common radius]\label{th:radius-limit}
+Take \eqref{eq:profile-class} with known $\eta$, $M_0>1$ and
+the four fixed observers. Fix a bounded observation region
+and a finite $\rho_0>0$ allowing the grid and probes of
+Theorem~\ref{th:one-radius}. Before sampling choose one
+radius ratio $0<\rho\le\rho_0$ for every reading. Let
+$\mathcal R^{(4)}_{N,\rho}$ be the minimax absolute error in
+the normalized entropy over deterministic placements of
+$N\ge2$ events and estimators, with each raw deficit error
+bounded by $\sigma$.
+Put $\nu=\sigma/\eta$. Then
+\begin{equation}\label{eq:radius-floor}
+ \mathcal R^{(4)}_{N,\rho}\ge
+ c\max\left\{\rho^6,\min\left(1,\frac{\nu}{\rho^6}\right)\right\}.
+\end{equation}
+For sufficiently small $\nu>0$,
+\begin{equation}\label{eq:radius-optimum}
+ \boxed{c\sqrt{\nu}\ \le\
+ \inf_{0<\rho\le\rho_0}\mathcal R^{(4)}_{N,\rho}
+ \ \le\ C(N^{-2}+\sqrt{\nu}).}
+\end{equation}
+The constants may depend on $M_0$, the region and $\rho_0$,
+but are independent of $N,\sigma,\eta$. The lower
+bound holds even with readings at every admissible center.
+\end{theorem}
+
+\begin{proof}
+\textit{Area response of a circular wave.}
+For a unit amplitude wave of dimensionless frequency $x$
+write $F(x)$ and $\mathcal D(x)$ for the normalized entropy
+and deficit in Fig.~\ref{fig:null}. They are smooth in $x$ by
+the bounded quadratic forms of Section~\ref{sub:patch-proof},
+with $F(0)=6$, $\mathcal D(0)=7$ and $\mathcal D(x)>0$.
+Let $m$ be the Fourier multiplier of the averaging law,
+\[
+ m(z)=\tfrac{35}{32}\int_{-1}^1(1-y^2)^3\cos(zy)\,\dd y
+     =105\,j_3(z)/z^3 ,
+\]
+where $j_3$ is the spherical Bessel function and $m(0)=1$.
+The identity follows by integration by parts.
+For $f(s)=b e^{\ii k s}$ with $b>0$, set $\tau=\gamma\rho$.
+The full reading, with the reference alone subtracted, is
+\begin{equation}\label{eq:circular-reading}
+ \begin{aligned}
+ A_\varphi^\rho[f]-A_\varphi^\rho[0]
+ &=\gamma^4 b^2\mathcal D(k\tau)\\
+ &\quad-\tfrac12 L_*\eta b\,m(k\tau)\cos(ks-2\varphi).
+ \end{aligned}
+\end{equation}
+The pure wave has constant intensity and translations of
+its phase are spatial rotations. This gives the first term by
+the boost and rescaling used for reference calibration.
+The second changes sign under a quarter-turn, so \eqref{eq:four-readings} determines it.
+The target is $36\eta^2+b^2 F(k)$.
+
+\textit{Indistinguishable waves.}
+At a positive zero $z$ of $j_3$ take
+\begin{equation}\label{eq:invisible-pair}
+ f_z(s)=\frac{b_*\tau^2}{\sqrt{\mathcal D(z)}}
+              e^{\ii z s/\tau},\qquad
+ W_z(\tau)=\frac{F(z/\tau)}{\tau^2\mathcal D(z)} .
+\end{equation}
+The interference term vanishes. The amplitude makes the
+remaining wave contribution $\gamma^4b_*^2\tau^4$
+independent of $z$. Thus every individual area agrees at
+every center. The entropy contribution is
+$b_*^2\tau^6 W_z(\tau)$.
+
+For small $\tau$ it suffices to take the positive zeros
+near $6.988$ and $10.417$. Indeed,
+$W_z(0)=84/[z^2\mathcal D(z)]$ by \eqref{eq:null-response},
+and the two denominators lie in disjoint intervals
+(Appendix~\ref{app:null}). More generally that appendix
+gives a finite set of zeros such that for every
+$0<\tau\le\gamma\rho_0$ two members have $W_z(\tau)$
+separated by a fixed positive amount. The pair may depend
+on the chosen radius. Since $|f_z''|=b_* z^2/
+\sqrt{\mathcal D(z)}$, one sufficiently small $b_*>0$
+keeps all these profiles in the $C^2$ class. The packet
+construction of Appendix~\ref{app:extension} applies on the
+bounded region. The two-input argument gives the $\rho^6$
+lower bound even at zero noise.
+
+\textit{Noise at small radii.}
+Use \eqref{eq:circular-reading} again, now at low frequencies
+with $b=b_\tau(k)=\sqrt{7/\mathcal D(k\tau)}$. The pure wave
+contribution is exactly constant in $k$. On a fixed interval
+of small positive $k$ the profiles satisfy the prior bound
+for small $\tau$. The derivative of $7F(k)/\mathcal D(k\tau)$
+converges uniformly there to $F'(k)$ since $\mathcal D(0)=7$
+and $\tau\mathcal D'(k\tau)\to0$. By \eqref{eq:null-response}
+we can choose the interval with $|F'|$ bounded below.
+The interference term is Lipschitz in $k$ with constant
+$C\eta$ uniformly over all centers since $s$ is bounded.
+Two frequencies separated by a small constant times
+$\min(1,\nu/\rho^6)$ therefore give raw deficits differing
+by at most $2\sigma$ and entropies separated by at least
+$c\min(1,\nu/\rho^6)$. Their midpoint data give the second
+lower bound. For radii bounded away from zero the first
+bound already implies it after reducing $c$.
+
+If $\rho^6\ge\sqrt{\nu}$ the first term suffices. Otherwise
+the noise term suffices for $\nu\le1$. The upper bound
+follows from Theorem~\ref{th:one-radius} at
+$\rho=\nu^{1/12}$.
+\end{proof}
+
+Thus the optimized error is of order $\sqrt{\nu}$ once
+$N\ge\nu^{-1/4}$. The noise comparison uses the common
+Doppler factor of these four observers and requires no
+condition $\sigma\le\eta^7$. It leaves the sampling rate
+for smaller budgets and the effect of multiple radii open.
+
+\lead{A finite numerical example}
+Take $\eta=1/4$, $f(s)=1+2\ii s-2s^2-\ii s^3$ and $N=1025$.
+The target is $23755/3276=7.251221\ldots$.
+In increasing angular order add $+\sigma,+\sigma,-\sigma,-\sigma$
+to the four deficits at each event. Write
+$\rho_j=(\sigma/\eta)^{1/j}$. The absolute errors are
+\begin{equation}\label{eq:profile-trial}
+ \begin{array}{c|cccc}
+ &\text{direct}&\mathcal S_1&\mathcal S_1&\mathcal S_2\\
+ \sigma&\rho_8&\rho_{10}&\rho_{12}&\rho_{12}\\ \hline
+ 10^{-5}&0.3194&0.01670&0.02925&7.993\times10^{-4}\\
+ 10^{-7}&0.1022&0.002659&0.006209&7.995\times10^{-5}\\
+ 10^{-9}&0.03246&0.000434&0.001329&7.995\times10^{-6}\\
+ 10^{-11}&0.01029&0.000081&0.000285&7.995\times10^{-7}
+ \end{array}
+\end{equation}
+The first two columns use linear interpolation. The last two
+use identical readings and the same spline, with $129,513,1025$
+and $1025$ knots down the rows. For an exact cubic,
+$A(g)=0$ by integration by parts. To test both correction
+terms we also add $s^4$ to $f$. The last column then becomes
+$2.516\times10^{-3}$, $2.619\times10^{-4}$,
+$2.667\times10^{-5}$ and $2.689\times10^{-6}$.
+Appendix~\ref{app:certificates} describes the calculation.

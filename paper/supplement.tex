@@ -1,0 +1,43 @@
+\documentclass[aps,prd,reprint,10pt,amsmath,amssymb,superscriptaddress,
+  longbibliography,nofootinbib,floatfix]{revtex4-2}
+\newcommand{\fulltitle}{Supplemental material for Reconstructing graviton relative entropy from the areas of spacelike balls}
+\newcommand{\subjectline}{Local curvature measurements and modular evolution}
+\input{layout}
+% build.py writes these numbers from the verified article.aux.
+\input{mainlabels}
+\newcommand{\paperref}[1]{\ifcsname paper:#1\endcsname
+  \csname paper:#1\endcsname\else\errmessage{Missing paper label #1}\fi}
+\newcommand{\papereqref}[1]{(\paperref{#1})}
+
+\begin{document}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\makeatletter\def\p@subsection{}\makeatother
+\title{Supplemental material for\texorpdfstring{\\}{ }Reconstructing graviton relative entropy from the areas of spacelike balls}
+\author{Jan Vorel}
+\email{jan.vorel@evolvion.com}
+\noaffiliation
+\date{30 December 2026}
+\begin{abstract}
+We consider two extensions of the measurement protocol.
+A local curvature observable with four outcomes certifies
+that the graviton relative entropy can exceed the stationary
+area deficit in dimensions five and higher. If one can instead
+vary the coherent state along a vacuum modular orbit, the
+area deficit approaches the entropy in every dimension
+considered. We use the definitions and normalizations of
+Paper~II. Unprefixed equation, section and result numbers refer to that article.
+\end{abstract}
+\maketitle
+\bookmarksetup{startatroot}
+\input{detector}
+\input{measurement}
+\input{optimality}
+\input{modular}
+\input{orbits}
+\input{bibliography}
+\end{document}

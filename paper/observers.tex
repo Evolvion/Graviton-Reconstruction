@@ -1,0 +1,117 @@
+\sect{Changing the observer at one event}\label{sec:observers}
+
+Here we prove the small-ball formulas used in
+Sections~\ref{sec:finite}--\ref{sec:higher}. Recall the limits
+\eqref{eq:leading} and suppress the event $p$.
+For a positive rapidity $\eta$, let $\overline{\sA}_u(\eta)$ be
+the uniform average of $\sA(u\cosh\eta+e\sinh\eta)$ over all
+unit spatial directions $e\perp u$. This removes the need to
+identify a polarization axis.
+
+\begin{theorem}[Recovery from averages over directions]\label{th:observer}
+For every smooth packet the rest value $\sA(u)$ together with
+the following additional data determines $\sS(u)$.
+\begin{itemize}
+\item In four dimensions one average at any $\eta>0$ suffices.
+With $x=\sinh^2\eta$ and $\hypLap$ the Laplacian on the future unit
+hyperboloid,
+\begin{equation}\label{eq:four-recovery}
+ \boxed{\quad \sS(u)=\frac{\hypLap\sA(u)}{28}
+ =\frac{15\big(\overline{\sA}_u(\eta)-\sA(u)\big)}{14x(5+4x)} .\quad}
+\end{equation}
+\item For $D\ge5$ two averages at distinct positive rapidities
+recover all three weights in \eqref{eq:constant}. One average
+and the rest value leave an ambiguity for some fields.
+\end{itemize}
+The counts are minimal among these averages. For constant
+linearized Weyl curvature throughout the sampled diamonds,
+one may use $D_{p,R,u}$ and $S_{p,R,u}$ directly at fixed $R$.
+\end{theorem}
+
+\subsect{The curvature coefficients}\label{sub:constant}
+
+We first prove \eqref{eq:constant}. In the frame of $u$,
+\begin{equation}\label{eq:weyl-decomp}
+ C_{ijkl}=W_{ijkl}
+ +\frac{\delta_{ik}E_{jl}-\delta_{il}E_{jk}
+             -\delta_{jk}E_{il}+\delta_{jl}E_{ik}}{d-2}.
+\end{equation}
+The three independent parts $W,H,E$ excite respectively tensor,
+vector and scalar quadrupoles. In the following construction
+all amplitudes $f,v,c$ have zero velocity and scale as $r^2$.
+
+\lead{Spatial part}
+The spatial TT field for $W$ is
+\begin{equation}\label{eq:profile}
+ h_{ij}(t,\mathbf x)=-\tfrac13 W_{ikjl}x^kx^l,\qquad h_{0a}=0 .
+\end{equation}
+It is radially tangent. Its Cartesian components are harmonic quadratics, so the field is a
+pure tensor mode of degree two.
+
+\lead{Mixed part}
+Set $h_{ij}=2tK_{ij}$ with
+$K_{ij}=(H_{ijk}+H_{jik})x^k/3$. The algebraic Bianchi identity
+gives $\partial_kK_{ij}-\partial_jK_{ik}=H_{ijk}$. The traces of
+$H$ vanish, so $K$ is TT. The field representing $v$ is
+$-x^i K_{ij}=-H_{ijk}x^ix^k/3$. It is tangent, divergence free
+and harmonic. With $Y_j=x^iK_{ij}$ one has
+$K_{ij}=\partial_iY_j+\partial_jY_i$, so there is no TT angular block.
+
+\lead{Electric part}
+Let $y_i=E_{ij}x^j$ and $Q=x^iy_i$. An explicit TT representative is
+\begin{equation}\label{eq:electric-TT}
+ \begin{aligned}
+ h^E_{ij}&=-t^2 E_{ij}+\frac{P_{ij}}{(d-2)(d+4)},\\
+ P_{ij}&=2(x_i y_j+x_j y_i)-(d+2)r^2E_{ij}\\
+ &\quad+\frac4d(r^2E_{ij}-Q\delta_{ij}) .
+ \end{aligned}
+\end{equation}
+The trace and divergence vanish, and $\Delta h^{E}_{ij}=-2E_{ij}$.
+Its electric part is $E$, its mixed part is zero and every term
+in its spatial curvature pairs $E$ with a metric, so $W=0$.
+The tangential block contains only a trace and a scalar Hessian.
+Indeed $2E$ restricted to tangents of the unit sphere equals the
+sphere Hessian of $Q|_{r=1}$ plus $2Q\gamma$. Thus the only
+displacement is $c$, represented by $Q$. Together with the cutoff
+construction in Appendix~\ref{app:extension} these fields realize
+arbitrary constant Weyl data.
+
+With the sum over unit harmonics understood, the angular norms are
+\begin{equation}\label{eq:three-norms}
+ \left(\sum f^2,\sum v^2,\sum c^2\right)
+ =\frac{\Omega_{d-1}r^4}{d(d+2)}
+   \left(\frac{W^2}{6},\frac{H^2}{6},2E^2\right).
+\end{equation}
+Indeed, the fourth moment of a unit vector is the sum of the three
+metric pairings divided by $d(d+2)$. The trace pairing drops out.
+For $W$ and $H$ the other two contractions give the squared norm
+and half its value by the cyclic identity. The factor $1/9$ comes
+from squaring the metric or vector amplitude. For $E$ they are equal.
+Using $P=D$ at $\ell=2$ in \eqref{eq:normalized},
+\eqref{eq:gap} and \eqref{eq:radial-square} gives
+\eqref{eq:constant}. Its area coefficient agrees with
+\cite[Eq.~(75)]{JSS} at the stationary shape
+$\gamma=1/(3D)$. Their superenergy in our notation is
+$[W^2+4H^2+4(D-2)E^2/(D-3)]/8$.
+
+\lead{Passage to a smooth wave}
+At fixed $t,r$, curvature recovery in Appendix~\ref{app:local}
+expresses $c,v,f$ by angular operations on $r^2C$ in a unit frame.
+Put $(t,r)=R(s,\rho)$ and divide the amplitudes by $R^2$.
+Taylor expansion about $p$ gives the constant-curvature profiles
+plus $O(R\rho^3)$ at $s=0$, also after $\rho\partial_\rho$.
+Their $s$ derivatives are $O(R\rho^2)$. These estimates hold in
+every fixed angular Sobolev norm since the projections and
+inverses in the recovery formulas have at most polynomial
+growth in $\ell$. Equations~\eqref{eq:energy} and
+\eqref{eq:velocity-square} control the integrated remainders.
+The first spatial Taylor term has opposite parity to the
+constant term in each sector. Their angular cross terms vanish,
+and velocities enter only quadratically. Thus
+\begin{equation}\label{eq:small}
+ (D_{p,R,u},S_{p,R,u})=\kappa_R\big[(\sA(u),\sS(u))+O(R^2)\big],
+\end{equation}
+where the coefficients are the right sides of \eqref{eq:constant}
+with the indicated normalization. The estimate is uniform on
+compact sets of velocities. The same Taylor argument applies
+after any fixed number of velocity derivatives.

@@ -1,0 +1,106 @@
+\sect{What the areas determine}\label{sec:conclusion}
+
+The four-dimensional reconstruction has two steps. Do the
+observers determine the local Bel--Robinson tensor? If so, does
+the vacuum equation relate the polarizations across the diamond?
+Seventeen generic velocities settle the first question. The
+second also depends on the placement of the events. In
+\eqref{eq:one-slice}, changing which direction carries the
+oscillation leaves all leading data on one slice unchanged.
+The tilted patches in Theorem~\ref{th:noisy} recover phase
+information from a spatial constraint. For spherical radiation
+an additional frame chosen from the data can succeed where a
+prescribed pair fails. Table~\ref{tab:inputs}
+compares the data required at fixed state.
+\begin{table*}[tb]
+\caption{Area data in one coherent state. The grid rows use the units of Theorem~\ref{th:noisy} with the indicated smoothness. The spherical recovery rows assume an inertial vertex worldline.}\label{tab:inputs}
+\centering
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}l@{\hspace{2em}}l@{}}
+\toprule
+Area data & Recovery or obstruction\\
+\midrule
+One frame, all centers and radii & Sharp worst-case interval (Theorem~\ref{th:ambiguity})\\
+Rest and one or two boost averages at a point & Leading entropy in any $D$ (Theorem~\ref{th:observer})\\
+Regional leading data at 17 generic velocities in $D=4$ & Finite entropy under Theorem~\ref{th:finite}\\
+Leading data at 15 or 16 velocities in $D=4$ & Every 15-tuple and almost every 16-tuple fail (Theorem~\ref{th:finite})\\
+All leading data on the target slice, $D=4$ & Non-null fields can differ in entropy \eqref{eq:one-slice}\\
+$N$ grid events, leading error $\epsilon$, $D=4$ & Entropy error $O(N^{-2/3}+\epsilon)$\\
+$N$ grid events, deficit error $\sigma$, $D=4$ & Error $O(N^{-2/3}+\sigma^{1/4})$ at $\rho=\sigma^{1/8}$\\
+Two radii, $C^4$ fields, $D=4$ & Error $O(N^{-4/3}+\sigma^{2/5})$ by \eqref{eq:multi-radius}\\
+Known axis and tide $\eta$, $C^2$ profile, four observers & Error $O(N^{-2}+\sqrt{\sigma/\eta})$ at one radius (Theorem~\ref{th:one-radius})\\
+Same observers, one common radius chosen freely & Sharp noise term $\sqrt{\sigma/\eta}$ (Theorem~\ref{th:radius-limit})\\
+All leading data and $\sA_2$ in one frame, $D=4$ & Finite entropy for analytic plane waves (Prop.~\ref{prop:twist})\\
+Leading data and $\sA_2$ in two prescribed frames & Spherical waves can remain ambiguous (Prop.~\ref{prop:curved})\\
+Spherical, leading data and $\sA_2$ in three independent frames & Field up to constant phase (Prop.~\ref{prop:curved})\\
+Spherical, fixed leading data and first $\sA_2$ frame & Almost every second frame suffices (Prop.~\ref{prop:curved})\\
+All velocities at a point in $D=5$ & Curvature up to sign on an open set (Prop.~\ref{prop:five})\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\lead{What a finite radius hides}
+For the four transverse observers, increasing the number of
+centers cannot restore frequencies erased by averaging.
+At radius ratio $\rho$ the examples in
+\eqref{eq:invisible-pair} leave an uncertainty of order
+$\rho^6$ even without noise. Smaller balls reduce this
+ambiguity but amplify errors in the deficits by $\rho^{-6}$.
+The balance fixes the best noise exponent in
+Theorem~\ref{th:radius-limit}.
+
+\lead{What the error bounds cost}
+At each of $N$ centers the generic design uses 17 scalar
+readings per radius. The spread set uses 26 and admits the
+linear gains \eqref{eq:gains}. The entropy response in
+\eqref{eq:constant-gain} also includes phase recovery and patch
+alignment. Their stability depends on the curvature gap and cover.
+The near-radiation bound \eqref{eq:near-null-risk} rules out a
+uniform noise guarantee as the gap closes. A numerical
+sample count thus requires information about the field class.
+The model assumes repeated access to the same
+state and bounds errors in the quadratic deficit itself.
+
+\lead{The role of the field equation}
+The reconstruction assumes the vacuum Einstein constraint through
+quadratic order. In four dimensions the resulting bound $D_R\ge S_R$
+also underlies the interaction test of Paper~I \cite{Companion}.
+In higher dimensions the tensor sector violates that bound in
+Einstein vacuum itself.
+
+\lead{Geometry}
+For \eqref{eq:profile} the fixed-volume intrinsic geodesic ball
+on the time-symmetric slice and the stationary ball agree through
+first order in their embeddings. Their quadratic area changes
+coincide by flat stationarity of $A-nV/R$. Fixing the separation
+of two tips requires a separate argument \cite{Wang}.
+Higher-curvature entropy and generalized volume also change
+the comparison \cite{Bueno}. On scaled profiles $h_R(x)=h_1(x/R)$
+a local correction with two extra derivatives and fixed coupling
+of dimension length squared is relatively $O(R^{-2})$. Such terms
+alone cannot repair a finite fractional violation uniformly at
+large $R$ in this expansion.
+
+\lead{Open questions}
+For freely placed noiseless events the minimax error lies
+between $cN^{-2}$ and $CN^{-2/3}$ under the hypotheses of
+Proposition~\ref{prop:resolution}. Sampling in space and time
+can exploit wave propagation in acoustics \cite{ASV}. Whether
+such grids improve the entropy rate for full vacuum fields
+remains open. For a known axis, can several radii or different
+observer speeds improve the square-root noise exponent at
+fixed $C^2$ regularity? The dependence on the event count at
+intermediate radii also remains open.
+
+Can an exceptional set of 16 velocities work for every field in
+Theorem~\ref{th:finite}? Does the frame selection for spherical
+waves extend to moving vertices on accelerated worldlines?
+Above four dimensions the role of the field equations in
+removing pointwise alternatives remains open.
+
+\lead{Data and code}
+The inputs are explicit wave profiles. No observational data
+are used. Appendix~\ref{app:samples} gives the computational
+checks and the scope of the accompanying Lean proofs.
+The exact minor tests one 16-tuple. The generic obstruction
+and the spherical uniqueness argument are analytic.

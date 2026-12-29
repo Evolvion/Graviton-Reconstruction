@@ -1,0 +1,115 @@
+\sect{Reconstruction in four dimensions}\label{sec:finite}
+
+We keep the coherent state fixed and vary the event and the
+observer. For each $(p,u)$ define
+\begin{equation}\label{eq:leading}
+ \sA_p(u)=\lim_{R\downarrow0}\frac{D_{p,R,u}}{\kappa_R},\qquad
+ \sS_p(u)=\lim_{R\downarrow0}\frac{S_{p,R,u}}{\kappa_R}.
+\end{equation}
+In four dimensions this keeps only the coefficient of $R^6$.
+Even for a single target diamond we use data throughout a region.
+In a given frame write $Z=E+\ii B$ and $\zeta=Z_{ij}Z^{ij}$.
+A nonzero curvature is of Petrov type N if its Weyl spinor is a
+fourth power, equivalently $Z$ is proportional to $m_i m_j$
+with $m_i m^i=0$. Let $k$ be its real principal null covector,
+defined up to scale. The rays are orthogonal to wavefronts
+locally if $k\wedge\dd k=0$ on a neighborhood.
+
+We choose the velocities once for the whole region. A generic
+choice lies outside a measure-zero set in $(\mathbb H^3)^m$
+independent of the field. The same $m$ velocities must work for
+every field covered by the theorem. Section~\ref{sub:sample}
+also gives two explicit sets of 26 velocities for linear inversion.
+
+\begin{theorem}[Finite-diamond reconstruction]\label{th:finite}
+Let $U$ be a connected open region of four-dimensional Minkowski
+space. For the smooth packets of Theorem~\ref{th:dimension},
+suppose the nonzero curvature locus is connected and dense in $U$
+and contains no open set of type N with $k\wedge\dd k=0$.
+In particular, smooth curvature that is everywhere nonzero and
+nowhere of type N suffices.
+
+The exact data $\sA_p(u_j)$ for $p\in U$ and the same 17 generic
+velocities $u_j$ at each event determine the curvature on $U$ up
+to a constant duality rotation. They determine $S_R$ for every
+$\overline{\cO}_{p,R,u}\subset U$. If $\zeta$ takes two real-linearly
+independent values, they determine the curvature up to sign and
+also determine every $D_R$.
+
+Within the real-analytic class the conclusions hold as soon as
+there is one nonzero point of type other than N, or a type N
+patch with nonzero twist somewhere.
+
+No set of 15 velocities works for all these fields. Almost
+every 16-tuple also fails. In each case two nonzero constant
+curvatures of type other than N on a bounded region can agree
+on all sampled leading areas and differ in the entropy of a
+target diamond.
+\end{theorem}
+
+The negative statements use the phase retrieval obstruction
+of Refs.~\cite{CEHV,WX}. Section~\ref{sub:sample} shows how
+to match the extra scalar and produce physical pairs.
+
+\begin{proof}
+\textit{Recover the local quadratic data.}
+For a future timelike $q$ set $u=q/\sqrt{-q^2}$ and
+$I=C_{abcd}C^{abcd}=8\Re\zeta$. Normalize the completely symmetric
+trace-free Bel--Robinson tensor by
+$\cT(u,u,u,u)=E^2+B^2$. By \eqref{eq:four} and the smooth limit
+\eqref{eq:small},
+\begin{equation}\label{eq:polynomial}
+ \boxed{\quad F_p(q):=(-q^2)^2\sA_p(u)
+      =7\cT(q,q,q,q)-\tfrac18 I(q^2)^2 .\quad}
+\end{equation}
+Section~\ref{sub:sample} proves that 17 generic velocities recover
+the entire quartic and gives the lower bound. Two traces separate
+the scalar, since $\Box_q^2(q^2)^2=192$ for $\Box_q=\partial_q\cdot\partial_q$.
+Polarization gives the full tensor. Equivalently, on the velocity
+hyperboloid,
+\begin{equation}\label{eq:br}
+ \cT(u,u,u,u)=\frac{\sS_p(u)}6
+             =\frac{\hypLap\sA_p(u)}{168}
+\end{equation}
+where $\hypLap$ is the hyperbolic Laplacian (Theorem~\ref{th:observer}).
+
+\textit{Compare two fields.}
+In spinor notation $\cT$ is a fixed positive multiple of
+$\Psi_{ABCD}\overline\Psi_{A'B'C'D'}$. This rank-one Hermitian
+product fixes the nonzero Weyl spinor up to phase \cite{FS,BL}.
+On a small patch use any nonzero component to write
+$\widetilde\Psi=e^{\ii\chi}\Psi$. The two vacuum Bianchi equations imply
+\begin{equation}\label{eq:phase}
+ \partial^{AA'}\Psi_{ABCD}=0,\qquad
+ (\partial^{AA'}\chi)\Psi_{ABCD}=0 .
+\end{equation}
+If $\dd\chi\ne0$, contracting the primed index with a suitable
+spinor gives a nonzero $\xi^A$ annihilating $\Psi_{ABCD}$.
+In a spin frame containing $\xi^A$ all components with that
+index vanish. Only a multiple of $\xi_A\xi_B\xi_C\xi_D$ remains.
+The kernel is then one-dimensional. Reality of $\dd\chi$ forces
+it to be proportional to $k_{AA'}=\xi_A\bar\xi_{A'}$.
+Consequently any nonzero phase gradient gives an open type N
+patch with $k\wedge\dd k=0$. Under the smooth hypotheses the
+phase ratio is locally constant, hence constant on the connected
+nonzero locus. Continuity extends the relation to $U$.
+In the analytic case one open patch of constant phase suffices
+by the identity theorem, applied to the two curvatures.
+
+\textit{Eliminate the remaining phase.}
+In each real scalar harmonic let $c_E,c_B$ be the coefficients of
+$x^ix^j E_{ij},x^ix^jB_{ij}$. Choose the sign of the associated
+rotated-gradient vector harmonic so that $c_B=\sqrt L\,v$
+as in Appendix~\ref{app:area}. With $L=\ell(\ell+1)$, the two
+normalized amplitudes of \eqref{eq:normalized} are
+\begin{equation}\label{eq:doublet}
+ (z_{\rm S},z_{\rm V})=\frac{(c_E,c_B)}{2\sqrt{L(L-2)}} .
+\end{equation}
+A constant phase rotates this pair and its derivatives by the
+same orthogonal matrix. Their energies \eqref{eq:energy} have
+invariant sum. There are no other modes in four dimensions.
+Finally the known $I$ requires
+$\Re[(e^{2\ii\chi}-1)\zeta(p)]=0$ throughout $U$. Two independent
+values force $e^{2\ii\chi}=1$. A common sign preserves both
+quadratic observables.
+\end{proof}

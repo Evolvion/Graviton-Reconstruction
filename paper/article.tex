@@ -1,0 +1,53 @@
+\documentclass[aps,prd,reprint,10pt,amsmath,amssymb,superscriptaddress,
+  longbibliography,nofootinbib,floatfix]{revtex4-2}
+\newcommand{\fulltitle}{Reconstructing graviton relative entropy from the areas of spacelike balls}
+\newcommand{\subjectline}{Paper II. Finite sampling and stability of graviton entropy reconstruction}
+\input{layout}
+
+\begin{document}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\makeatletter\def\p@subsection{}\makeatother
+\title{\fulltitle}
+\author{Jan Vorel}
+\email{jan.vorel@evolvion.com}
+\noaffiliation
+\date{30 December 2026}
+\input{opening}
+\input{ambiguity}
+\input{reconstruction}
+\input{sampling}
+\input{example}
+\input{radiation}
+\input{spherical}
+\input{polarization}
+\input{stability}
+\input{limits}
+\input{profiles}
+\input{trial}
+\input{dimensions}
+\input{ranks}
+\input{modes}
+\input{gap}
+\input{bounds}
+\input{observers}
+\input{boosts}
+\input{discussion}
+
+\edef\lastmain{\arabic{equation}}
+\appendix
+\counterwithout{equation}{section}
+\setcounter{equation}{\lastmain}
+\renewcommand{\theequation}{\arabic{equation}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\makeatletter\def\p@subsection{}\makeatother
+\input{algebra}
+\input{area}
+\input{radial}
+\input{scalar}
+\input{packets}
+\input{jets}
+\input{frequency}
+\input{verification}
+\input{bibliography}
+\end{document}

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="author" content="Jan Vorel">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Explore how a finite set of noisy area measurements constrains graviton relative entropy. Read the article, calculations and Lean proofs offline.">
+  <title>Paper II · Reconstructing graviton relative entropy from the areas of spacelike balls · Jan Vorel</title>
+  <link rel="stylesheet" href="guide/main.css">
+  <script defer src="guide/main.js"></script>
+  <noscript><style>.interactive{display:none!important}</style></noscript>
+</head>
+<body class="tg-home">
+<a class="tg-skip" href="#content">Skip to content</a>
+<header class="tg-mast">
+  <div class="tg-bar">
+    <a class="tg-brand" href="index.html">
+      <svg viewBox="0 0 42 38" width="42" height="38" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M21 2 38 19 21 36 4 19Z"/>
+        <ellipse cx="21" cy="19" rx="17" ry="5.6" transform="rotate(-22 21 19)" stroke="#ad4926"/>
+        <circle cx="21" cy="19" r="2" fill="currentColor"/>
+      </svg>Graviton entropy
+    </a>
+    <nav aria-label="Paper guide">
+      <a href="index.html#tilt">One tilt</a><a href="index.html#recovery">Reconstruction</a>
+      <a href="index.html#null">Null waves</a><a href="index.html#orbit">Modular flow</a>
+      <a href="letter.html">Article</a><a href="lean.html">Lean</a>
+    </nav>
+    <a class="tg-pdf" href="Graviton-Reconstruction.pdf">Paper PDF&nbsp; ↗</a>
+  </div>
+</header>
+<main id="content" class="tg-wrap" tabindex="-1">
+  <section class="intro">
+    <div><p class="kicker">Paper II · Jan Vorel <span>30 December 2026</span></p>
+      <h1>Can area reveal <em>graviton entropy?</em></h1></div>
+    <div class="lead">
+      <p>Keep one gravitational wave fixed. Can observers moving at different velocities use the areas of small balls to recover the relative entropy in a finite diamond?</p>
+      <p>In four dimensions <strong>17 generic velocities</strong> suffice. For noisy readings we recommend <a href="letter.html#eq-gains">26 spread velocities</a>. With bounded second derivatives and a uniform gap from zero and type N, the sampling error falls as <i>N</i><sup>−2/3</sup> on the grids in Theorem 7.</p>
+      <div class="links"><a href="#finite-sampling">Try noisy measurements ↓</a><a href="letter.html#th-noisy">Read Theorem 7 →</a><a href="letter.html#sub-sample">Why almost every set of 16 fails →</a></div>
+    </div>
+  </section>
+
+  <section class="lesson dark" id="tilt">
+    <div>
+      <p class="kicker">01 <span>Five dimensions</span></p>
+      <h2>One tilt separates two waves</h2>
+      <p>Fix the rest-frame area deficit at one. A vector wave has relative entropy <strong>7/10</strong>. A tensor wave has <strong>7/4</strong>. Every mixture between them gives the same rest-frame deficit.</p>
+      <p>Boost along the known axis with sinh² η = 1/2. The tilted deficit now reveals the tensor fraction. Subtract one from the tilted reading to recover it.</p>
+      <div class="links"><a href="letter.html#eq-tilt">See the boost calculation →</a></div>
+    </div>
+    <div class="interactive">
+      <div class="key"><span class="ink dashed">Rest deficit</span><span class="orange">Tilted deficit</span><span class="sea">Entropy</span></div>
+      <svg class="plot" viewBox="0 0 540 240" id="mixturePlot" role="img" aria-label="The rest deficit stays constant. The tilted deficit rises from one to two, and entropy rises from 0.7 to 1.75."></svg>
+      <div class="control"><label for="mix">Tensor fraction <output for="mix" id="mixValue"></output></label>
+        <div><button data-for="mix" data-value="0">Vector</button><button data-for="mix" data-value="100">Tensor</button></div></div>
+      <input id="mix" type="range" min="0" max="100" step="1" value="60">
+      <div class="readings triple">
+        <div>Rest deficit<output for="mix" id="rest"></output></div>
+        <div>Tilted deficit<output for="mix" id="tilted"></output></div>
+        <div>Entropy<output for="mix" id="entropy"></output></div>
+      </div>
+      <p class="caption">All values are in units of the common rest deficit. The horizontal axis is the tensor fraction in percent.</p>
+    </div>
+  </section>
+
+  <section class="lesson" id="recovery">
+    <div>
+      <p class="kicker">02 <span>Four dimensions</span></p>
+      <h2>From small balls to a finite diamond</h2>
+      <p>The area data give a local quadratic curvature tensor. The vacuum equations relate polarizations at different events. A common rotation of all polarizations leaves the entropy unchanged.</p>
+      <p>For a field affine in spacetime, nine events and 26 velocities in one octant give an exact example. The central value alone is <strong>36</strong>. Including the derivatives gives <strong>616/15</strong>.</p>
+      <p>The exact nine-event answer relies on the affine assumption. For smooth waves the number and placement of events set the accuracy.</p>
+      <div class="links"><a href="letter.html#sub-worked">Follow the inversion →</a><a href="checks/reconstruction.py">Check the arithmetic</a></div>
+    </div>
+    <div class="interactive panel">
+      <div class="control"><label for="strength">Wave amplitude <output for="strength" id="amplitude"></output></label>
+        <div><button data-for="strength" data-value="0">Constant</button><button data-for="strength" data-value="1">Paper</button></div></div>
+      <input id="strength" type="range" min="0" max="2" step="0.05" value="1">
+      <table>
+        <caption>Two of the 26 observer directions</caption>
+        <thead><tr><th scope="col">Event</th><th scope="col">Rest area</th><th scope="col">32 × tilted area</th></tr></thead>
+        <tbody id="samples"></tbody>
+      </table>
+      <div class="readings">
+        <div>Central term<output for="strength">36</output></div>
+        <div>Finite entropy<output for="strength" id="finite"></output></div>
+      </div>
+      <p class="caption">Scale both traveling terms of <a href="letter.html#eq-worked">Eq. (20)</a> together. The table shows leading area coefficients in units of the squared curvature scale. The tilted observer has velocity (5, 0, 0, 3)/4. Entropy uses the normalization of <a href="letter.html#eq-worked-result">Eq. (21)</a>.</p>
+    </div>
+  </section>
+
+  <section class="lesson rule" id="finite-sampling">
+    <div>
+      <p class="kicker">03 <span>Noisy measurements</span></p>
+      <h2>Can the same readings give a better answer?</h2>
+      <p>Here the propagation axis and a constant tidal component are known. Four moving observers at each event recover a weighted average of an unknown wave profile. The exact entropy in this example is <strong>7.251221</strong>.</p>
+      <p>A smaller probe averages over less of the wave. It also produces a weaker signal. Halving the radius multiplies the effect of a fixed absolute error by <strong>64</strong>.</p>
+      <p>The first two columns use linear interpolation. The last two use the same readings and the same cubic spline. Compare one correction with two. The second removes the fourth-order bias. At the chosen radius the noise term scales with the square root of σ. Try fewer events to see the effect of interpolation.</p>
+      <div class="links"><a href="letter.html#eq-four-readings">See the four readings →</a><a href="letter.html#th-one-radius">Read Theorem 9 →</a><a href="letter.html#th-radius-limit">Why one radius has a limit →</a><a href="letter.html#eq-profile-trial">Check the example →</a><a href="checks/profiles.py">Run the calculation</a></div>
+    </div>
+    <div class="interactive panel">
+      <div class="control"><label for="resolution">Events <output for="resolution" id="eventCount"></output></label>
+        <div><button data-for="resolution" data-value="3">9</button><button data-for="resolution" data-value="5">33</button><button data-for="resolution" data-value="7">129</button><button data-for="resolution" data-value="10">1,025</button></div>
+      </div>
+      <input id="resolution" type="range" min="3" max="10" step="1" value="10">
+      <table>
+        <caption>Absolute entropy error by radius and correction</caption>
+        <thead><tr><th scope="col">Noise σ</th><th scope="col">Direct<br>ρ₈</th><th scope="col">One<br>ρ₁₀</th><th scope="col">One<br>ρ₁₂</th><th scope="col">Two<br>ρ₁₂</th></tr></thead>
+        <tbody id="noiseRows"></tbody>
+      </table>
+      <div class="readings">
+        <div>One at σ = 10⁻⁷<output for="resolution" id="firstError"></output></div>
+        <div>Two at σ = 10⁻⁷<output for="resolution" id="correctedError"></output></div>
+      </div>
+      <p class="caption" id="noiseCaption"></p>
+    </div>
+  </section>
+
+  <section class="lesson rule" id="null">
+    <div>
+      <p class="kicker">04 <span>Plane waves</span></p>
+      <h2>What a leading area can miss</h2>
+      <p>Change how quickly the polarization rotates while keeping the tidal amplitude fixed. Every observer’s leading area coefficient stays the same. In the displayed frame its normalized value is seven.</p>
+      <p>At a fixed radius the entropy falls towards zero. The next term in the area, of order <i>R</i>⁸, detects the missing frequency. For analytic plane waves it restores entropy recovery.</p>
+      <div class="links"><a href="letter.html#eq-null-response">Read the exact formula →</a><a href="lean.html#PlaneWave">Inspect the rigidity proof</a><a href="#spherical">Try a curved front ↓</a></div>
+    </div>
+    <div class="interactive">
+      <div class="key"><span class="orange dashed">Leading area</span><span class="sea">Finite entropy</span></div>
+      <svg class="plot" viewBox="0 0 540 240" id="frequencyPlot" role="img" aria-label="With fixed leading area seven, the entropy decreases from six to about 0.554 over the range."></svg>
+      <div class="control"><label for="frequency">Frequency × radius, ωR <output for="frequency" id="freqValue"></output></label>
+        <div><button data-for="frequency" data-value="0">Static</button><button data-for="frequency" data-value="12">ωR = 12</button></div></div>
+      <input id="frequency" type="range" min="0" max="12" value="5" step="0.05">
+      <div class="readings">
+        <div>Leading area<output for="frequency">7</output></div>
+        <div>Finite entropy<output for="frequency" id="response"></output></div>
+      </div>
+      <p class="caption">Both curves use the dimensionless normalization of Figure 1. The horizontal line retains only the leading term. The <a href="letter.html#fig-null">finite-radius area</a> changes with frequency.</p>
+    </div>
+  </section>
+
+  <section class="lesson rule" id="spherical">
+    <div>
+      <p class="kicker">05 <span>Spherical waves</span></p>
+      <h2>Which way does the observer move?</h2>
+      <p>Two spherical waves have the same leading area for every observer. In the rest frame and for every boost along the <i>z</i>-axis, even the next area coefficients agree.</p>
+      <p>At the event in Proposition 5, compare observers moving at the same speed along <i>z</i> and along <i>y</i>. The transverse observer can distinguish the waves. For each fixed wave from an inertial source, almost every second frame works once the leading data are known. At speed 3/5 the first difference in normalized entropy is <strong>(625/128) R²</strong>.</p>
+      <div class="links"><a href="letter.html#prop-curved">Read Proposition 5 →</a><a href="letter.html#eq-sphere-split">See the coefficient</a></div>
+    </div>
+    <div class="interactive">
+      <div class="key"><span class="ink dashed">Axial difference</span><span class="orange">Transverse difference</span></div>
+      <svg class="plot" viewBox="0 0 540 240" id="spherePlot" role="img" aria-label="The difference in the second entropy coefficient stays zero for axial boosts. For transverse boosts it reaches 4.8828125 at speed 0.6."></svg>
+      <div class="control"><label for="speed">Speed, v/c <output for="speed" id="speedValue"></output></label>
+        <div><button data-for="speed" data-value="0">Rest</button><button data-for="speed" data-value="0.6">v/c = 3/5</button></div></div>
+      <input id="speed" type="range" min="0" max="0.6" value="0.6" step="0.01">
+      <div class="readings">
+        <div>Along z · ΔS₂<output for="speed" id="axial"></output></div>
+        <div>Along y · ΔS₂<output for="speed" id="transverse"></output></div>
+      </div>
+      <p class="caption">The curves show the difference in the coefficient of <i>R</i>² in <i>S</i><sub>R</sub>/κ<sub>R</sub> at (1, 1, 0, 0), in the units of <a href="letter.html#eq-sphere-pair">Eq. (25)</a>. Higher powers of the radius are omitted.</p>
+    </div>
+  </section>
+
+  <section class="lesson rule" id="orbit">
+    <div>
+      <p class="kicker">06 <span>Changing the state</span></p>
+      <h2>Two different limits</h2>
+      <p>Keep the diamond fixed and evolve each state with the vacuum modular flow. This is a separate experiment. It preserves relative entropy while the measured deficit approaches that entropy.</p>
+      <p>Start with the same five-dimensional pair as before. Both deficits begin at one. One approaches 7/4 from below, the other 7/10 from above.</p>
+      <div class="links"><a href="letter.html#prop-orbit">Read Proposition S2 →</a><a href="letter.html#fig-orbit">Compare detector thresholds</a><a href="Graviton-Reconstruction-Supplement.pdf">Supplement PDF ↗</a></div>
+    </div>
+    <div class="interactive">
+      <div class="key"><span class="sea">Tensor deficit</span><span class="orange">Vector deficit</span></div>
+      <svg class="plot" viewBox="0 0 540 240" id="orbitPlot" role="img" aria-label="The tensor deficit rises while the vector deficit falls, approaching their distinct relative entropies."></svg>
+      <div class="control"><label for="tau">Modular rapidity, |τ| <output for="tau" id="tauValue"></output></label>
+        <div><button data-for="tau" data-value="0">Initial</button><button data-for="tau" data-value="6">Late</button></div></div>
+      <input id="tau" type="range" min="0" max="6" step="0.05" value="2">
+      <div class="readings">
+        <div>Tensor deficit<output for="tau" id="tensor"></output></div>
+        <div>Vector deficit<output for="tau" id="vector"></output></div>
+      </div>
+      <p class="caption">These are quadratic area deficits divided by their common initial value. The state changes along each curve.</p>
+    </div>
+  </section>
+
+  <section class="results rule" id="proof">
+    <p class="kicker">Evidence <span>Article and companion files</span></p>
+    <h2>Where to check each step</h2>
+    <div class="pair">
+      <div>
+        <h3>Assumptions and limits</h3>
+        <p>The comparison concerns coherent free gravitons around Minkowski space and stationary balls at fixed proper volume. It uses the vacuum Einstein constraint through quadratic order.</p>
+        <p>Paper I varies known waves to recover the interaction. Paper II assumes Einstein vacuum and varies the observer. Theorem 3 treats exact data across a region. Theorem 7 gives error bounds for the same velocities at finitely many events. For a known wave axis and reference tide, Theorems 9 and 10 give the best noise exponent for four fixed observers at one common radius. Two waves can agree in every measured area and still have different target entropies.</p>
+        <div class="links"><a href="letter.html#tab-inputs">Compare the data sets →</a><a href="letter.html#sec-conclusion">Open questions</a></div>
+      </div>
+      <div>
+        <h3>Formal and numerical checks</h3>
+        <p>Lean covers the phase and spinor arguments, analytic plane-wave rigidity, reduced mode comparison, selected noise and minimax estimates, and recovery from boost averages. The local curvature algebra and geometric reduction are proved in the article.</p>
+        <p>The <a href="letter.html#sub-trial">two-patch calculation</a> selects two different tilts, recovers the phases and joins the fields. At 31,250 events the <a href="letter.html#eq-constant-gain">largest first-order response</a> to one constant error per velocity fell from 405.78 to 7.368 with the spread set. A <a href="letter.html#eq-trial-finite">finite-radius test</a> compares both noise signs against the same grid with exact leading inputs.</p>
+        <div class="links"><a href="lean.html">Search the proofs →</a><a href="README.md">Reproduce the results</a></div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <a href="#content">Back to the beginning ↑</a><a href="paper/article.tex">LaTeX source</a>
+    <a href="CITATION.bib">Cite the paper</a><a href="mailto:jan.vorel@evolvion.com">Jan Vorel ↗</a>
+  </footer>
+</main>
+</body>
+</html>

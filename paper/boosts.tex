@@ -1,0 +1,121 @@
+\subsect{How the area changes under boosts}
+
+Use the three contractions
+\[
+ \begin{gathered}
+ I=C_{abcd}C^{abcd},\qquad J=C_{uabc}C_u{}^{abc},\\
+ X=E_{ab}E^{ab},\quad E_{ab}=C_{aubu}.
+ \end{gathered}
+\]
+An index $u$ denotes contraction with the observer. By
+\eqref{eq:weyl-decomp}, $I=W^2-4H^2+4(D-2)E^2/(D-3)$ and
+$J=H^2-2E^2$. Therefore, with $c_D=4(3D+2)/D$,
+\begin{equation}\label{eq:invariants}
+ \sA=I+8J+c_D X,\qquad
+ \sS=\tfrac{D+2}{4}I+\tfrac{(D+2)^2}{D}J+
+             \tfrac{(D+2)^2}{D-1}X .
+\end{equation}
+This degree-four dependence on velocity makes an exact finite
+reconstruction possible.
+
+Use $\hypLap=\mathrm{div}\,\mathrm{grad}$, the sum of second rapidity
+derivatives at $u$ along an orthonormal set of spatial axes.
+For an ambient homogeneous polynomial of degree $k$ its restriction
+obeys $\hypLap P=\Box_u P+k(k+D-2)P$. In particular,
+\begin{equation}\label{eq:laplace}
+ \hypLap I=0,\; \hypLap J=2I+2D J,\;
+ \hypLap X=6J+4(D+2)X .
+\end{equation}
+For the last identity $\Box_u E_{ab}=0$ by tracelessness and
+$\partial_{u^m}E_{ab}=C_{ambu}+C_{aubm}$. The two diagonal
+contractions of this derivative give $J$ each, and the cross
+contraction gives $J/2$ by the cyclic identity. Thus $\Box_u X=6J$.
+
+The average over directions is a quadratic polynomial in
+$x=\sinh^2\eta$ since odd powers of $e$ vanish. The radial part of the hyperbolic
+Laplacian is $\partial_\eta^2+(d-1)\coth\eta\,\partial_\eta$.
+Applying it at zero, once and twice, gives
+\begin{equation}\label{eq:average}
+ \overline{\sA}_u(\eta)=\sA(u)
+ +\frac{x}{2d}\hypLap\sA(u)
+ +\frac{x^2}{8d(d+2)}(\hypLap-2D)\hypLap\sA(u).
+\end{equation}
+Each average can be obtained from finitely many orientations.
+Give total weight $2/(d+2)$ uniformly to the $2d$ signed coordinate
+axes and $d/(d+2)$ uniformly to the $2^d$ vectors
+$(\pm1,\ldots,\pm1)/\sqrt d$. The odd moments vanish, and the
+second and fourth moments agree with those of the sphere.
+
+\begin{proof}[Proof of Theorem~\ref{th:observer}]
+Let $w_W,w_H,w_E$ denote the three nonnegative contributions
+to $\sA$ in \eqref{eq:constant}. For each column $i$, define
+$g_i,k_i$ by its contribution to \eqref{eq:average},
+\begin{equation}\label{eq:response}
+ w_i\left(1+\frac{g_i}{2d}x
+             +\frac{c_D k_i}{8d(d+2)}x^2\right).
+\end{equation}
+Substitution of \eqref{eq:laplace} gives
+\begin{equation}\label{eq:response-matrix}
+ \begin{array}{c|ccc}
+ i & W & H & E\\ \hline
+ g_i & 16 & 4D+2+12/D & 4(D-1)(D+3)/3\\[2pt]
+ k_i & 12 & 6D & 2D^2(D-1)/3\\[2pt]
+ \sS_i/w_i & (D+2)/4 & (D+2)/(2D) & (D+2)/(2(D-1))
+ \end{array}
+\end{equation}
+In four dimensions the first column is absent. Since
+$J=-I/4$, we have $\sA=7\sS/6-I/8$ and $\hypLap\sS=24\sS$.
+The Laplacian removes the observer-independent term and gives
+$\hypLap\sA=28\sS$. Substitution in \eqref{eq:average} yields
+\eqref{eq:four-recovery}. The family following \eqref{eq:four}
+shows that the rest value alone does not suffice.
+
+For $D\ge5$, interpolate \eqref{eq:average} from the rest value
+and two distinct positive values of $x$. This gives the three
+sums $\sum w_i,\sum g_i w_i,\sum k_i w_i$. The determinant of the
+matrix with rows $1,g_i,k_i$ is
+\[
+ \frac{4(D-2)(D-3)(2D+3)(D^2-4D-6)}{3D}.
+\]
+It is nonzero for every integer $D\ge5$. Solve for the three
+$w_i$ and use the last row of \eqref{eq:response-matrix}. This is
+an exact-data statement. Interpolation amplifies errors as the
+two speeds approach each other or zero.
+
+For necessity, fix any $x>0$ and normalize the rest deficit to
+one. Both $g_i$ and $k_i$ increase strictly from $W$ to $H$ to
+$E$. A suitable mixture of $W$ and $E$ therefore has the same
+average as a pure $H$ field. Yet both $W$ and $E$ have strictly
+larger entropy per unit area than $H$. Orthogonal superposition
+of the constant fields realizes the mixture. One average thus
+leaves two different entropies at exactly the same input.
+\end{proof}
+
+\lead{Why the small-ball qualification matters}
+The identity $28S_R=\hypLap D_R$ fails for general finite balls in
+four dimensions. Choose a nonzero TT wave with smooth compact
+momentum support away from zero. On the central slice of each
+nearby frame, its TT data and their first two boost derivatives
+are Schwartz. This follows by transforming the mass shell and
+applying the smooth TT projection away from zero. In
+\eqref{eq:rim} and \eqref{eq:fixed-volume} the surface terms and
+the harmonic graph correction then decay faster than any power
+of $R^{-1}$. Indeed the boundary data have this decay in every
+angular Sobolev norm, and the harmonic extension multiplies a
+degree $\ell$ by $(r/R)^\ell$ with at most polynomial factors in
+$R,\ell$ for its first two derivatives. Hence, also through two
+velocity derivatives,
+\[
+ \begin{aligned}
+ D_{p,R,u}&=\frac{R}{64G_4\hbar}
+ \int_{\mathbb R^3}\big(|\dot h|^2+|\partial h|^2\big)\,\dd^3x
+ +O(R^{-1})\\
+ &=\frac{\pi R}{\hbar}(-P\cdot u)+O(R^{-1}) .
+ \end{aligned}
+\]
+Here $P$ is the free four-momentum from \eqref{eq:action}.
+The leading term is linear in $u$, so $(\hypLap D_R)/D_R\to3$.
+Theorem~\ref{th:dimension} gives $28S_R/D_R\ge21$.
+The finite-radius problem therefore requires more information
+than this boost derivative of the target deficit. Theorem~\ref{th:finite}
+uses the leading coefficients at different events.

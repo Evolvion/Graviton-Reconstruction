@@ -1,0 +1,195 @@
+\sect{Identical areas in one rest frame}\label{sec:ambiguity}
+
+Let $U$ be a bounded open region containing the closed target
+diamond. The data available to an observer of velocity $u$ are the
+function
+\begin{equation}\label{eq:data}
+ \mathbf D_u[h](p',r)=D_{p',r,u}[h],
+ \qquad \overline{\cO}_{p',r,u}\subset U .
+\end{equation}
+Subscripts $p',r,u$ restore the event, radius and velocity suppressed
+in \eqref{eq:definitions}. We allow all centers and times, with exact
+values and no measurement noise. The datum for each ball is one
+number. It contains neither the shape of the rim nor its local
+curvature.
+
+\begin{theorem}[Sharp ambiguity in a fixed frame]\label{th:ambiguity}
+There exists a nonzero data function \eqref{eq:data} compatible
+with every target entropy in $[D_R/b_D,D_R/a_D]$. For any rule
+$\widehat S$ estimating the target entropy from these data, the
+optimal worst-case relative error is
+\begin{equation}\label{eq:risk}
+ \begin{gathered}
+ \inf_{\widehat S}\ \sup_{h:\,S_R[h]>0}
+ \left|\frac{\widehat S(\mathbf D_u[h])}{S_R[h]}-1\right|\\
+ =\frac{b_D-a_D}{b_D+a_D}
+ =\begin{cases}
+  1/7 & D=4,\\
+  (D-2)/(D+2) & D\ge5 .
+ \end{cases}
+ \end{gathered}
+\end{equation}
+The supremum is over the packets of Theorem~\ref{th:dimension}
+admissible throughout $U$. An optimal estimate is $6D_R/7$ in
+four dimensions and $D_R$ in higher dimensions.
+The minimax error is unchanged if the curvature is required
+to vary with both space and time.
+\end{theorem}
+
+\subsect{Two waves and a continuous ambiguity}
+
+We start with constant \emph{linearized} Weyl curvature $C$
+near $U$. In the frame of $u$ let $E_{ij}=C_{0i0j}$,
+$H_{ijk}=C_{0ijk}$ and let $W$ be the trace-free part of $C_{ijkl}$
+as a spatial Riemann tensor. Squares denote full spatial contractions.
+It is useful to set
+\begin{equation}\label{eq:kappa}
+ \kappa_R=\frac{\Omega_{d-1}R^{d+3}}{96d(d+2)(d+4)G_D\hbar}.
+\end{equation}
+For each diamond in this patch, Section~\ref{sub:constant} gives the exact identities
+\begin{equation}\label{eq:constant}
+ \begin{aligned}
+ \frac{D_R}{\kappa_R}
+    &= W^2+4H^2+\frac{12(D-2)}{D(D-3)}E^2,\\
+ \frac{4S_R}{(D+2)\kappa_R}
+    &= W^2+\frac8D H^2+\frac{24(D-2)}{D(D-1)(D-3)}E^2 .
+ \end{aligned}
+\end{equation}
+
+\lead{Five and higher dimensions}
+Use the one-forms $\alpha=x_1\dd x_2-x_2\dd x_1$ and
+$\beta=x_3\dd x_4-x_4\dd x_3$. Write $\alpha\odot\beta=\alpha\otimes\beta+\beta\otimes\alpha$. For a nonzero constant
+$A_0$ of dimension inverse length squared, take
+\begin{equation}\label{eq:matched-pair}
+ \begin{gathered}
+ T=A_0\,\alpha\odot\beta,\qquad
+ V_j=2A_0\,t\,\alpha\odot\dd x_j\quad(j=3,4),\\
+ h_\theta=T\cos\theta+V_3\sin\theta .
+ \end{gathered}
+\end{equation}
+These metric perturbations are transverse traceless (TT) and solve
+the free wave equation. The wave $T$ has only $W$, with
+$W^2=48A_0^2$. The wave $V_3$ has only $H$, with $H^2=12A_0^2$.
+The relevant components are
+\[
+ \begin{aligned}
+ (W_{1234},W_{1324},W_{1423})&=A_0(-2,-1,1) &&(T),\\
+ (H_{123},H_{213},H_{312})&=A_0(1,-1,-2) &&(V_3).
+ \end{aligned}
+\]
+The curvature symmetries supply the remaining entries.
+Consequently,
+\begin{equation}\label{eq:family}
+ \boxed{\begin{gathered}
+ D_R[h_\theta]=48\kappa_R A_0^2,\\
+ \frac{S_R[h_\theta]}{D_R[h_\theta]}
+ =\frac{D+2}{4}\cos^2\theta+\frac{D+2}{2D}\sin^2\theta .\end{gathered}}
+\end{equation}
+For $D=5$ the ratio ranges from $7/10$ to $7/4$ on every ball in~\eqref{eq:data}.
+
+\lead{Four dimensions}
+Now $W=0$. Let $B_{ij}=({}^\star C)_{0i0j}$ be the magnetic
+part, so $H^2=2B^2$. Equation~\eqref{eq:constant} becomes
+\begin{equation}\label{eq:four}
+ (D_R,S_R)=\frac{\pi R^6}{420G_4\hbar}
+ \left(E^2+\tfrac43 B^2,\ E^2+B^2\right).
+\end{equation}
+Let $Q=\mathrm{diag}(1,1,-2)$. Take $h_\theta$ with constant curvature
+\begin{equation}\label{eq:axis}
+ E=\tfrac{2}{\sqrt3}A_0 Q\cos\theta,\qquad
+ B=A_0 Q\sin\theta .
+\end{equation}
+Again $D_R=48\kappa_R A_0^2$, with $S_R/D_R=\cos^2\theta+\tfrac34\sin^2\theta$.
+Here the missing information is the division of the curvature
+between electric and magnetic parts.
+
+\lead{Realization by packets}
+Enclose $\overline U$ in a larger diamond. The construction in
+Section~\ref{sub:constant} and Appendix~\ref{app:extension} realizes
+each constant Weyl tensor there with smooth data of finite
+one-particle norm and a vacuum extension. The polynomial fields
+need only hold locally, up to linearized gauge. Translating the
+origin changes a quadratic metric by an affine term with zero
+linearized curvature. Both quantities in \eqref{eq:constant}
+therefore have the stated values throughout the patch.
+
+\lead{The minimax estimate}
+The two families fill the entire interval, whose endpoint ratio
+is $b_D/a_D$. At their common input let $x=\widehat S/D_R$.
+The worst error is at least
+$\max\{|a_Dx-1|,|b_Dx-1|\}$. Equalizing the two endpoint errors
+gives $x=2/(a_D+b_D)$. By Theorem~\ref{th:dimension} the rule
+$\widehat S=2D_R/(a_D+b_D)$ attains this bound for every packet.
+
+\subsect{An exact ambiguity for varying curvature}\label{sub:varying}
+
+In every dimension considered here, add the same time-dependent
+wave to all members of the family,
+\begin{equation}\label{eq:pulse}
+ p_F=F(t-x_3)\big(\dd x_1^2-\dd x_2^2\big),\qquad
+ h_{\theta,\epsilon}=h_\theta+\epsilon p_F .
+\end{equation}
+Choose a smooth $F$ with nonconstant second derivative in the
+patch. For example $F(s)=\cos(\omega s)$ allows any wavelength.
+These local TT data solve the wave equation. Appendix~\ref{app:extension}
+realizes them inside a larger diamond by finite-norm packets.
+
+Consider the quarter-turn in the $x_1,x_2$ plane about the center
+of \emph{each} ball. It fixes the curvature of $h_\theta$. In
+four dimensions this follows from the repeated eigenvalue of $Q$
+in \eqref{eq:axis}. For $D\ge5$ the rotation about the origin
+preserves $\alpha,\beta,\dd x_3$ in \eqref{eq:matched-pair},
+and translation leaves the curvature unchanged. The same rotation sends
+$p_F$ to $-p_F$ at any center.
+
+Both $D_R$ and $S_R$ are rotation-invariant quadratic forms of the
+local curvature data, by Section~\ref{sec:sector}. The mixed term
+changes sign and therefore vanishes. For every ball in~\eqref{eq:data},
+\begin{equation}\label{eq:pulse-sum}
+ \begin{aligned}
+ D_R[h_{\theta,\epsilon}]&=48\kappa_R A_0^2+\epsilon^2D_R[p_F],\\
+ S_R[h_{\theta,\epsilon}]&=S_R[h_\theta]+\epsilon^2S_R[p_F].
+ \end{aligned}
+\end{equation}
+Thus the entire data function is independent of $\theta$, while
+the entropy difference between the two endpoints is unchanged.
+
+At a fixed target let $S_+>S_-$ be the endpoint entropies for
+$\epsilon=0$ and $s=S_R[p_F]$. For any $\epsilon\ne0$, one common
+input forces a worst-case relative error of at least
+\[
+  \frac{S_+-S_-}{S_++S_-+2\epsilon^2s}.
+\]
+Taking $\epsilon\to0$ proves the final assertion of
+Theorem~\ref{th:ambiguity}. The supremum requires no continuity
+of the estimator. This example uses a rotation symmetry and
+makes no claim about uniqueness for a generic wave.
+
+\subsect{One tilt distinguishes the two waves}\label{sub:tilt}
+
+Return to the pair \eqref{eq:matched-pair} in $D\ge5$ without the
+added wave. Keep the event fixed and use a ball at rest in the primed
+coordinates $t=c_\eta t'+s_\eta x'_3$,
+$x_3=c_\eta x'_3+s_\eta t'$, where $c_\eta=\cosh\eta$ and
+$s_\eta=\sinh\eta$. In \eqref{eq:matched-pair} the transformed $T$
+is equivalent to $c_\eta T'+s_\eta V'_4$ and $V_3$ is equivalent
+to $V'_3$. Indeed $t'\dd x_4-x_4\dd t'=2t'\dd x_4-\dd(t'x_4)$
+and $t\dd x_3-t'\dd x'_3$ is exact. A term $\alpha\odot\dd F$
+is pure gauge since $\alpha$ is a Killing one-form. The three
+primed waves are orthogonal for the area form and have equal
+deficits. Hence
+\begin{equation}\label{eq:tilt}
+ \frac{D_{p,R,u_\eta}[h_\theta]}{D_{p,R,u}[h_\theta]}
+      =1+2\sinh^2\eta\,\cos^2\theta .
+\end{equation}
+One nonzero tilt along this known axis determines the rest-frame
+entropy of this family whenever both diamonds fit in the patch.
+In five dimensions a tilt with $\sinh^2\eta=1/2$ gives a
+particularly simple test. Write $r_\eta$ for the measured ratio
+in~\eqref{eq:tilt}. Then $r_\eta=2$ for the tensor wave and
+$r_\eta=1$ for the vector wave. For every mixture in this family,
+\[
+  \frac{S_R}{D_R}=\frac7{10}+\frac{21}{20}(r_\eta-1).
+\]
+This test uses the known axis. We now remove that assumption by
+using the leading small-ball data across the region.

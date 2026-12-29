@@ -1,0 +1,87 @@
+\sect{What a local detector can see}\label{sec:meter}
+
+Let $d=D-1$, $n=D-2$ and $\cO_R$ be the causal diamond of
+the radius-$R$ ball. For a coherent state of amplitude
+$\lambda$ write $S_R$ for the quadratic coefficient of its
+relative entropy on the interior curvature algebra, and
+$D_R$ for the quadratic stationary area deficit at fixed
+proper volume in units of $4G_D\hbar$.
+
+In $D\ge5$ the tensor wave $T$ and vector wave $V_3$ of
+\papereqref{eq:matched-pair} have equal deficits. Only the
+first has nonzero purely spatial Weyl curvature. A local
+observable of this curvature can certify $S_R>D_R$ without
+evaluating the full entropy. For finite outcomes with probabilities
+$p_i(\lambda)$ and $p_i(0)>0$, data processing gives
+\begin{equation}\label{eq:fourobs}
+ \frac{\mF}{2}=\frac12\sum_i\frac{p_i'(0)^2}{p_i(0)}\le S_R .
+\end{equation}
+Half the Fisher information $\mF$ is the quadratic coefficient of the classical relative entropy.
+
+\lead{The signal}
+Let $W$ be any nonzero algebraic Weyl tensor on Euclidean
+$\mathbb R^d$, $d\ge4$. Consider the static wave
+$h_{ij}=-W_{ikjl}x^kx^l/3$, $h_{0a}=0$, as in
+\papereqref{eq:profile}. Since $C_{0i0j}=0$,
+a particle at rest feels no linear tidal acceleration.
+For $C_{ijkl}=W_{ijkl}$ consider the spatial curvature along
+the central worldline, projected onto the known template $W$,
+\begin{equation}\label{eq:detector}
+ \begin{gathered}
+ Z(t)=\frac{W^{ijkl}}{|W|}\widehat C_{ijkl}(t,\mathbf0),\\
+ Y=\int_{\mathbb R}w(t/R)Z(t)\,\dd t,\\
+ w(x)=(1-x^2)_+^{\sigma},\quad \sigma=\frac{d+2}{2},
+ \end{gathered}
+\end{equation}
+where $\widehat C$ is the free Weyl field. For \papereqref{eq:profile},
+$Y$ is Gaussian with mean $\lambda m$ and variance $V_0$.
+
+\begin{proposition}[A finite local test]\label{prop:test}
+For the packet \papereqref{eq:profile} in $D\ge5$, a smooth curvature
+smearing supported strictly inside $\cO_R$ admits a four-outcome
+measurement with $D_R<\mF_4/2\le S_R$. Three outcomes suffice for
+$D\ge6$ and two for $D\ge8$. With unrestricted outcomes, the
+limiting observable $Y$ maximizes Fisher information at the vacuum
+over all measurements on one copy in $\cA(\cO_R)$.
+\end{proposition}
+
+\lead{Four outcomes}
+Section~\ref{app:optimal} derives the area from the vacuum
+constraint and the variance from the free action. With $\mF_Y=m^2/V_0$,
+\begin{equation}\label{eq:ratio}
+ \boxed{\begin{aligned}
+ \rho_D:=\frac{\mF_Y}{2D_R}&=
+ \frac{(D+2)(D+3)}{4\pi}
+ \left[\frac{\Gamma((D+3)/2)}{\Gamma((D+4)/2)}\right]^2\\
+ &>\frac{D+2}{2\pi}>1 .\end{aligned}}
+\end{equation}
+Bin $Y/\sqrt{V_0}$ at the three thresholds $-1,0,1$. This retains $0.88244675\ldots$ of $\mF_Y$. In five
+dimensions $\rho_5=2048/(175\pi^2)$, so $\mF_4/(2D_R)=1.046358\ldots$.
+In every $D\ge6$ the lower bound in \eqref{eq:ratio} suffices.
+Interior smooth approximations preserve these strict inequalities.
+
+For $W$ chosen from $T$, the mean on
+$h_\theta=T\cos\theta+V_3\sin\theta$ acquires a factor
+$\cos\theta$ at fixed variance. Thus $\mF_4[h_\theta]=\cos^2\theta\,\mF_4[T]$
+for this projection, even though the area stays fixed.
+
+\begin{table}[tb]
+\caption{The static quadrupole. Each Fisher information $\mF_j$ is shown in units of $2D_R$. Bold marks the coarsest tested binning
+that beats the area cost. The unbinned result is in the last
+column. Only the second column uses the full entropy calculation
+in Section~\paperref{sec:bounds}.}\label{tab:meter}
+\centering
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{cccccc}
+\toprule
+$D$ & $D_R/S_R$ & $\mF_2$ & $\mF_3$ &
+ $\mF_4$ & $\mF_Y$\\
+\midrule
+ 5 & $4/7$  & $0.755$ & $0.960$ & $\mathbf{1.046}$ & $1.186$\\
+ 6 & $1/2$  & $0.857$ & $\mathbf{1.090}$ & $1.188$ & $1.346$\\
+ 7 & $4/9$  & $0.959$ & $\mathbf{1.219}$ & $1.329$ & $1.506$\\
+ 8 & $2/5$  & $\mathbf{1.060}$ & $1.349$ & $1.470$ & $1.665$\\
+11 & $4/13$ & $\mathbf{1.365}$ & $1.736$ & $1.892$ & $2.144$\\
+\bottomrule
+\end{tabular}
+\end{table}

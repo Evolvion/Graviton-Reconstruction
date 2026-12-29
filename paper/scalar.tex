@@ -1,0 +1,87 @@
+\subsect{Scalar modes}
+
+Let $a$ be the coefficient of $X_{rr}$ for a scalar-type TT
+tensor $X$. Introduce
+\[
+ \begin{gathered}
+ p_a=(\dr+n+1)a,\qquad \chi_a=(\dr+2)p_a-La,\\
+ U[a]=p_a^2+\frac{2L}n a p_a+\frac Ln a^2 .
+ \end{gathered}
+\]
+Here $\chi_a$ is the coefficient of $x^ix^j\Delta X_{ij}$.
+Write $U[a,b]$ for the symmetric polarization of $U$. The mixed
+component is $(p_a/L)D_A Y_\ell$. Equations~\eqref{eq:divergence}
+and \eqref{eq:angular-norms} give
+\begin{align}
+ \|X\|^2
+  &=\frac{n+1}{n}a^2+\frac{2p_a^2}L
+          +\frac1M\left[(\dr+n+1)p_a-\frac Ln a\right]^2,\nonumber\\
+ M\|X\|^2&=\chi_a^2+(n-1)(\dr+n+1)U[a].
+ \label{eq:scalar-norm}
+\end{align}
+The second line is the expansion of the first using
+$\dr a=p_a-(n+1)a$. It serves for both parts of the area.
+
+\lead{The stationary filling}
+For $X=K_1$, $\dot E=-\Delta K_1$ since the time graph adds a
+harmonic Hessian. Thus $\chi_a=-\dot c$. With
+$q=p_a-(\ell+n-1)a$ we have
+\[
+ \begin{aligned}
+ \chi_a&=(\dr+\ell+n+1)q,\\
+ U[a]&=q^2+\left(\ell+n-1+\frac Ln\right)(\dr+n+3)a^2 .
+ \end{aligned}
+\]
+Regularity identifies $q$ with $q_c$ from \eqref{eq:primitive}.
+By \eqref{eq:radial-rules},
+$I[(\dr+n+1)U]=J[r^2 U]$. In this last integral the derivative
+term contributes $(\ell+n-1+L/n)R^{n+2}a(R)^2$.
+It vanishes since $(K_1)_{rr}|_R=0$. We obtain
+\begin{equation}\label{eq:scalar-velocity}
+ M I[\|K_1\|^2]=I[\dot c^2]+(n-1)\cQ[c].
+\end{equation}
+
+\lead{The spatial rim}
+For $X=h$ write $a=s_\ell$, $p=p_a$ and $\chi=\chi_a=-2c$.
+The radial coefficient of $\Delta h$ is $\chi/r^2$, with
+$\chi_{\chi/r^2}=\Delta_\ell\chi$.
+Apply \eqref{eq:product} and the polarized form of
+\eqref{eq:scalar-norm}. Subtracting the scalar gradient term gives
+\begin{align}
+ &\frac{M I[\|\partial h\|^2]-I[W[\chi]]}{n-1}\nonumber\\
+ &\quad=\tfrac12 I[\Delta_0(\dr+n+1)U[a]]
+      -I[(\dr+n+1)U[a,\chi/r^2]]\nonumber\\
+ &\quad=J[\chi^2]+R^n\left[\tfrac12\dr U[a]
+                   -\left(p+\tfrac Ln a\right)\chi\right]_{r=R}.
+ \label{eq:scalar-gradient}
+\end{align}
+For the last equality use \eqref{eq:radial-rules} and the identity
+\[
+ r^2 U[a,\chi/r^2]=
+  (\dr+n+1)\left[\left(p+\tfrac Ln a\right)\chi\right]-\chi^2 ,
+\]
+which follows by substituting $p_{\chi/r^2}=r^{-2}(\dr+n-1)\chi$.
+At the boundary the terms with $\dr p$ cancel, leaving
+\begin{equation}\label{eq:scalar-boundary}
+ \frac{n-1}M\left[\tfrac12\dr U[a]-\left(p+\tfrac Ln a\right)\chi\right]
+    = a^2+\frac{2p^2}{L}-\frac{(p+a)^2}{P} .
+\end{equation}
+The first two terms cancel the surface subtraction in
+\eqref{eq:fixed-volume}. The last cancels the positive rim
+contribution \eqref{eq:rim}, by \eqref{eq:theta}, since $2R\theta_\ell(R)=p(R)+a(R)$.
+Combining \eqref{eq:scalar-velocity} and \eqref{eq:scalar-gradient}
+now gives
+\begin{equation}\label{eq:area-s}
+ G_D\hbar D_R^{\rm S}=\frac1{8M}
+ \left(I[\dot c^2+W[c]]+(n-1)\big(\cB[c]+\cQ[c]\big)\right).
+\end{equation}
+Subtracting \eqref{eq:energy} from \eqref{eq:area-v},
+\eqref{eq:area-s} and the tensor result \eqref{eq:tensor-area}
+proves \eqref{eq:gap}.
+
+In four dimensions the magnetic scalar
+$(x^ix^j({}^\star C)_{0i0j})_\ell$ equals $\pm\sqrt L\,v$
+in the corresponding rotated-gradient basis, by the angular
+curl in Appendix~\ref{app:local}. The sign depends on orientation.
+With $n=2$ this recovers the two positive squares of the
+four-dimensional calculation \cite{Houg,Companion}.

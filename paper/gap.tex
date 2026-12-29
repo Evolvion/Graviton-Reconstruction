@@ -1,0 +1,68 @@
+\subsect{The signed difference}
+
+Set $N=(R^2-r^2)/(2R)$.
+For a massless scalar displacement $\phi$ on a ball in $d$
+spatial dimensions the relative entropy is
+\cite[Corollaries~5.5--5.6]{LM}
+\begin{equation}\label{eq:scalar}
+ \frac{\pi}{\hbar}\int_{B_R}\left[
+ N\big(\dot\phi^2+|\nabla\phi|^2\big)
+       +\frac{d-1}{2R}\phi^2\right]\dd^dx .
+\end{equation}
+Each angular projection preserves the ball \cite{Huerta}, so a
+single mode can be evaluated by putting the other modes in their
+vacua. To use the same units on both sides define
+\begin{equation}\label{eq:normalized}
+ z_{\rm S}=\frac{c}{\sqrt{8M}},\qquad
+ z_{\rm V}=\frac{v}{\sqrt{4P}},\qquad
+ z_{\rm T}=\frac{f}{\sqrt{32}} .
+\end{equation}
+These are $\sqrt{\pi G_D}$ times the canonical displacements.
+For a radial profile $z$ with data at $t=0$ write
+\begin{align}
+ \cB[z]&=\frac1R\int_0^R r^n z^2\,\dd r,\nonumber\\
+ \cE[z]&=\int_0^R N r^n\left(\dot z^2+z'^2+
+             \frac L{r^2}z^2\right)\dd r+\frac n2\cB[z] .
+ \label{eq:energy}
+\end{align}
+By Lemma~\ref{lem:local}, $G_D\hbar S_R=\sum\cE[z]$, summed
+over all types, degrees and degeneracies. The countable sum follows from the
+direct-sum identity for coherent relative entropy
+\cite[Lemma~4.1(b)]{BCDV}.
+
+One additional square occurs in the area. For scalar-type data
+define
+\begin{equation}\label{eq:primitive}
+ \begin{aligned}
+ q_z(r)&=-r^{-\ell-n-1}\int_0^r s^{\ell+n}\dot z(s)\,\dd s,\\
+ \cQ[z]&=\frac1R\int_0^R r^{n+2}q_z^2\,\dd r .
+ \end{aligned}
+\end{equation}
+The integral defining $q_z$ enters through the stationary filling.
+The entropy calculation uses only local radial derivatives.
+At $n=2$ the two surviving terms below give the magnetic
+remainder of Paper~I \cite[Theorem~1]{Companion} with its
+Einstein residual set to zero.
+
+\begin{proposition}[Signed gap]\label{prop:gap}
+With the normalizations \eqref{eq:normalized}, the exact
+contributions of the three types are
+\begin{equation}\label{eq:gap}
+ \boxed{\begin{aligned}
+ G_D\hbar(D_R-S_R)
+ ={}&-\tfrac n2\sum_{\rm T}\cB[z_{\rm T}]
+       +\tfrac n2\sum_{\rm V}\cB[z_{\rm V}]\\
+    &+\sum_{\rm S}\left(\tfrac{n-2}{2}\cB[z_{\rm S}]
+                   +(n-1)\cQ[z_{\rm S}]\right).
+ \end{aligned}}
+\end{equation}
+\end{proposition}
+
+For tensor type the spatial and temporal rim corrections vanish.
+Equation~\eqref{eq:tensor-area} gives
+$G_D\hbar D_R=\cE[z_{\rm T}]-n\cB[z_{\rm T}]/2$.
+Thus the tensor deficit lacks the field-square term in the scalar
+modular Hamiltonian. For vector type the area contains twice
+that term. For scalar type its coefficient is $n-1$, with an
+additional filling contribution $(n-1)\cQ$. Appendix~\ref{app:area}
+derives all three statements from the stationary area.

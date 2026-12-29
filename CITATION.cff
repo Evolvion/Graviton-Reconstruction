@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Cite the paper for the scientific results. Identify the commit for code and formal proofs."
+type: software
+title: "Reconstructing graviton relative entropy from the areas of spacelike balls — companion files"
+authors:
+  - family-names: Vorel
+    given-names: Jan
+    email: jan.vorel@evolvion.com
+preferred-citation:
+  type: unpublished
+  title: "Reconstructing graviton relative entropy from the areas of spacelike balls"
+  authors:
+    - family-names: Vorel
+      given-names: Jan
+  year: 2026
+  notes: "Paper II, 30 December 2026."

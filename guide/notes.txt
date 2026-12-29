@@ -1,0 +1,235 @@
+# Reader anchor | heading | reading note | formal result or calculation
+abstract|What area can reveal|The target is the quadratic relative entropy of a coherent graviton in a finite diamond. The observer changes while the quantum state stays fixed.|-
+sec-intro|The question|The two quadratic coefficients refer to the same linearized wave. The area calculation also needs a second-order vacuum extension.|-
+eq-definitions|Two different measurements|The first number compares states on the local curvature algebra. The second compares the stationary rim with its flat counterpart at equal proper volume. Both use the coefficient of λ².|-
+th-dimension|Sharp comparison|A negative contribution to the difference is possible only for tensor harmonics. They are absent from the angular two-sphere in four dimensions.|Modes.full_comparison
+eq-global|The best constants|At D = 4 the deficit lies between S and 4S/3. At D = 5 its lower endpoint is already 4S/7. Static quadrupoles reach the endpoints.|Modes.attained
+
+sec-ambiguity|One rest frame|The available information can include every center, every time and every radius that stays in the patch. A common ambiguity survives all these observations.|Minimax.minimax
+eq-data|An entire function as input|Each ball gives one scalar. An estimator can use the whole collection, even though its target is the entropy of one particular diamond.|Minimax.minimax
+th-ambiguity|The cost of one frame|Two endpoint fields give identical observations. Any estimator must accept the error at one of the endpoints, and one linear estimate reaches that guarantee.|Minimax.minimax
+eq-risk|Why the error is relative|Equalize the relative errors at the least and greatest compatible entropies. In four dimensions the estimate is 6/7 of the measured deficit.|Minimax.two_point
+sec-ambiguity-sub1|Equal-area waves|Constant curvature lets the same two quadratic forms describe all balls confined to the patch. Only their common radius factor changes.|checks/observers.py
+eq-kappa|Removing the radius|Dividing by κ isolates curvature squared. In four spacetime dimensions the radius enters as R⁶.|-
+eq-constant|Three curvature contributions|The spatial, mixed and electric components carry different coefficients in the area and entropy. One number cannot separate them.|checks/observers.py
+eq-matched-pair|Two explicit metric waves|The tensor wave has spatial curvature only. The other has mixed curvature only. Their different curvature norms exactly compensate the area weights.|checks/observers.py
+eq-family|The hidden mixing angle|The area stays fixed throughout the rotation. The entropy is a weighted mean of the values for the pure tensor and vector waves.|checks/observers.py
+eq-four|A different mechanism in four dimensions|The electric and magnetic parts have the same weight in the entropy. The area assigns them unequal weights.|checks/observers.py
+eq-axis|Holding the axis fixed|A trace-free diagonal quadrupole has two equal eigenvalues. The corresponding symmetry will eliminate interference with the varying pulse.|-
+sub-varying|Adding a wave|The extra wave changes in time and space. A symmetry about each center removes its cross term with the constant part of the solution.|-
+eq-pulse|The common pulse|The traveling argument gives a free wave. Rotating the transverse plane by a quarter turn reverses its polarization.|-
+eq-pulse-sum|Why the ambiguity survives|Changing the sign of the pulse cannot change the measured quadratic forms. This forces the terms linear in its amplitude to vanish.|-
+sub-tilt|Tilting the observer|Here the wave family and the axis are known. With that information just one boost reveals the missing fraction.|checks/observers.py
+eq-tilt|A second measurement|Set sinh² η to 1/2. Then the boosted area divided by the original area equals one plus the tensor fraction.|checks/observers.py
+
+sec-finite|Reconstruction in 4D|Local area observations recover a quadratic curvature tensor. The field equation restricts how its undetermined phase can vary between events.|Phase
+eq-leading|Which coefficient is known?|First take a small-radius limit at each event and velocity. The target entropy can belong to a much larger diamond contained in the region.|-
+th-finite|Finite-diamond reconstruction|Almost every choice of 17 velocities works for all fields covered here. The same velocities are sampled throughout a region. The Lean proof linked below covers the global phase step assuming local constancy.|Phase.globalPhase
+eq-polynomial|A quartic in the observer|Removing the velocity normalization gives a homogeneous degree-four polynomial. Its two traces separate the scalar from the trace-free Bel–Robinson part.|checks/reconstruction.py
+eq-br|A local entropy measurement|The velocity Laplacian removes the invariant part of the leading deficit. The resulting local entropy coefficient is only one part of finite-radius recovery.|Boosts.one_boost_four
+eq-phase|The spinor kernel|A nonzero component of the phase gradient would annihilate the four-spinor. A nonzero field admits such a component only on the type N cone.|Spinor.kernel_iff
+eq-doublet|Why a constant phase is harmless|The two normalized amplitudes and their derivatives rotate together. The sum of their squared norms is unchanged at every radius.|Phase.density_invariant
+sub-sample|Seventeen or twenty-six?|Phase retrieval gives a kernel element for 15 Hermitian forms. The extra scalar must also agree. Applying the same argument to differences and matching the scalar rules out almost every set of 16. The threshold of 17 gives no uniform conditioning.|checks/reconstruction.py
+eq-blind|Why sixteen can fail|The difference vanishes whenever any spatial component of the velocity is zero. A rank-16 Jacobian permits the two fields to vary with the observing directions while preserving all sixteen equalities.|checks/reconstruction.py
+sub-worked|Nine events for an affine field|The Hermitian product is quadratic here. Centered differences therefore supply exact first derivatives at the origin.|checks/reconstruction.py
+eq-worked|Two propagation directions|Each traveling part separately satisfies the vacuum equations. Their combination tests whether the inversion can recover a varying polarization.|checks/reconstruction.py
+eq-worked-result|Finite radius changes the answer|The central term contributes 36. Spatial and time derivatives add 76/15 to give 616/15 in the normalization of the example.|checks/reconstruction.py
+
+sec-null|Null radiation|When the principal rays are orthogonal to wavefronts, the wave can change its phase along them while preserving every leading measurement.|Spinor.kernel_line
+sub-wavefronts|The next small-ball term|The missing rate of change of the polarization enters the second coefficient. In four dimensions this term scales as R⁸ before dividing by κ.|checks/reconstruction.py
+eq-null-jet|The time derivative of curvature|The derivatives of the intensity can be inferred from its values in a neighborhood. The independent term involves the norm of the time derivative of the field itself.|checks/reconstruction.py
+prop-twist|The wavefront obstruction|The extra coefficient leaves at most two analytic candidates locally. For plane waves the remaining choice is a reflection, so their finite entropies agree.|PlaneWave.rigidity
+eq-two-roots|How many phases remain?|Analyticity prevents patching together different roots on an open connected region. Each prospective phase gradient must also be integrable.|-
+eq-plane-jet|Recovering a plane wave|The leading intensity and the next area coefficient fix the squared speed of the complex profile. Its current then has two conjugate branches.|PlaneWave.rigidity
+sub-curved|A curved wavefront|For a spherical wave the two analytic phases can give different entropies. The example uses a regular patch away from the source and the singular angular direction.|checks/reconstruction.py
+prop-curved|Why the order of choices matters|A fixed pair can miss a spherical wave. For cones from an inertial worldline, three independent frames always suffice. For fixed leading data almost every second frame works.|checks/reconstruction.py
+eq-sphere-form|The angular phase|The curvature of the polarization frame on a sphere prevents a second phase from agreeing in three independent frames throughout an open set.|-
+eq-sphere-pair|The spherical pair|Changing the sign of the outgoing phase preserves the intensity. The angular polarization is the same in both fields and solves the vacuum equations in the paper’s convention.|checks/reconstruction.py
+eq-sphere-split|A transverse measurement|At speed 3/5 the coefficient of R² in the normalized entropy difference is 625/128. Its positive sign proves separation at every sufficiently small nonzero radius.|checks/reconstruction.py
+sub-null|Rotating polarization|Keep the tidal amplitude fixed and increase the rotation frequency. All leading area measurements agree while the entropy of a fixed diamond decreases towards zero.|checks/null.py
+prop-null|No positive lower bound|For this one set of leading data, the finite entropy can approach zero. The exceptional family exists in every dimension considered.|checks/null.py
+eq-null-metrics|The zero-frequency limit|The curvature has a well-defined limit even when the displayed metric representative does not. The observables use curvature.|-
+eq-null-data|What every observer sees|The Doppler factor appears to the fourth power. No frequency is present in this coefficient, even if the observer velocity varies continuously.|-
+eq-null-bound|An estimate uniform in polarization phase|The leading upper estimate at large frequency falls as the inverse frequency squared. The comparison theorem transfers this decay to the entropy.|Modes.full_comparison
+fig-null|Separating the two finite observables|The dots come from the stationary area series. The solid curve comes from the mode sum. The dashed line retains only the leading area coefficient.|checks/null.py
+eq-null-response|An exact entropy curve|The formula depends only on frequency times radius. Its apparent singularity at zero cancels, leaving the value six.|checks/null.py
+eq-null-next|The first frequency dependence|The coefficient −107/315 makes the next term sensitive to the square of the frequency. An independent series calculation checks this value.|checks/null.py
+
+sec-discrete|Finite sampling with noise|The event count sets the mesh size. The observer count determines how much can be extracted at each site. A second choice of geometry enters through the planes of centers.|-
+sub-stability|The sampling experiment|The radius, curvature scale and observer velocities are fixed before specifying an absolute error. All errors are in the quadratic coefficients.|-
+eq-probe-units|Which error is controlled?|The finite reading uses the normalization of the large target. Dividing by the small probe’s sixth power recovers a leading reading with amplified noise.|-
+eq-plane-gap|Choosing a sampling plane|A common real null direction of the electric and magnetic matrices defeats the spatial constraint. For nonzero curvature outside type N at least one of the three planes removes it.|-
+th-noisy|A finite-data guarantee|Assume bounded second derivatives near the target base and a uniform curvature gap on it. Each event supplies 17 generic or 26 explicitly chosen readings. The result controls absolute error in one normalized entropy.|-
+eq-finite-error|The cost of a finite grid|A three-dimensional grid has spacing proportional to N to the power −1/3. Linear interpolation squares that spacing. Weak phase recovery preserves this accuracy.|-
+eq-radius-error|Competing effects of shrinking a probe|The finite-size bias falls quadratically. Dividing the signal by the sixth power of the radius magnifies the absolute error of the reading. The prescribed radius balances the two contributions.|-
+eq-one-slice|Why change planes?|Interchanging two opposite wave frequencies preserves all leading readings on the target slice but changes which amplitude carries the higher frequency.|checks/profiles.py
+sub-patch-proof|How the measurement is inverted|Use a stable matrix fit, select a sampling plane, integrate the phase in a weak norm, propagate from that plane and align the constant phases on overlaps.|-
+eq-slice-identities|Removing radial derivatives|Divergence and curl express the two derivative terms of the entropy using only angular operations on curvature at the same time and radius.|-
+eq-slice-bound|A bounded entropy functional|Angular smoothing compensates the divergence and curl. Square-integrable field error now controls the error of the entropy on bounded sets.|-
+eq-velocity-margin|What makes 17 stable?|The observer map has no zero on the compact set of normalized low-rank differences. Its minimum can still be very small for a poorly chosen set of directions.|-
+eq-weak-phase|Control after integration by parts|Differentiating a noisy field pointwise can be costly. Testing against functions with bounded first derivatives in L² puts the derivative on the test and a regular coefficient.|-
+eq-phase-integrator|Recovering phase modulo a constant|A bounded right inverse of divergence converts the weak estimate into an L² bound on the phase after removing its mean. Lean checks the abstract duality step given these bounds.|Sampling.weak_phase
+eq-parallel|Two parallel slices|This alternative compares compatible packets using first differences between two time layers. It needs no tilt of the planes of centers, at the price of a weaker error guarantee.|-
+sub-limits|Identical noisy inputs|If two arrays are close enough, a single noisy array can arise from either. At least one estimate misses the truth by half the entropy separation.|Sampling.noisy_pair
+prop-resolution|Sharp on these grids|On the rationally tilted grids the wave crosses only order N to the power 1/3 distinct levels. An arbitrary placement can have as many as N levels.|Sampling.interval_cubes
+eq-grid-risk|Where optimality holds|The minimax comparison fixes the grids and, for finite readings, a common radius tied to the noise. It leaves optimization over all geometries and probe sizes open.|-
+eq-pulse-weight|A wave between the probes|A nonnegative pulse vanishing on the sampled levels changes the target through a positive weighted integral. The weight follows from the static quadrupole.|checks/profiles.py
+eq-multi-radius|Fitting the radius dependence|Combine normalized readings at several radii to cancel successive even powers of the radius. Each additional cancellation requires two more bounded derivatives in this general result. Lean checks the coefficients for two radii.|Sampling.two_radii
+eq-near-null-risk|An intrinsic loss of precision|Frequency changes affect the leading data in proportion to the small constant tidal component. The entropy can change by a fixed amount. Lean checks the lower bound given the two sensitivities.|Sampling.noisy_family
+sub-profiles|A four-reading experiment|A constant tidal component in the same state supplies the polarization reference. The propagation axis and reference amplitude are known for this example.|checks/profiles.py
+eq-profile-class|A restricted family|The unknown function is complex and can vary freely within the smoothness bound. This additional structure reduces the sampling problem to one dimension.|-
+eq-four-readings|Two measured differences|A quarter-turn keeps the reference but reverses the wave. Subtraction isolates the cross term. The second pair, rotated by 45 degrees, selects its other component.|checks/profiles.py
+eq-profile-energy|An entropy kernel|The kernel is the pointwise cube of the Dirichlet Green function. Both variables range over the interval swept out by the target ball.|checks/profiles.py
+eq-profile-error|An explicit error bar|The three terms come from the finite mesh, averaging across a probe and measurement error in two differences. Lean checks the error from a single difference.|Sampling.difference_error
+eq-profile-risk|Free choice of events|In the known-axis class the rates hold even if a competing method can choose other event locations. The finite-radius comparison still fixes the common radius.|-
+eq-correction|Recover the target directly|Moving derivatives onto the known entropy kernel cancels the leading bias of a single finite probe. The number of readings stays unchanged.|checks/profiles.py
+eq-jump|Why there is a diagonal term|The first derivative of the kernel jumps across the diagonal. The local negative term supplies the missing part of the second derivative.|checks/profiles.py
+eq-corrected-error|A fourth-order bias|Only two derivatives of the actual profile are bounded. The kernel vanishes with its first derivative at both ends. Lean combines the analytic bounds to give the displayed inequality.|Sampling.corrected_profile
+eq-second-correction|Cancel two orders at one radius|A second correction uses two quadratic forms of the spline and its second derivative. The two coefficients account for evaluating the first correction on an averaged profile.|checks/profiles.py
+th-one-radius|Four readings at one radius|A coarser mesh controls derivatives of the noisy spline. The resulting error has a square-root noise term for a known axis and reference tide. All centers lie in the original interval.|checks/profiles.py
+eq-one-radius|Balancing noise and bias|The remaining bias scales as the sixth power of the radius. The noise increases as its inverse sixth power. The twelfth root of the error divided by the reference strength balances them.|Sampling.twice_corrected_profile
+eq-weak-averaging|Where the derivatives go|Extend the test function by zero. A finite measure can include jumps at the endpoints. This permits fourth-order testing with only two derivatives of the unknown profile.|-
+eq-profile-expansion|Why two corrections suffice|Averaging changes the leading correction itself. The expansion of L supplies the extra terms needed to cancel the fourth power of the radius. Lean checks the algebra using these analytic bounds.|Sampling.twice_corrected_profile
+th-radius-limit|The best common radius|For these four observers, even continuous access to every center leaves an uncertainty of order the square root of the relative noise after optimizing a single radius. Several radii or other speeds are separate questions.|checks/null.py
+eq-radius-floor|Two ways to lose information|Large probes erase certain frequencies. Small probes reduce the absolute signal of a wave on a known reference tide. An estimator must contend with both effects.|Sampling.noisy_family
+eq-radius-optimum|The square-root limit|The larger of the two lower bounds dominates the square root of the relative noise for every radius. Lean checks this last comparison. Theorem 9 supplies the matching upper bound when the sampling term is small enough.|Sampling.radius_floor
+eq-circular-reading|Every individual area matters|A zero of the multiplier suppresses interference. To match the complete readings one must also match the pure wave term. The program integrates both terms in all four boosted frames.|checks/trial.py
+eq-invisible-pair|Two waves with identical data|Scale each wave by the inverse square root of its own area response. This equalizes the constant contribution in every frame. Lean checks amplitude matching and the resulting difference in entropy.|Sampling.matched_modes
+eq-profile-trial|Same readings, smaller error|The last two columns use identical noisy measurements and the same spline. A separate quartic profile tests a term that vanishes for an exact cubic.|checks/profiles.py
+sub-trial|Two tilted grids|The synthetic example chooses a different sampling frame on each side. The two estimates are evolved back to the target, aligned in their overlap and combined.|checks/trial.py
+eq-trial-wave|Independent target|The true field contains three waves and a constant tide. The analytic value uses parity, the affine entropy formula and one profile moment. The decoder sees only area readings.|checks/trial.py
+eq-trial-results|Refining the two cubes|The event count includes the centers and both selected grids. These finite numerical errors also include the effects of the discrete phase solver, propagation and quadrature.|checks/trial.py
+eq-constant-gain|A fair comparison of observer designs|Give each velocity its own constant offset. The sum of absolute derivatives measures the largest first-order sensitivity. Lean proves the identity given the weights. The code estimates the weights numerically.|Sampling.constant_gain
+eq-trial-noise|Finite changes in entropy|The first two rows use signs tailored to each observer set. The other three use a common list. None bounds every event-dependent perturbation.|checks/trial.py
+eq-trial-finite|Two radii on the same grids|Each noisy entry gives the larger absolute change over two opposite signs relative to a noiseless leading-data estimate. One sign cancels some of the bias at radius 0.1. This test fixes the error pattern and the grid.|checks/trial.py
+eq-stability|A local estimate|The constant depends on the target diamond and the reference solution. The hypothesis excludes zeros and type N curvature throughout that diamond.|-
+
+sec-higher|Higher dimensions|Full differential rank implies local injectivity. A separate argument is needed to rule out distant competitors with the same data.|checks/dimensions.py
+sec-higher-sub1|A five-dimensional open set|A spatial tensor with two Hodge blocks has a partner obtained by exchanging them. Electric perturbations allow the paper to separate the two branches.|checks/dimensions.py
+eq-jacobi|The tidal quartic|For dimensions at least five, all leading area data at one event are equivalent to this polynomial. Its traces recover the lower contractions.|checks/dimensions.py
+prop-five|Recovery up to sign|The special spatial example starts with an extra competitor. Full rank and an incompatible electric response give a nearby open set with only a sign ambiguity.|checks/dimensions.py
+sub-rank|What rank cannot prove|The rank test uses explicitly specified tensors. In nine dimensions a parity argument still forces more than one preimage for regular interior values.|checks/dimensions.py
+eq-rankrows|A derivative matrix|Each row differentiates the squared tidal tensor in one test direction. A nonzero minor over a finite field certifies real rank for the integer matrix.|checks/dimensions.py
+tab-rank|Full local rank through D = 9|The number of Weyl components catches up to the number of quartic coefficients at D = 9. The next dimension has more unknowns than measurements.|checks/dimensions.py
+
+sec-sector|Angular modes|Relative entropy is a sum of scalar energies. The stationary area adds a signed term whose sign depends on angular type.|Modes
+sec-sector-sub1|Which observables are local?|A change of variables for classical solutions alone would be insufficient. The local real subspaces and the vacuum two-point functions must match.|-
+eq-constants|Angular normalization|The first eigenvalue L is the scalar one. Subtracting n gives a strictly positive factor P for every allowed degree, starting at two.|-
+eq-potentials|Projecting the metric|Radial factors of the position vector select radial, mixed and tangential parts. Angular projection separates the three independent families.|-
+eq-amplitudes|The curvature amplitudes|Two time derivatives turn the scalar potential into the electric curvature. The vector amplitude needs one derivative. The tensor amplitude can be recovered locally from spatial curvature.|-
+eq-wave|A common radial equation|After angular projection every family obeys the same radial equation for a given degree. Its factorization isolates the regular static power.|-
+lem-local|From curvature to scalar fields|Appendix A constructs maps in both directions inside the diamond and checks the vacuum normalization. This analytic reduction precedes the Lean comparison.|-
+eq-canonical|Canonical normalization|The factors follow from the spin-two vacuum covariance. They explain why equal metric amplitudes alone do not ensure equal entropy.|-
+sec-sector-sub2|Where the sign enters|Compare the scalar energies with the area after enforcing the vacuum constraint and stationarity of the rim and filling.|checks/radial.py
+eq-scalar|Scalar relative entropy|The field-square term in addition to the weighted derivative terms matters for the comparison. The tensor area omits precisely that contribution.|-
+eq-normalized|One system of units|Multiplication by the common gravitational factor places the three canonical displacements in the variables used for the area.|-
+eq-energy|Three positive pieces|The energy combines the time derivative, a spatial gradient including the angular barrier, and a field-square term.|Phase.density_invariant
+eq-primitive|The filling contributes a square|The primitive involves the velocity integrated from the center. Its weighted norm contributes only in the scalar sector.|checks/radial.py
+prop-gap|A signed difference|The tensor and vector contributions have equal magnitude and opposite sign for matched profiles. Scalar data add two nonnegative pieces.|checks/radial.py
+eq-gap|The input to the bounds|The radial identities in Appendix B supply this gap. The Lean model combines it with the nonnegative remainders in the two square completions.|Modes.degree_bound
+sec-bounds|Sharpness by degree|The size of the possible discrepancy decreases as the angular degree increases. The worst case occurs for quadrupoles.|Modes.interval
+eq-degree|An interval of ratios|Static quadrupoles give the global endpoints. Orthogonal superpositions fill the intermediate values by adding both quadratic forms.|Modes.degree_bound
+eq-radial-square|Displacement extremizers|The square vanishes when the spatial profile is a constant multiple of the regular power r to degree ℓ and the velocity vanishes.|checks/radial.py
+eq-velocity-square|Velocity extremizers|The remaining scalar square is nonnegative. It controls how much the filling term can increase the area.|Modes.scalar_gap
+tab-sector|Three different ranges|The static profile reaches the outer endpoint for tensor and vector modes. A scalar mode reaches its upper endpoint with velocity alone.|Modes.attained
+
+sec-observers|Boost averages|Use areas measured in all spatial directions at a fixed rapidity. The directional average retains just a quadratic polynomial in sinh² η.|Boosts
+th-observer|How many boosts?|In four dimensions one average and the rest value suffice. In higher dimensions two distinct positive rapidities separate all three curvature weights.|Boosts.two_boosts
+eq-four-recovery|One average in four dimensions|Subtracting the rest value cancels the invariant piece. The remaining polynomial has a known shape and only its amplitude is unknown.|Boosts.one_boost_four
+sub-constant|Constant curvature|The quadratic metric representatives allow an exact calculation at every radius inside the patch. Scaling then gives the leading coefficient for a smooth field.|checks/observers.py
+eq-weyl-decomp|Spatial curvature|Removing the electric trace from the spatial Riemann tensor leaves its spatial Weyl part. The latter vanishes in three spatial dimensions.|-
+eq-profile|A pure tensor mode|The quadratic metric is harmonic, transverse and radially tangent. Its boundary terms vanish, leaving the tensor endpoint.|-
+eq-electric-TT|A pure electric representative|The quadratic spatial polynomial restores transversality and the free wave equation. Taking two time derivatives recovers E.|-
+eq-three-norms|Angular averages|Rotational symmetry reduces the three integrated norms to multiples of the corresponding curvature contractions.|checks/observers.py
+eq-small|From constant to varying fields|Rescale the ball to unit size. The leading Taylor term carries the curvature at its center, with derivatives contributing at higher order.|-
+sec-observers-sub2|A polynomial response|Three invariant contractions organize the response to a change of velocity. The Laplacian relates their degrees.|checks/observers.py
+eq-invariants|A basis of contractions|The scalar I is frame independent. The contractions J and X vary quadratically and quartically with velocity.|checks/observers.py
+eq-laplace|Tracing the polynomial|The ambient wave operator lowers the velocity degree. Restriction to the unit hyperboloid adds a multiple of the original polynomial.|checks/observers.py
+eq-average|A finite formula|A spherical average removes odd powers. Sampling the axes and hypercube vertices with the indicated weights integrates every term exactly.|checks/observers.py
+eq-response|Two coefficients from two speeds|After subtracting the rest value, the unknowns multiply x and x². Distinct nonzero speeds make the two equations independent.|Boosts.interpolate
+eq-response-matrix|Separating the sectors|The determinant changes sign between five and six dimensions but never vanishes at an integer dimension at least five.|Boosts.determinant_ne
+sec-conclusion|What follows|The reconstruction assumes the Einstein equation through quadratic order. Paper I uses independently calibrated waves to test that equation. The tensor sector limits the use of its lower bound above four dimensions.|-
+tab-inputs|Which data suffice?|The rows answer different questions. Recovering a leading coefficient at one event requires less information than recovering entropy for a finite region.|-
+
+app-local|The local algebra|The reduction requires curvature tests supported in the diamond and preservation of the corresponding vacuum subspaces.|-
+app-local-sub1|Angular decomposition|The divergence and trace conditions leave one radial variable per allowed harmonic of each available type.|-
+eq-angular-norms|Two angular factors|Integration by parts on the sphere fixes the norm of the trace-free Hessian and of the symmetric vector gradient.|-
+eq-divergence|Radial constraints|The divergence-free condition determines the angular divergences from radial derivatives of the normal and mixed components.|-
+app-local-sub2|Recovering amplitudes|Angular projections and derivatives give the master variables without solving a boundary problem outside the diamond.|-
+eq-tensor-geometry|Two curvature projections|The first projection isolates a radial derivative. The second mixes that derivative with the tensor amplitude.|-
+eq-tensor-recovery|Solving locally|Adding a multiple of the first measurement to the second gives L times the tensor amplitude. L is positive on the allowed modes.|-
+app-local-sub3|Inverse on test functions|Locality requires an inverse on curvature tests. A singular radial power can test a polynomial identity without introducing a physical singular mode.|-
+app-local-sub4|The vacuum norm|After projecting the vacuum covariance onto each harmonic, complete the real subspace of test functions in the one-particle norm.|-
+eq-action|The normalization from gravity|The quadratic Einstein action fixes the overall covariance. This supplies the gravitational factor used in the relative entropy.|-
+eq-spectral-images|Three momentum-space images|The angular modes give orthogonal images of curvature tests in the transverse trace-free momentum space.|-
+
+app-area|Stationary area|The spatial displacement of the rim and the time graph of the filling both enter the second variation.|checks/radial.py
+app-area-sub1|Fixed proper volume|First impose stationarity. Then use the vacuum constraint to eliminate the second-order metric in favor of linear data.|-
+eq-stationarity|Three conditions|The trace of extrinsic curvature vanishes inside the filling. At its rim the normal component vanishes and mean curvature is constant.|-
+eq-theta|The driving term at the rim|The divergence identity expresses the variation of mean curvature through the radial metric component.|-
+eq-rim|The spatial shape correction|Only angular degrees two and above matter. Their positive denominators show that the displacement increases the deficit.|checks/radial.py
+eq-secondR|Quadratic scalar curvature|Two divergence terms generate surface and bulk contributions when integrated against the ball weight. Keeping them is essential at finite radius.|-
+eq-fixed-volume|Before moving the spatial rim|The weighted positive integral has a boundary subtraction. Combine it with the separate shape correction to obtain the stationary area.|checks/radial.py
+eq-tangent|Why tensor waves simplify|For a radially tangent metric and its velocity, the relevant normal components vanish. Neither shape correction survives.|-
+eq-tensor-area|The lower branch|Comparing this expression with the scalar mode energy isolates the missing field-square term.|Modes.degree_bound
+app-area-sub2|Radial identities|Integration by parts converts derivative terms to simpler integrals or boundary values. The checks test these operations on monomial pairs.|checks/radial.py
+eq-radial-rules|Two integration rules|The weighted rule uses the vanishing lapse at the rim. The unweighted rule keeps the boundary value there.|checks/radial.py
+eq-product|Cartesian product rule|This identity permits a gradient calculation from a norm and a Laplacian on Cartesian tensor components.|checks/radial.py
+app-area-sub3|Vector modes|A surface term generated by the gradient is exactly balanced by the fixed-volume subtraction.|checks/radial.py
+eq-vector-norm|Vector norm|The divergence constraint gives the tangential piece. The extra derivative term has the form needed for radial integration by parts.|checks/radial.py
+eq-vector-boundary|The term at the rim|The remaining boundary square must be kept until the fixed-volume area is assembled.|checks/radial.py
+eq-area-v|The vector excess|The vector field-square coefficient is twice the one in relative entropy. Its positive gap balances the negative tensor gap for equal profiles.|checks/radial.py
+app-area-sub4|Scalar modes|The harmonic time graph fixes the integration constant in the radial primitive. Moving the spatial rim removes the remaining gradient boundary term.|checks/radial.py
+eq-scalar-norm|Scalar norm|The angular scalar decomposition separates a square in the curvature amplitude from a radial derivative of a quadratic expression.|checks/radial.py
+eq-scalar-velocity|Filling and velocity|The kinetic term differs from the ordinary scalar one by the weighted square of the primitive fixed by stationarity.|checks/radial.py
+eq-scalar-gradient|The displacement integral|Two integrations by parts isolate the remaining field square and an explicit rim contribution.|checks/radial.py
+eq-scalar-boundary|Matching boundary terms|The three terms match the normal component, mixed component and displacement of the spatial rim.|checks/radial.py
+eq-area-s|The scalar excess|Subtract the scalar energy from this expression. At n = 2 only the primitive term remains.|Modes.scalar_gap
+
+app-extension|Smooth packets|Local polynomial examples need a smooth finite-norm completion. Cutoffs are applied to suitable potentials so the constraint equations still hold on the target region.|-
+eq-lifting|From curvature to metric|The four radial relations give initial data for the scalar and vector potentials. Their regular solutions can be extended before solving the wave equation.|-
+app-jets|Next-order terms|For affine fields the entropy calculation terminates. For general null fields the next area coefficient supplies information on polarization speed.|checks/reconstruction.py
+eq-sym-grad|The symmetric gradient|The free curl equation separates the time derivative from the symmetric spatial derivative. This lets the example use the two gradient norms directly.|checks/reconstruction.py
+eq-jet-entropy|A finite-size correction|For the affine example, the second derivative of the field vanishes. The quadratic gradient terms then give the entire correction to the central entropy.|checks/reconstruction.py
+app-null|Plane-wave entropy|Removing the two lowest angular modes yields a Green function formula for an arbitrary profile. The sinusoidal wave provides a second check against the radial Bessel sum.|checks/profiles.py
+
+supplement|Two further experiments|Local curvature detection and modular evolution use additional information beyond the area readings of one state. Their equations carry an S prefix.|-
+sec-meter|A local detector|A finite-outcome measurement gives a lower bound on relative entropy from ordinary probabilities. In higher dimensions it can already exceed the area cost.|checks/detector.py
+eq-fourobs|Data processing|The relative entropy of the measurement outcomes cannot exceed the quantum relative entropy. Its quadratic term is half their Fisher information.|-
+eq-detector|Which component is measured?|The detector integrates spatial curvature along the center worldline, projected onto the known quadrupole. Its smearing weight suppresses the endpoints.|-
+prop-test|Four outcomes suffice|The strict excess at D = 5 survives smooth approximations with support inside the diamond. In larger dimensions even fewer outcomes can suffice.|checks/detector.py
+eq-ratio|The unbinned signal|The signal and noise have the same dimensionful factors as the area deficit after forming their ratio. The resulting dimensionless number exceeds one.|checks/detector.py
+tab-meter|Binning the signal|Bold identifies the coarsest tested binning with Fisher information above twice the area deficit. The measurement certifies a strict violation without a full entropy calculation.|checks/detector.py
+app-optimal|Optimal readout|The supplement computes the vacuum noise directly, then proves a one-copy upper bound by exhibiting the optimal local score.|-
+app-optimal-sub1|Independent area calculation|For a static, purely spatial quadrupole the fixed-volume area can be checked without the scalar mode representation.|-
+eq-angular|Angular contractions|Spherical averaging reduces the integrated quadrupole norm to the squared norm of the spatial Weyl tensor.|-
+eq-static-area|Checking the area cost|The independent static calculation reproduces the spatial term of the general constant-curvature formula.|-
+app-optimal-sub2|Signal and noise|A coherent shift changes the mean of this linear observable while preserving the vacuum variance.|-
+eq-spectrum|Vacuum spectral density|The spatial curvature contains two derivatives. The resulting momentum weight controls the regularity needed of a detector profile.|-
+eq-noise|A Gaussian shift|The squared first-order change of the mean divided by the variance is the Fisher information of an unbinned reading.|checks/detector.py
+app-optimal-sub3|Finite outcomes|The threshold experiment uses only the bin containing the normalized measurement. It preserves enough information to test the area inequality.|checks/detector.py
+eq-binning|Four bins|The thresholds at minus one, zero and one standard deviation retain about 88.24 percent of the continuous information.|checks/detector.py
+eq-fewer|Two or three bins|A sign test keeps 2/π of the information. An additional central bin with thresholds at ±0.6 gives about 80.98 percent.|checks/detector.py
+app-optimal-sub4|Optimality among measurements|The score represents the first derivative of the state by a vacuum covariance. Cauchy–Schwarz bounds the information of an arbitrary measurement.|-
+eq-fractional|Why this weight?|The fractional Laplacian of the chosen compact weight is constant on the interior. This matches the time-independent signal.|-
+eq-score|The optimal score|Rescaling the measured curvature turns its covariance into the first-order response against local tests. The score variance fixes the one-copy limit.|-
+
+sec-modular|Modular evolution|This experiment changes the coherent state while fixing the diamond. It needs access to a family of states along a vacuum modular orbit.|checks/detector.py
+prop-orbit|A limiting reconstruction|The area of the transported states approaches the conserved entropy. The estimate concerns the quadratic coefficient at each finite rapidity.|-
+eq-limit|Exponential convergence|The signed gap tends to zero at a rate set by the rapidly decreasing weights near the rim. A static mode shows the exponent is optimal.|-
+eq-orbit|Infimum or supremum?|For scalar and vector data the approach is from above. A pure tensor approaches from below. A mixture can cross the limit.|-
+eq-coordinates|Diamond coordinates|These coordinates convert the modular motion to translation of the time coordinate. Large spatial coordinate corresponds to the rim.|-
+eq-transport|Transporting a mode|A radial rescaling absorbs the conformal weight. Ordinary displacement and velocity on the initial slice then follow from the translated solution.|-
+eq-orbit-integrals|The two gap terms|The integral weight concentrates the calculation where the translated solution has small mass. Both terms must decay to recover the entropy.|-
+eq-translated-static|A profile that reaches the rate|Starting with a static power makes the transported displacement explicit. Increasing the rapidity pushes the surviving portion towards the rim.|-
+eq-example-orbit|The common decay factor|Matched tensor and vector quadrupoles share the same factor. In five dimensions it is a cubic in the squared hyperbolic secant.|checks/detector.py
+sec-modular-sub1|Separating the pair|Equal initial deficits evolve towards different limits. For this family a second area at any nonzero modular time suffices.|checks/detector.py
+eq-finite-orbit|Two times for one family|Solve a linear equation for S. Very small modular times amplify error because the common factor is then close to one.|checks/detector.py
+eq-fraction|When a detector stops certifying|The optimal Fisher information stays fixed while the tensor area approaches the entropy. Above the crossing the local readout no longer certifies the strict inequality.|checks/detector.py
+fig-orbit|Watching the limits separate|On the left both deficits start at one. On the right the tensor deficit crosses the two fixed detector thresholds before reaching its limiting value.|checks/detector.py
+eq-bessel-bracket|Separation at all admissible radii|The bracket separates the first pair for small radii. For a larger interval, high-frequency asymptotics give a separating pair at each radius. Lean checks the compactness argument that reduces this to finitely many pairs.|Sampling.finite_separation
+app-samples|Reproducibility|The programs check the 16-observer minor, interpolation matrix, affine reconstruction, spherical coefficients, plane-wave series and higher-dimensional ranks.|checks/reconstruction.py
+app-samples-sub1|The explicit velocities|The 26 chosen integer directions form a full-rank system even before imposing the nonlinear rank-one constraint on the spinor product.|checks/reconstruction.py
+eq-basis|Harmonic quartics|The time powers cancel successive spatial Laplacians. One scalar trace column supplements the 25 independent harmonic columns.|checks/reconstruction.py
+eq-gains|Certified linear gains|An absolute row sum gives the sharp noise gain for one coordinate. The Frobenius norm bound for the product matrix falls from 234.57 to 1.485. The final entropy also depends on phase recovery and patch alignment.|checks/reconstruction.py
+app-certificates|Repeating the calculations|The verification program separates exact algebra from numerical checks. The Lean proof guide lists the assumptions and scope of each formal result.|-

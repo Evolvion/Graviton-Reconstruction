@@ -1,0 +1,319 @@
+\sect{Finite sampling with noisy areas}\label{sec:discrete}
+
+Can a finite set of events control the entropy of an entire
+diamond? Directly estimating the phase gradient by differences
+amplifies measurement errors. We instead use the divergence
+constraint in a weak form on spacelike patches. The resulting
+error is linear in the noise. A second use of the constraint
+removes curvature derivatives from the entropy norm itself.
+
+\subsect{The experiment and the error bound}\label{sub:stability}
+
+In this section $D=4$. Fix a target, use its rest coordinates
+in units of $R$, and measure curvature in a fixed unit $a>0$.
+Thus the target base is the unit ball at $t=0$. Write $Z$ for
+the dimensionless field and use the dimensionless quantities
+\begin{equation}\label{eq:probe-units}
+ \begin{aligned}
+ \mathcal S&=S_R/(\kappa_R a^2),\qquad A_j(p)=\sA_p(u_j)/a^2,\\
+ d_j(p,\rho)&=D_{p,\rho R,u_j}/(\kappa_R a^2).
+ \end{aligned}
+\end{equation}
+The probe radius is $\rho R$. Each reading concerns the
+quadratic deficit of \eqref{eq:definitions}. The model places
+an absolute error bound on that coefficient. It does not
+specify a device for extracting it from a metric.
+
+\lead{Three choices of sampling plane}
+The normal $w$ to a plane of \emph{centers} is independent of
+the velocities $u_j$ of the \emph{balls} measured at each center.
+Write $Z_w$ for the matrix in the rest frame of $w$. We use
+three normals and a real singular value to define the gap
+\begin{equation}\label{eq:plane-gap}
+ \begin{gathered}
+ \mathcal W=\{e_0,(5e_0+3e_1)/4,(5e_0+3e_2)/4\},\\
+ g_w(Z)=\min_{\xi\in\mathbb R^3,\ |\xi|=1}|Z_w\xi|,
+ \qquad g(Z)=\max_{w\in\mathcal W}g_w(Z).
+ \end{gathered}
+\end{equation}
+The gap $g$ vanishes precisely at zero and at Petrov type N.
+Indeed, a rank-one symmetric trace-free complex matrix has the
+form $c\,m m^{\mathsf T}$ with $m\cdot m=0$. In every frame it
+kills a real vector perpendicular to both parts of $m$.
+A matrix of rank at least two with a real kernel vector $v$
+has complex kernel exactly $\mathbb C v$. Under a boost the
+kernel becomes $\mathbb C Ov$ by Section~\ref{sub:curved}.
+For a boost transverse to $v$ or oblique to it, the real and
+imaginary parts of $Ov$ are nonzero and perpendicular. This
+line contains no real direction. At least one of the two boost
+axes works.
+
+\begin{theorem}[Finite data for a finite diamond]\label{th:noisy}
+Fix the same 17 generic velocities as in Theorem~\ref{th:finite},
+or either 26-velocity set of Section~\ref{sub:sample}.
+Choose a fixed spacetime neighborhood of the closed target
+base, called the collar. Assume $\|Z\|_{C^2}\le B$ in the
+collar and $g(Z)\ge b>0$ on the base. Take the packets of Theorem~\ref{th:dimension}
+with the vacuum extension also on the probes.
+
+For every sufficiently large event budget $N$ there are fixed
+grids on finitely many spacelike patches, using at most $N$
+events in the collar. With one reading per velocity at each
+event, an estimator satisfies
+\begin{equation}\label{eq:finite-error}
+ \boxed{\quad |\widehat{\mathcal S}-\mathcal S|
+       \le C\big(N^{-2/3}+\epsilon\big) \quad}
+\end{equation}
+when each reading of $A_j$ has error at most $\epsilon$.
+For readings of $d_j(p,\rho)$ with error at most $\sigma$,
+the same grids give
+\begin{equation}\label{eq:radius-error}
+ |\widehat{\mathcal S}-\mathcal S|
+ \le C\big(N^{-2/3}+\rho^2+\sigma\rho^{-6}\big).
+\end{equation}
+The constants depend only on $B,b$, the collar and velocities.
+The estimates apply for small errors and sufficiently small
+probes in the collar. The errors may be correlated and
+adversarial.
+\end{theorem}
+
+For example, $\rho=\sigma^{1/8}$ gives an error of order
+$N^{-2/3}+\sigma^{1/4}$ for $\sigma>0$. Shrinking a ball
+decreases the bias but suppresses its signal as the sixth power
+of its radius. Section~\ref{sub:limits} gives matching lower
+bounds for the stated grids and this radius choice. The
+exponent $1/4$ belongs to this prescription. It can be
+improved with smoother fields or, in Section~\ref{sub:profiles},
+by correcting the target itself at the same regularity.
+
+\lead{Why the events leave the target slice}
+Even exact $A_j$ for \emph{all} observers everywhere on $t=0$
+can fail away from type N. Put $Y=m_3 m_3^{\mathsf T}/2$
+using $m_3$ from Section~\ref{sub:worked}, and take positive
+$a_1\ne a_2$.
+Compare the two vacuum waves $Z_{0,k}$ and $Z_{k,0}$, where
+\begin{equation}\label{eq:one-slice}
+ Z_{k,l}=a_1 e^{\ii k(t-x_3)}Y+
+          a_2 e^{\ii l(t+x_3)}\bar Y .
+\end{equation}
+On the slice they differ by a phase and their $\zeta$ values
+are conjugate, so \eqref{eq:polynomial} agrees. Everywhere
+$|\zeta|=2a_1a_2$. Rotations about $e_3$ act with opposite
+weights on the two summands. The entropy is a Hermitian
+quadratic form by \eqref{eq:doublet}, so their cross term
+vanishes. With $F(k)$ the response in \eqref{eq:null-response},
+the entropy difference is
+$(a_1^2-a_2^2)[6-F(k)]$, nonzero for example at $k=12$.
+Here $g_{e_0}=0$. If instead $g_{e_0}\ge b$ throughout the
+base, the proof below needs only the target slice.
+
+\subsect{From noisy values to the entropy}\label{sub:patch-proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:noisy}]
+\textit{Step 1. A bounded entropy norm.}
+On the unit base set $\nu=\mathbf x/r$, $f=Z_{rr}$,
+$V_A=Z_{Ar}$ and $c=r^2 f$. Write $K$ for the scalar angular
+multiplier $1/(2\sqrt{L(L-2)})$ in degrees $\ell\ge2$,
+zero otherwise. The complex amplitude in \eqref{eq:doublet}
+is $Kc$. In the unit angular frame the constraint and curl
+equation give
+\begin{equation}\label{eq:slice-identities}
+ \partial_r c=-r(f+D^A V_A),\qquad
+ \dot c=\ii r\,\varepsilon^{AB}D_A V_B .
+\end{equation}
+Indeed, the radial divergence is
+$\partial_r f+(3f+D^A V_A)/r$ by tracelessness. Terms from
+differentiating $\nu$ in the curl cancel by symmetry.
+
+In \eqref{eq:energy} use $K$ on the two right sides of
+\eqref{eq:slice-identities} and use $r^2 K f$ for the
+displacement. This defines a nonnegative quadratic form even on
+arbitrary square-integrable matrix estimates. Its square root
+is a seminorm. For $R=1$ the angular operator norms of $K$ and
+of $D K$ are at most $1/\sqrt{96}$ and $1/4$. The same $1/4$
+bounds $K$ after angular divergence or curl by duality.
+With $r^2(1-r^2)/2\le1/8$ these bounds imply
+\begin{equation}\label{eq:slice-bound}
+ \sqrt{\mathcal S[Z]}\le\sqrt{\frac{945}{16\pi}}\,
+                           \|Z\|_{L^2(B_1)} .
+\end{equation}
+Indeed before the normalization $2520/\pi$, the radial square
+is bounded using $|a+b|^2\le2(|a|^2+|b|^2)$. Adding the
+velocity, angular and displacement squares gives at most
+$\|f\|_2^2/48+3\|V\|_2^2/128$. Here the matrix norm is
+Frobenius and the measure is Euclidean volume.
+Consequently it suffices to estimate the curvature in this
+norm up to one constant phase. For bounded fields the error in
+the quadratic form is then linear in the field error.
+
+\textit{Step 2. Probes and velocities.}
+In probe coordinates rescale to the unit ball.
+Equation~\eqref{eq:small} gives uniformly
+\[
+ d_j(p,\rho)=\rho^6\big[A_j(p)+O_B(\rho^2)\big].
+\]
+Only the stated two derivatives are needed here. On the scaled
+base the difference from the constant field is $O(\rho)$
+in $L^2$. Its own quadratic deficit is $O(\rho^2)$ by
+\eqref{eq:global} and \eqref{eq:slice-bound}. In the cross
+term with constant curvature the linear spatial Taylor term
+is odd, and the constant field has zero mode velocities.
+The remaining Taylor error is $O_B(\rho^2)$ in $L^2$.
+Thus dividing the readings by $\rho^6$ gives effective error
+$e=C_B\rho^2+\sigma\rho^{-6}$. For leading data set
+$e=\epsilon$.
+
+Let $M=vv^\dagger$ in the five complex coordinates of
+Section~\ref{sub:worked}. The linear evaluation map $\mathcal L$
+of \eqref{eq:polynomial} on a Hermitian difference $H$ and a
+real scalar difference $s$ satisfies
+\begin{equation}\label{eq:velocity-margin}
+ \alpha=\min_{\substack{\operatorname{rank}H\le2\\
+                  \|H\|^2+s^2=1}}\|\mathcal L(H,s)\|_\infty>0 .
+\end{equation}
+The incidence argument of Section~\ref{sub:sample} excludes
+zeros on this entire compact set for generic 17-tuples.
+Fit a physical point value minimizing the largest residual.
+A minimizer exists since even one exact area coefficient is
+positive definite in that frame. Its fitted $M$ differs from
+the true one by at most $2e/\alpha$. With 26 observers ordinary
+linear interpolation also gives $O(e)$. The margin depends on
+the actual velocities. Genericity alone gives no common
+conditioning constant. For the spread set the linear fit
+gives $\|\widehat M-M\|_{\rm F}\le1.485 e$ at each event,
+versus the bound $234.571 e$ for the octant set
+(Appendix~\ref{app:samples}).
+
+\textit{Step 3. Choose a plane from the data.}
+Cover the base by finitely many overlapping balls of radius
+$r_*/3$ with centers on the base. At each center sample all
+three spacelike cubes $[-r_*,r_*]^3$ in the frames
+\eqref{eq:plane-gap}, with axes given by the pure boosts.
+Use $m$ equal intervals per edge with $m$ even, including
+the center. Take $m$ of order $N^{1/3}$ so the budget holds.
+The fixed length $r_*$ is chosen small enough for the collar
+and the following uniform bounds.
+
+The Gram matrix $\Re(Z_w^\dagger Z_w)$ is linear in $M$,
+and its smallest eigenvalue is $g_w^2$. At the center use the
+largest estimated gap. In that frame choose a component $j$
+of largest estimated squared magnitude. For small $e$, the
+true gap and the magnitude of this component are bounded
+below there by positive multiples of $b$. The $C^1$ bound
+preserves half these bounds on the cube for a common $r_*$.
+All changes of frame are fixed linear maps on the field,
+hence induce fixed linear maps on $M$.
+
+On the selected cube interpolate the fitted products
+trilinearly. Use grid spacing $h$ comparable to
+$\max(m^{-1},\sqrt e)$, thinning the grid when necessary
+while retaining the endpoints with comparable spacings.
+The exact products have bounded second derivatives.
+Interpolation and the nodal error bound give
+\[
+ \|\widehat M-M\|_\infty\le C(h^2+e)=O(\delta),
+ \qquad \delta=m^{-2}+e .
+\]
+The interpolant is uniformly Lipschitz since the slope error
+from the nodal noise is at most $C e/h$.
+
+\textit{Step 4. Recover the phase weakly.}
+In the chosen frame identify five-vectors with their matrices.
+On the cube $P$ set $\Phi=M_{\cdot j}/\sqrt{M_{jj}}$ and
+define $\widehat\Phi$ by the same formula. These representatives
+are uniformly Lipschitz and differ by $O(\delta)$ in sup norm.
+Write $Z_w=e^{\ii\chi}\Phi$ with a smooth real lift on $P$.
+For the real-linear map $\xi\mapsto\Phi\xi$ let $J_\Phi$
+be its least-squares left inverse. The gap bounds $J_\Phi$
+and its first derivatives in the matrix entries. The constraint
+$\partial_i (Z_w)_{ij}=0$ gives
+\[
+ \nabla\chi=J_\Phi(\ii\Div\Phi),\qquad
+ \widehat b=J_{\widehat\Phi}(\ii\Div\widehat\Phi).
+\]
+Here $\Div$ acts on the first matrix index. The derivative
+of the error need only be small in the dual of $H^1_0(P)$.
+\begin{equation}\label{eq:weak-phase}
+ \|\widehat b-\nabla\chi\|_{H^{-1}(P)}\le C\delta .
+\end{equation}
+Indeed the change in the left inverse is $O(\delta)$ and
+$\Div\widehat\Phi$ is bounded. In the remaining term
+$J_\Phi(\ii\Div(\widehat\Phi-\Phi))$, integrate by parts
+against the test function. The derivative falls on that
+function and the bounded Lipschitz coefficient $J_\Phi$.
+
+Choose a bounded linear right inverse $\mathcal B$ of
+divergence from mean-zero $L^2(P)$ to $H^1_0(P)^3$
+\cite[Theorem~3.2]{Duran}. Define the mean-zero phase estimate
+by duality, for every mean-zero $f\in L^2(P)$,
+\begin{equation}\label{eq:phase-integrator}
+ \int_P\widehat\chi f=-\int_P\widehat b\cdot\mathcal B f .
+\end{equation}
+For exact data the right side is $\int_P\chi f$.
+Thus $\widehat\chi$ differs from $\chi$ minus its mean by
+$O(\delta)$ in $L^2$. Exponentiation gives an $L^2$ estimate
+of $Z_w$ up to a constant phase on $P$. The reconstructed
+gradient need not be curl free.
+
+There is a convenient alternative on a cube. Use
+$\mathcal B f=\nabla\Delta_N^{-1}f$ with the mean-zero
+Neumann inverse. The cosine series gives
+$\|\mathcal Bf\|_{H^1}\le C_P\|f\|_2$ and the normal component
+vanishes on the faces, sufficient for the exact pairing.
+The preceding error estimate holds on all $H^1$ tests as well.
+The extra boundary integral costs $O(\delta)$ times the test
+norm by the trace inequality and the uniform error in $\Phi$.
+This version amounts to projecting $\widehat b$ onto gradients.
+
+\textit{Step 5. Transfer and join the patches.}
+In the selected frame propagate the estimated columns by
+$\dot Z=\ii\operatorname{curl} Z$, extending the initial
+estimates by zero off the cube. Every point of the smaller
+target ball lies in $|t'|+|\mathbf x'|<r_*$ relative to the
+center, since the largest boost factor for this sum is two.
+Only data inside the cube enter. The column evolution is
+bounded from $L^2$ on the initial plane to $L^2$ on the
+target plane. Indeed for each column $E+\ii B$ the density
+$u=|E|^2+|B|^2$ and flux $j=-2E\times B$ obey
+$\partial_{t'}u+\nabla'\cdot j=0$ and $|j|\le u$.
+On a spacelike graph $t'=T(\mathbf x')$ the flux density is
+at least $(1-|\nabla T|)u$. Integrate separately on the two
+sides of $t'=0$ using finite propagation, first for smooth
+compact data and then by density. This argument also applies
+to estimated columns that violate the constraint. Transform
+the matrix back to the target frame.
+
+Finally align constant phases on overlaps by minimizing the
+$L^2$ difference along a spanning tree of the cover. The true
+norm on each overlap has a positive lower bound by $g\ge b$
+and the fixed overlap volume. The true relative phase gives
+residual $O(\delta)$, so the minimizing phase differs from it
+by $O(\delta)$ as well. There are finitely many patches
+independent of $m$. Combining them with a partition of unity
+gives error $O(\delta)$ in $L^2(B_1)$ up to one common phase.
+Apply \eqref{eq:slice-bound} to finish.
+\end{proof}
+
+\lead{An alternative using two parallel slices}
+If the available centers must lie on parallel planes, a simpler
+argument gives
+\begin{equation}\label{eq:parallel}
+ |\widehat{\mathcal S}-\mathcal S|
+ \le C\big(N^{-1/3}+\sqrt e\big).
+\end{equation}
+Use identical spatial meshes of spacing $h$ at $t=0$ and $t=h$,
+covering the base with one cell to spare. Choose
+$h\asymp\max(N^{-1/3},\sqrt e)$ within the budget.
+For any two admissible packets fitting the readings within
+their error bounds, Step 2 bounds the nodal differences of
+$M$ by $Ce$. First differences, including the time difference,
+then bound the differences of their full first derivatives
+by $C(h+e/h)$ on the base, by the common second derivative
+bound. The products themselves differ by $O(e+h^2)$ there.
+The phase comparison in Appendix~\ref{app:samples} uses only
+these first jets to bound the phase gradient. Its constant is
+uniform by the gap and compactness, and one integrates along
+the base. Hence the compatible entropies have diameter
+$O(h+e/h)$. Return the midpoint of their infimum and supremum.
+This argument loses a power of the mesh spacing through
+differentiation. The tilted design avoids that loss.

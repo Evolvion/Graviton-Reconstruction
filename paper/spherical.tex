@@ -1,0 +1,151 @@
+\subsect{How many frames resolve spherical radiation?}\label{sub:curved}
+
+\begin{proposition}[Spherical radiation]\label{prop:curved}
+Fix any two future unit timelike velocities in four dimensions.
+There are two analytic vacuum curvatures on a patch with identical
+leading area data for every observer and identical $\sA_2$ in
+both prescribed frames at every event. Their finite entropies
+differ on arbitrarily small diamonds in a third frame.
+
+Conversely, consider smooth nonzero outgoing type N radiation
+on a connected open patch of light cones with vertices on a
+single inertial worldline, away from the vertices. Given the
+leading data throughout the patch, $\sA_2$ throughout it in any
+three linearly independent timelike frames fixes the field up
+to constant duality. For each fixed set of leading data and
+first frame, almost every second frame suffices.
+\end{proposition}
+
+\begin{proof}
+\textit{Two prescribed frames can fail.}
+Choose coordinates in which the first observer is at rest and
+the second moves along the $z$-axis. Use fixed length and
+curvature units. Put $r=|\mathbf x|$, $s=t-r$ and
+$\mathbf n=\mathbf x/r$. In a neighborhood of
+$p=(1,1,0,0)$ take
+\begin{equation}\label{eq:sphere-pair}
+ \begin{aligned}
+ w&=\frac{x-\ii y}{r+z},\qquad
+ m=(1-w^2,-\ii(1+w^2),-2w),\\
+ Z_\pm&=\frac{e^{\pm\ii s}}{8r}\,m\otimes m .
+ \end{aligned}
+\end{equation}
+The patch avoids the vertex and the singular direction of
+the angular coordinate. Here $m\cdot m=\mathbf n\cdot m=0$,
+$\nabla w=m/(2r)$ and $\mathbf n\times m=\ii m$.
+In particular $\nabla\cdot m=0$ and
+$\nabla\times m=\ii m/r$. In the curl of each column of $Z_\pm$
+this cancels the derivative of $1/r$. Derivatives of the other
+factor $m_j$ are parallel to $m$. Thus
+$\partial_i Z_{ij}=0$ and $\dot Z=\ii\operatorname{curl}Z$,
+as in Section~\ref{sub:worked}. Appendix~\ref{app:jets} realizes
+these fields on a smaller patch. Write $S_R[Z_\pm]$ for the
+corresponding packet entropies. The fields differ by a pointwise
+phase and have $I=0$, so all leading data agree. The principal
+null covector is $\dd s$ and the fronts are spherical.
+
+For a boost of velocity $v a$ with $\|a\|=1$, set
+$\gamma=(1-v^2)^{-1/2}$ and
+\[
+ O=\gamma\,\mathrm{Id}+(1-\gamma)aa^{\mathsf T}
+                      +\ii\gamma v(a\times\,\cdot\,).
+\]
+Contracting the Weyl tensor in the boosted frame gives
+$Z'=OZO^{\mathsf T}$ and
+$\dot Z'=O(\partial_u Z)O^{\mathsf T}$, where
+$\partial_u=\gamma(\partial_t+v a\cdot\nabla)$. By
+\eqref{eq:null-jet} only $\|\dot Z'\|^2$ can distinguish
+the next coefficients, since the intensity agrees on the patch.
+
+Take $a=e_3$. A rotation about this axis changes $m$ by the
+corresponding vector rotation and a constant phase, as follows
+by replacing $w$ by $e^{-\ii\varphi}w$. Thus we may evaluate
+at $y=0$. Both $w$ and $\partial_z w$ are real there.
+The boost preserves vectors of the form $(b,\ii c,d)$ with
+$b,c,d$ real. Consequently the boosted amplitude
+$O(m\otimes m)O^{\mathsf T}/(8r)$ and its $u$ derivative have
+real Hermitian inner product. The cross term with the derivative
+of $e^{\pm\ii s}$ vanishes. The two norms agree for every
+boost along this axis, including rest.
+
+Now take $a=e_2$ at $p$. Here $m=(0,-2\ii,-2)$ and
+$\partial_y m=2\ii e_1-\ii m$. Hence
+\[
+ \partial_u Z_\pm=\frac{\ii\gamma}{8}
+ \big[(\pm1-2v)m\otimes m+2v\,e_1\odot m\big].
+\]
+Since $\|Om\|^2=8\gamma^2$ and
+$\Re\langle Om,Oe_1\rangle=0$, subtraction gives
+$\|\dot Z'_+\|^2-\|\dot Z'_-\|^2=-8v\gamma^6$.
+The difference of the entropy coefficients in
+\eqref{eq:null-jet} is $32v\gamma^6/15$. At $v=3/5$ this gives
+\begin{equation}\label{eq:sphere-split}
+ \frac{S_R[Z_+]-S_R[Z_-]}{\kappa_R}
+ =\frac{625}{128}R^2+O(R^4).
+\end{equation}
+This is positive for all sufficiently small $R>0$.
+
+\textit{A test for an additional frame.}
+Use the rest coordinates of the vertex worldline and write
+$Z=\psi\,m\otimes m$ locally with $m$ as in
+\eqref{eq:sphere-pair}. Set $\theta=\arg\psi$ and
+\begin{equation}\label{eq:sphere-form}
+ A_m=\frac{\Im(\bar m\cdot\dd m)}{\bar m\cdot m},
+ \qquad b=2\dd\theta+4A_m .
+\end{equation}
+The form $b$ is unchanged under a local rescaling of $m$
+with the compensating change of $\psi$. For a frame $u$ with
+boost $O$ as above one has $A_{Om}(u)=A_m(u)$.
+Indeed rotate the spatial axes so that the ray and the boost
+both lie in the $xz$ plane at the event, avoiding the coordinate
+singularity. Both $m$ and $\partial_u m$ then have the form
+$(b_1,\ii b_2,b_3)$ for real $b_i$, and $O$ preserves this real
+subspace. Both connections vanish on $u$ in this choice of
+dyad. A change of dyad adds the same phase differential to both.
+Only the contraction with the boost's own velocity is used.
+
+A competitor has phase $\chi(s)$ locally by \eqref{eq:phase}.
+Where $\chi'\ne0$, \eqref{eq:two-roots} in frame $u$ therefore
+requires $(b+\dd\chi)(u)=0$. This form also annihilates the ray
+$K=\partial_t+\partial_r$. Indeed $Km=0$ and the vacuum
+equations give $K(r\psi)=0$. To see the latter, divergence
+gives $m\cdot\nabla\psi=0$, so the tangential gradient is
+parallel to $m$ and the curl leaves only the radial derivative
+and the term from $\nabla\times m$.
+
+Three independent timelike vectors together with $K$ span
+spacetime on a dense open subset, since the ray ranges over
+an open set of angles. Thus $b+\dd\chi$ would vanish on the
+open set where $\chi'\ne0$. But in polar angles
+\[
+ \begin{aligned}
+ A_m&=\frac{2\Im(\bar w\,\dd w)}{1+|w|^2}
+       =-(1-\cos\vartheta)\,\dd\varphi,\\
+ \dd b&=-4\sin\vartheta\,\dd\vartheta\wedge\dd\varphi .
+ \end{aligned}
+\]
+This excludes any such open set. The phase ratio is constant
+by connectedness.
+
+\textit{Choosing the second frame from the data.}
+For a first frame $u$ form
+\[
+ b_0=b-\frac{b(u)}{\dd s(u)}\,\dd s .
+\]
+The leading data determine $b$ modulo multiples of $\dd s$.
+Indeed factor the local Hermitian product and solve the
+Bianchi equation for the phase gradient as in
+Section~\ref{sub:worked}. Its real kernel is the line of
+$\dd s$. Thus $b_0$ is known. Its exterior derivative on each
+sphere agrees with $\dd b$ there, so it cannot vanish throughout
+any open set. In each member of a countable base of open
+subsets choose a point where $b_0\ne0$. Almost every timelike
+velocity $v$ avoids all the resulting hyperplanes $b_0(v)=0$.
+A nonconstant competing phase would require $b_0(v)=0$ on an
+open set, which is impossible for this choice. For analytic
+fields a single such point suffices by continuation.
+\end{proof}
+
+The exceptional second frames depend on the leading data.
+Consequently a fixed pair can fail even though almost every
+second choice works for each given spherical field.
