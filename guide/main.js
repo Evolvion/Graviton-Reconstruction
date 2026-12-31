@@ -236,3 +236,15 @@
     return 'Modular rapidity '+t.toFixed(2);
   });
 })();
+
+/* Evolvion guide interface */
+;(() => {
+  if (typeof document === 'undefined' || !document.currentScript || document.getElementById('evg-assets')) return
+  const css = document.createElement('link'), js = document.createElement('script')
+  css.id = 'evg-assets'
+  css.rel = 'stylesheet'
+  css.href = 'guide/evolvion.css?v=b7ea2f2ce429'
+  js.src = 'guide/evolvion.js?v=b7ea2f2ce429'
+  document.head.append(css, js)
+})()
+/* End Evolvion guide interface */
